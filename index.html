@@ -956,7 +956,7 @@ body:not(.ehAdmin) .soAdmin{display:none!important}
 .calRp dt{font-weight:800}.calRp dt span{display:inline-block;min-width:44px;text-align:center;background:var(--brand);color:#fff;border-radius:8px;padding:2px 6px;font-size:12px}
 .calRp dd{margin:0}.calRp dd b{color:var(--ink)}.calRp .ok{color:var(--win);font-weight:700}.calRp .no{color:var(--err);font-weight:700}
 
-body.modoCli #sb [data-view="sem"],body.modoCli #sb [data-view="qq"],body.modoCli #sb [data-view="gab"],body.modoCli #sb .sbCong{display:none!important}
+body.modoCli #sb [data-view="sem"],body.modoCli #sb [data-view="qq"],body.modoCli #sb [data-view="gab"],body.modoCli #sb [data-view="saude"],body.modoCli #sb .sbCong{display:none!important}
 /* calendário de emendas (v14.8) */
 .calK{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 @media (min-width:760px){.calK{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1207,6 +1207,26 @@ body.modoCli [data-envios]{display:none!important}
 .gbAc{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .gbAc button,.gbAc a{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 11px;cursor:pointer;text-decoration:none}
 .gbMais{display:block;margin:14px auto 0}
+/* v16.7: Saúde do motor */
+.sdTopo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px}
+.sdAviso{background:#FEF3C7;color:#92400E;border-radius:12px;padding:10px 14px;font-size:13.5px;margin:0 0 12px}
+.sdLista{list-style:none;margin:14px 0 22px;padding:0;display:grid;gap:8px}
+.sdLista li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.sdLista li>i{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.sdLista .sd-verde>i{background:#16A34A}.sdLista .sd-amarelo>i{background:#F59E0B}.sdLista .sd-vermelho>i{background:#DC2626}.sdLista .sd-cinza>i{background:#CBD5E1}
+.sdLista .sd-vermelho{border-color:#FCA5A5}
+.sdLista b{display:block;color:var(--ink);font-size:14.5px}
+.sdLista span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
+.sdQ{text-align:right;font-size:12px;color:var(--muted)}.sdQ b{font-size:13px}.sdQ small{display:block}
+@media (max-width:560px){.sdLista li{grid-template-columns:14px minmax(0,1fr)}.sdQ{grid-column:2;text-align:left}}
+.sdErros{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:6px;font-size:13px}
+.sdErros li{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;overflow-wrap:anywhere}
+.sdErros span{color:var(--muted);margin-right:8px}
+.sdTempos{display:grid;gap:14px}
+.sdTempos table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sdTempos th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:9px 12px;border-bottom:1px solid var(--line)}
+.sdTempos td{padding:9px 12px;border-bottom:1px solid var(--track);color:var(--ink)}
+.sdTempos td.lento{color:#B91C1C;font-weight:700}.sdTempos td.medio{color:#B45309;font-weight:700}
 </style>
 </head>
 <body>
@@ -1257,6 +1277,7 @@ body.modoCli [data-envios]{display:none!important}
     <button data-view="cli">Clientes<small>Cadastro e portal de cada instituição</small></button>
     <button data-view="usr" class="soAdmin">Acessos<small>Quem entra no painel e no portal</small></button>
     <button data-view="con">Motor de dados<small>Cargas automáticas e conexão</small></button>
+    <button data-view="saude">Saúde do motor<small>O que está em dia, atrasado ou parado, e o tempo das consultas</small></button>
     <button class="sbTog" id="thm2" type="button">Modo escuro</button></div>
 </aside>
 <div class="sbVeil" id="sbVeil" hidden></div>
@@ -1291,7 +1312,7 @@ body.modoCli [data-envios]{display:none!important}
       <details class="iniCfg" id="iniCfg"><summary>Situação do motor de dados <small id="iniCfgS"></small></summary>
         <div class="iniHero">
           <div class="ring" id="iniRing"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" class="rb"/><circle cx="60" cy="60" r="50" class="rf" id="iniArc"/></svg><div><b id="iniPct">–</b><span>em ordem</span></div></div>
-          <div class="iniChk"><h2>Cargas automáticas</h2><ul id="iniChk"></ul></div>
+          <div class="iniChk"><h2>Cargas automáticas</h2><ul id="iniChk"></ul><button type="button" class="iniMais" data-ir="saude">Ver a saúde de todas as rotinas ›</button></div>
         </div></details>
     </section>
     <section class="card hero">
@@ -1366,6 +1387,7 @@ body.modoCli [data-envios]{display:none!important}
     <section class="card" id="rouCard" data-vw="rou" style="margin-bottom:14px"><div id="rouBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="semCard" data-vw="sem" style="margin-bottom:14px"><div id="semBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="qqCard" data-vw="qq" style="margin-bottom:14px"><div id="qqBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="gabCard" data-vw="gab" style="margin-bottom:14px"><div id="gabBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="calCard" data-vw="cal" style="margin-bottom:14px"><div id="calBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="pjCard" style="margin-bottom:14px">
@@ -2334,7 +2356,7 @@ async function postPlanilha(body){
   const t=tok(); let pin="";
   if(!t){pin=store.get("otm-pin"); if(!pin){pin=prompt("PIN da planilha (linha PIN_OFICIO na aba Config):");if(!pin)throw new Error("sem PIN");store.set("otm-pin",pin)}}
   const r=await fetch(apiBase(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,pin,t})});
-  const j=await r.json(); if(j.erro){if(/PIN/.test(j.erro))store.set("otm-pin",""); if(j.erro==="LOGIN"){sessaoCaiu();throw new Error("Entre de novo para continuar.")} throw new Error(j.erro)} return j;
+  const j=await r.json(); apiCacheLimpa(); if(j.erro){if(/PIN/.test(j.erro))store.set("otm-pin",""); if(j.erro==="LOGIN"){sessaoCaiu();throw new Error("Entre de novo para continuar.")} throw new Error(j.erro)} return j;
 }
 async function salvaCliPlanilha(c){
   const el=$("cliSync"); if(el) el.textContent="Salvando na planilha…";
@@ -2702,8 +2724,8 @@ function calFase(i,h){ const I=dBR(i.ini), F=dBR(i.fim); if(!F) return {f:"sem",
   if(F<h) return {f:"enc",n:null}; if(I&&I>h) return {f:"breve",n:Math.round((I-h)/864e5)}; return {f:"aberta",n:Math.round((F-h)/864e5)} }
 function calItem(i,h){
   const x=calFase(i,h), I=dBR(i.ini), F=dBR(i.fim);
-  const pill=x.f==="aberta"?(x.n===0?"fecha hoje":`fecha em ${x.n} dia${x.n===1?"":"s"}`):x.f==="breve"?(x.n===1?"abre amanhã":`abre em ${x.n} dias`):x.f==="enc"?"encerrada":"sem data";
-  const cls=x.f==="aberta"?(x.n<=7?"urg":"ab"):x.f==="breve"?"br":"enc";
+  const pill=i.prazo&&x.f==="aberta"?(x.n===0?"prazo final hoje":`prazo final em ${x.n} dia${x.n===1?"":"s"}`):x.f==="aberta"?(x.n===0?"fecha hoje":`fecha em ${x.n} dia${x.n===1?"":"s"}`):x.f==="breve"?(x.n===1?"abre amanhã":`abre em ${x.n} dias`):x.f==="enc"?"encerrada":"sem data";
+  const cls=x.f==="aberta"?(x.n<=7||(i.prazo&&x.n<=30)?"urg":"ab"):x.f==="breve"?"br":"enc";
   let barra=""; if(I&&F&&F>I){ const tot=F-I, p=Math.max(0,Math.min(100,(h-I)/tot*100)); barra=`<div class="calTl" aria-hidden="true"><i style="width:${x.f==="enc"?100:x.f==="breve"?0:p}%"></i>${x.f==="aberta"?`<b style="left:${p}%"></b>`:""}</div>` }
   return `<li class="calI ${cls}"><div class="t"><b>${esc(i.etapa)}</b><span class="pz">${pill}</span></div>
     <div class="m">${esc(i.tipo)}${i.resp?` · ${esc(i.resp)}`:""}</div>
@@ -2855,9 +2877,11 @@ document.addEventListener("input",e=>{ if(e.target.id==="qqQ"){ st.qq.q=e.target
 const API_PADRAO="https://script.google.com/macros/s/AKfycbx5na7PyvABZtqE_yafud8fc0_1yveO4pEC9eeIw4ccNPNm72CIQdDZmTTtV-y2EyUv/exec";
 const apiBase=()=>store.get("otm-api")||API_PADRAO;
 async function api(params){const u=apiBase(); if(!u) throw new Error("sem-link");
+  const t0=Date.now(), c=apiCacheLe(params); if(c){regTempo(params.acao,Date.now()-t0,true);return c}      // v16.7: já visto há pouco, abre na hora
   const lab=PROG_LAB[params.acao]; if(lab) progIni(typeof lab==="function"?lab(params):lab);
   try{const t=tok(); const r=await fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams(t?{...params,t}:params)); if(!r.ok) throw new Error("HTTP "+r.status);
-    const j=await r.json(); if(j&&j.erro==="LOGIN"){sessaoCaiu();throw new Error("login")} if(j&&j.erro) throw new Error(j.erro); return j}
+    const j=await r.json(); if(j&&j.erro==="LOGIN"){sessaoCaiu();throw new Error("login")} if(j&&j.erro) throw new Error(j.erro);
+    regTempo(params.acao,Date.now()-t0,false); apiCacheGrava(params,j); return j}
   finally{if(lab) progFim()}}
 // ---- barra de carregamento (topo): tempo estimado nas consultas; percentual real na varredura da cidade
 const PROG_LAB={semana:"Lendo a agenda do Congresso",quem:"Carregando quem é quem",calendario:"Lendo o calendário de emendas",regua:p=>`Calculando a régua${p.municipio?" de "+p.municipio:""}`,deputado:"Buscando as emendas do parlamentar",favorecidos:"Consultando o Portal da Transparência",
@@ -3421,7 +3445,7 @@ function itensSemanaIni(){
   const pl=(n,u)=>`${n} ${u}${n===1?"":"s"}`;
   const cal=st.cal.d&&st.cal.d.itens||[];
   cal.forEach(i=>{const x=calFase(i,hoje);
-    if(x.f==="aberta"&&x.n<=15) it.push({k:"em",d:x.n,q:x.n===0?"Fecha hoje":x.n===1?"Fecha amanhã":`Fecha em ${pl(x.n,"dia")}`,qs:i.fim?"até "+i.fim:"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Ver prazo"});
+    if(x.f==="aberta"&&(x.n<=15||(i.prazo&&x.n<=30))) it.push({k:"em",d:x.n,q:i.prazo?(x.n===0?"Prazo hoje":`Prazo em ${pl(x.n,"dia")}`):x.n===0?"Fecha hoje":x.n===1?"Fecha amanhã":`Fecha em ${pl(x.n,"dia")}`,qs:i.fim?"até "+i.fim:"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Ver prazo"});
     else if(x.f==="breve"&&x.n<=14) it.push({k:"em",d:x.n,q:x.n===1?"Abre amanhã":`Abre em ${pl(x.n,"dia")}`,qs:i.ini||"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Preparar"});});
   opListaIni().forEach(o=>{const dd=diasAte(o.prazo); if(dd==null||dd<0||dd>7||o.situacao==="Previsto") return;
     const sv=cl.filter(c=>serveOp(o,c)); if(!sv.length) return;
@@ -3481,6 +3505,7 @@ const VIEWS={ini:["capt","Início",""],
   vt:["dados","Votos por cidade","Onde cada candidato foi votado e quem foi mais votado em cada cidade."],
   pt:["dados","Partidos e bancadas","Toque num partido para ver os eleitos dele; toque no rosto para abrir o dossiê. Embaixo, quem fica e quem sai da bancada."],
   cli:["capt","Clientes","Instituições atendidas: dados usados na régua e no ofício."],
+  saude:["capt","Saúde do motor","Cada rotina automática com a hora em que rodou pela última vez: verde em dia, amarelo atrasada, vermelho parada, com erro ou não instalada. Também mostra os erros recentes e quanto tempo cada consulta do painel leva."],
   con:["capt","Motor de dados","Conexão com a planilha e situação das cargas automáticas."],
   gab:["capt","Gabinetes e contatos","Todos os deputados e senadores em exercício hoje, com gabinete, telefone, e-mail, se é titular ou suplente e os assessores que a equipe cadastrou. O motor confere toda segunda e registra quem entrou, quem saiu e quem mudou de gabinete."],
   usr:["capt","Acessos","Quem entra no painel e no Portal do Cliente. Aprove pedidos, bloqueie, mude o perfil ou exclua alguém da base."]};
@@ -3488,7 +3513,7 @@ const HINT_CLI={cal:"Prazos oficiais das emendas parlamentares: quando os parlam
 const VIEW_ALIAS={mapa:"rg",hs:"rg",exp:"dos",rk:"dos",bc:"pt",cx:"vt",base:"ap",ren:"ap"};
 function marcaViews(){
   const q=(sel,v)=>{const el=typeof sel==="string"?document.querySelector(sel):sel;if(el)el.dataset.vw=v};
-  q("#iniCard","ini"); const sm=$("sim")&&$("sim").closest("label"); if(sm) q(sm,"ap vt pt"); const T="rg dos cal pj sem qq gab fin rou ap vt pt cli con usr"; q("#vHero",T); q(".ttl",T); q("#vHint",T); q(".rule",T);
+  q("#iniCard","ini"); const sm=$("sim")&&$("sim").closest("label"); if(sm) q(sm,"ap vt pt"); const T="rg dos cal pj sem qq gab saude fin rou ap vt pt cli con usr"; q("#vHero",T); q(".ttl",T); q("#vHint",T); q(".rule",T);
   q("#pCapt .hero","rg"); q("#rgKpi","rg"); q("#mapCardRg","rg"); q("#pCapt .rgGrid","rg"); q("#rgCidCard","rg"); q("#hsCard","rg");
   q("#dosCard","dos"); q("#dosBoxCard","dos"); q("#rkCard","dos"); q("#expCard","nenhum");
   q("#bcCard","pt"); q("#pjCard","pj"); q("#cliCard","cli");
@@ -3504,7 +3529,7 @@ function marcaViews(){
 let VIEW="rg";
 function irPara(v,semRolar){
   if(VIEW_ALIAS[v]) v=VIEW_ALIAS[v]; if(!VIEWS[v]) v="ini";
-  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
+  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
   if(v==="usr"&&!(EU&&EU.perfil==="admin")) v="ini";
   VIEW=v; try{localStorage.setItem("otm-view2",v)}catch(e){}
   if(st.pane!==VIEWS[v][0]) _setPane2(VIEWS[v][0]);
@@ -3516,7 +3541,7 @@ function irPara(v,semRolar){
   if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
   if(VIEWS[v][0]==="dados"&&!st.apOk&&v!=="vt"){st.apOk=true;load()}
   if(v==="dos"&&!rkFeito){rkFeito=true;carregaRank()}       // apuração só carrega quando for usada
-  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
+  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
   if(v==="hs"&&$("hsCard").hidden){$("vEmpty").hidden=false;$("vEmpty").textContent="Ainda não há registros dos Cadernos Parlamentares para esta instituição. Escolha um cliente na Régua de potencial."}else $("vEmpty").hidden=true;
   fechaSb(); if(!semRolar) window.scrollTo({top:0});
 }
@@ -4469,7 +4494,7 @@ document.addEventListener("click",e=>{
 // ================= v16.6: menu em grupos que abrem e fecham, com busca =================
 const SB_CHAVES={rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
   sem:"agenda congresso câmara senado comissão reunião audiência semana visita",qq:"quem é quem presidente líder comissão cmo contato telefone",gab:"gabinete gabinetes contato telefone e-mail email suplente titular deputado senador assessor sala anexo mandato",op:"edital editais chamamento chamada pública oportunidade",fin:"financiador instituto fundação empresa privado gife",rou:"rouanet cultura incentivo salic",
-  ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste"};
+  ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste",saude:"saúde motor rotina atualizando parado erro lento demora tempo gatilho"};
 function montaMenuSb(){
   const sb=$("sb"); if(!sb||sb.dataset.v166) return; sb.dataset.v166="1";
   const ini=sb.querySelector(".sbIni");
@@ -4517,6 +4542,8 @@ const GLOS=[
   ["ff",/\b[Ff]undo a fundo\b/,"Fundo a fundo","Repasse direto de um fundo federal (por exemplo, o Fundo Nacional de Saúde) para o fundo do estado ou do município."],
   ["cebas",/\bCEBAS\b/,"CEBAS","Certificação de entidade beneficente (saúde, educação ou assistência social). Garante imunidade de contribuições sociais."],
   ["salic",/\bSALIC\b/,"SALIC","Sistema do Ministério da Cultura onde ficam os projetos da Lei Rouanet."],
+  ["rgte",/\b[Rr]elatórios? de [Gg]estão\b/,"Relatório de Gestão","Prestação de contas anual das transferências especiais (emendas Pix) no Transferegov.br, feita pela prefeitura ou pelo estado que recebeu, até 30 de junho (Instrução Normativa TCU nº 93/2024)."],
+  ["epix",/\b[Ee]mendas? Pix\b/,"Emenda Pix","Nome popular da transferência especial: o dinheiro vai direto para o caixa da prefeitura ou do estado, sem convênio."],
   ["cham",/\b[Cc]hamamentos? públicos?\b/,"Chamamento público","Seleção pública que o governo faz para escolher a OSC parceira."]];
 const GLOS_PULA=new Set("A BUTTON INPUT SELECT OPTION TEXTAREA SCRIPT STYLE CODE SVG LABEL SUMMARY TH DT H1".split(" "));
 function glossario(raiz){
@@ -4606,6 +4633,50 @@ document.addEventListener("click",async e=>{
     const tel=prompt("Telefone (opcional):","")||"";
     try{const j=await postPlanilha({acao:"contatoSalvar",parlamentar:nm,casa:as.dataset.gbcasa,uf:as.dataset.gbuf,contato:contato.trim(),email:email.trim(),tel:tel.trim()});st.gab.ctg=j.lista||[];if(st.env)st.env.ctg=st.gab.ctg;renderGab();aviso("Assessor salvo: entra também na central de envios")}catch(x){alert(x.message)} return}
 });
+
+// ================= v16.7 do painel: CACHE NO APARELHO + SAÚDE DO MOTOR =================
+// Respostas de consulta ficam guardadas neste aparelho por um tempo (régua 30 min, Raio-X 1 h...). Voltar a uma tela
+// já vista abre na hora. Qualquer gravação no motor limpa esse guardado, para nunca mostrar dado velho depois de salvar.
+const API_TTL={regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
+st.tempos=[];
+function apiChave(p){const e=(typeof EU!=="undefined"&&EU&&EU.email)||"anon";return "otm-c:"+e+":"+JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]))}
+function apiCacheLe(p){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(v&&Date.now()-v.t<ttl*60000)return v.d}catch(e){}return null}
+function apiCacheGrava(p,d){if(!API_TTL[p.acao])return;const k=apiChave(p);try{let ix=JSON.parse(localStorage.getItem("otm-cidx")||"[]").filter(x=>x!==k);ix.push(k);while(ix.length>40){localStorage.removeItem(ix.shift())}
+  try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){ix.slice(0,20).forEach(x=>localStorage.removeItem(x));ix=ix.slice(20);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e2){}}
+  localStorage.setItem("otm-cidx",JSON.stringify(ix))}catch(e){}}
+function apiCacheLimpa(){try{JSON.parse(localStorage.getItem("otm-cidx")||"[]").forEach(k=>localStorage.removeItem(k));localStorage.removeItem("otm-cidx")}catch(e){}}
+function regTempo(acao,ms,cache){st.tempos.push({acao,ms,cache,t:Date.now()});if(st.tempos.length>80)st.tempos.shift()}
+
+// ---- tela Saúde do motor ----
+const SAUDE_LAB={saude:"Saúde do motor",regua:"Quem pode mandar emenda (régua)",deputado:"Raio-X do parlamentar",autores:"Busca de parlamentar",emendas:"Lista de emendas",status:"Situação do motor",clientes:"Clientes",calendario:"Calendário de emendas",semana:"Semana no Congresso",quem:"Quem é quem",gabinetes:"Gabinetes",oportunidades:"Oportunidades",portal:"Portal do cliente",relac:"Cadernos parlamentares",projetos:"Projetos",financiadores:"Financiadores",rouanet:"Lei Rouanet",votos:"Votos",votosCidade:"Votos por cidade",parlamentares:"Parlamentares",enviosDoCliente:"Envios do cliente",contatosGabinete:"Contatos de gabinete",usuarios:"Acessos"};
+st.saude={d:null,carregando:false};
+async function abreSaude(){
+  const B=$("saudeBody"); if(!B||st.saude.carregando) return; st.saude.carregando=true;
+  if(!st.saude.d) B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div><div class="skel" style="margin-top:8px"></div>`;
+  try{st.saude.d=await api({acao:"saude"})}catch(e){if(e.message!=="login")B.innerHTML=`<p class="empty">Não consegui ler a saúde do motor: ${esc(e.message)}${/inválida|desconhecida/i.test(e.message)?" (atualize o motor para a v16.8)":""}</p>`;st.saude.carregando=false;return}
+  st.saude.carregando=false; renderSaude();
+}
+function renderSaude(){
+  const B=$("saudeBody"),d=st.saude.d; if(!B||!d) return;
+  const R=d.rotinas||[], cnt=c=>R.filter(r=>r.cor===c).length;
+  const idade=h=>h==null?"":h<1?`há ${Math.max(1,Math.round(h*60))} min`:h<48?`há ${Math.round(h)} h`:`há ${Math.round(h/24)} dias`;
+  const esp=h=>h>=48?`a cada ${Math.round(h/24)} dias`:h<=1?"a cada hora ou menos":`a cada ${h} h`;
+  const ord={vermelho:0,amarelo:1,cinza:2,verde:3};
+  const seg=ms=>ms<1000?`${ms} ms`:`${(ms/1000).toLocaleString("pt-BR",{maximumFractionDigits:1})} s`;
+  const nav={}; st.tempos.forEach(t=>{(nav[t.acao]=nav[t.acao]||[]).push(t)});
+  const navL=Object.entries(nav).map(([a,v])=>{const ms=v.filter(x=>!x.cache).map(x=>x.ms).sort((x,y)=>x-y);return{a,n:v.length,c:v.filter(x=>x.cache).length,med:ms.length?ms[Math.floor(ms.length/2)]:null}}).sort((x,y)=>(y.med||0)-(x.med||0));
+  B.innerHTML=`<div class="sdTopo"><p class="sub" style="margin:0">Conferido em ${esc(d.em||"")}${d.indices?` · resumos da busca rápida: ${esc(d.indices)}`:""}</p><button type="button" class="btn ghost sm" id="sdAtual">Conferir de novo</button></div>
+    ${d.cota?`<p class="sdAviso">${esc(d.cota)}. Rode <b>liberarCota</b> no Apps Script se precisar destravar antes.</p>`:""}
+    <div class="calK"><div><b style="color:#15803D">${cnt("verde")}</b><span>em dia</span></div><div><b style="color:#B45309">${cnt("amarelo")}</b><span>atrasadas ou com aviso</span></div><div><b style="color:#B91C1C">${cnt("vermelho")}</b><span>paradas, com erro ou não instaladas</span></div><div><b style="color:var(--muted)">${cnt("cinza")}</b><span>sem registro ainda</span></div></div>
+    <ul class="sdLista">${R.slice().sort((a,b)=>ord[a.cor]-ord[b.cor]).map(r=>`<li class="sd-${r.cor}"><i aria-hidden="true"></i><div><b>${esc(r.nome)}</b>${r.aviso?`<span>${esc(r.aviso)}</span>`:""}</div><div class="sdQ">${r.ultima?`<b>${idade(r.idadeH)}</b><small>${esc(r.ultima)}</small>`:"<small>sem registro</small>"}<small>${esp(r.esperadoH)}</small></div></li>`).join("")}</ul>
+    <h3 class="iniH">Erros dos últimos 3 dias</h3>
+    ${(d.erros||[]).length?`<ul class="sdErros">${d.erros.map(e=>`<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b> ${esc(e[2])}</li>`).join("")}</ul>`:`<p class="sub">Nenhum erro registrado no Log nos últimos 3 dias.</p>`}
+    <h3 class="iniH">Tempo das consultas</h3>
+    <p class="sub" style="margin-top:-4px">No motor: quanto o Apps Script levou para responder (últimas 6 horas). No seu aparelho: inclui a internet; "do aparelho" abriu na hora, sem ir ao motor.</p>
+    <div class="sdTempos"><table><thead><tr><th>Consulta</th><th>No motor (mediana)</th><th>Mais lenta</th><th>Vezes</th></tr></thead><tbody>${(d.tempos||[]).map(t=>`<tr><td>${esc(SAUDE_LAB[t.acao]||t.acao)}</td><td class="${t.mediana>8000?"lento":t.mediana>3000?"medio":""}">${seg(t.mediana)}</td><td>${seg(t.max)}</td><td>${t.n}</td></tr>`).join("")||`<tr><td colspan="4">Ainda sem medições (começam depois de atualizar o motor).</td></tr>`}</tbody></table>
+    ${navL.length?`<table><thead><tr><th>Consulta</th><th>No seu aparelho (mediana)</th><th>Do aparelho</th><th>Vezes</th></tr></thead><tbody>${navL.map(t=>`<tr><td>${esc(SAUDE_LAB[t.a]||t.a)}</td><td class="${t.med>8000?"lento":t.med>3000?"medio":""}">${t.med==null?"—":seg(t.med)}</td><td>${t.c}</td><td>${t.n}</td></tr>`).join("")}</tbody></table>`:""}</div>`;
+}
+document.addEventListener("click",e=>{if(e.target.id==="sdAtual"){st.saude.d=null;abreSaude()}});
 
 // ================= v16.1: CENTRAL DE ENVIOS (ofícios em lote, por cliente) =================
 st.env={cli:null,fonte:"uf",com:"",part:"",lista:[],marc:{},email:{},trat:{},ofi:{},env:{},cota:null,modoOf:"modelo",busca:""};
