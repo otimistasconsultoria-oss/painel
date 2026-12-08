@@ -904,7 +904,7 @@ body.modoCli .sbPortal{display:block;width:100%;text-align:left;font:inherit;fon
 body.modoCli .sbLogo::after{content:"Portal do Cliente"}
 body.modoCli .tbPortal{flex:0 0 auto!important;width:auto!important;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:13px;font-weight:800;border:0;border-radius:99px;padding:7px 12px;background:var(--accent);color:#fff;cursor:pointer;margin-left:auto;white-space:nowrap}
 body.modoCli #sb [data-view="ini"],body.modoCli #sb [data-view="cli"],body.modoCli #sb [data-view="con"],body.modoCli #sb [data-view="usr"],body.modoCli #sb [data-optab="cl"],
-body.modoCli #rgCli,body.modoCli #hsCard,body.modoCli #iniCard,body.modoCli #cliCard,body.modoCli #motorCard,body.modoCli #usrCard,body.modoCli .mode,body.modoCli #opCli,
+body.modoCli [data-rgf="E"],body.modoCli #rgCli,body.modoCli #hsCard,body.modoCli #iniCard,body.modoCli #cliCard,body.modoCli #motorCard,body.modoCli #usrCard,body.modoCli .mode,body.modoCli #opCli,
 body.modoCli [data-opk="cl"],body.modoCli #opTabs [data-tab="cl"],body.modoCli [data-oficio],body.modoCli [data-mala],body.modoCli [data-boletim],body.modoCli [data-texto],
 body.modoCli [data-caminho],body.modoCli [data-plano],body.modoCli [data-ptl],body.modoCli [data-ofcli],body.modoCli [data-ofsen]{display:none!important}
 body:not(.ehAdmin) .soAdmin{display:none!important}
@@ -1403,7 +1403,7 @@ body.modoCli [data-envios]{display:none!important}
     <div class="rgGrid">
       <section class="card" id="rgCard">
         <div class="rgHead"><div><h2 id="rgT">Régua de potencial</h2><p class="lead" id="rgL">Escolha uma instituição acima.</p></div>
-          <div class="seg" role="group" aria-label="Filtro"><button data-rgf="todos" aria-pressed="true">Todos</button><button data-rgf="cid" aria-pressed="false">Já mandou p/ cidade</button><button data-rgf="viz" aria-pressed="false">Região</button><button data-rgf="perto" aria-pressed="false">Mais perto</button><button data-rgf="D" aria-pressed="false">Deputados</button><button data-rgf="S" aria-pressed="false">Senadores</button></div></div>
+          <div class="seg" role="group" aria-label="Filtro"><button data-rgf="todos" aria-pressed="true">Todos</button><button data-rgf="cid" aria-pressed="false">Já mandou p/ cidade</button><button data-rgf="viz" aria-pressed="false">Região</button><button data-rgf="perto" aria-pressed="false">Mais perto</button><button data-rgf="D" aria-pressed="false">Deputados federais</button><button data-rgf="S" aria-pressed="false">Senadores</button><button data-rgf="E" aria-pressed="false">Deputados estaduais</button></div></div>
         <div class="legenda"><span><i class="t3"></i>Alto</span><span><i class="t2"></i>Médio</span><span><i class="t1"></i>Baixo</span><span class="sub">Nota 0–100: emendas desde 2023 para a cidade, para as cidades vizinhas e para a área no estado. Fora do mandato vai para o fim.</span></div>
         <div id="rgList"></div>
       </section>
@@ -3192,6 +3192,7 @@ function renderRegua(){
   ].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("");
   $("rgL").textContent=`${area==="todas as áreas"?"Todas as áreas":area}${mun?` · ${mun}`:""}${d.vizinhas.length?` · região: ${d.vizinhas.slice(0,4).join(", ")}${d.vizinhas.length>4?"…":""}`:""}`;
   document.querySelectorAll("[data-rgf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rgf===st.rg.f));
+  if(st.rg.f==="E"){renderEstRg();return}   // v16.10.2: estaduais/distritais na régua
   const L=filtra(d.lista,st.rg.f), vis=st.rg.tudo?L:L.slice(0,25);
   const GT={1:"Em mandato, com histórico de emendas",2:"Em mandato, ainda sem emendas para o estado",3:"Fora do mandato: só histórico"};
   let h="",g0=0,i=0;
@@ -3213,6 +3214,31 @@ function renderRegua(){
     $("rgCidT").textContent=`Para onde vai ${area==="todas as áreas"?"o recurso":"o recurso de "+area.toLowerCase()} em ${UFS[st.rg.uf]}`;
     $("rgCid").innerHTML=`<div class="hb">`+d.topCidades.map(([m,v])=>`<button class="hbr${kk(m)===kk(mun)?" on":""}" data-rgmun="${esc(tc(m))}"><span class="lab">${esc(tc(m))}</span><span class="trk"><i style="width:${Math.max(2,v/mx*100)}%;background:var(--brand)"></i></span><span class="val">${fmtR(v)}</span></button>`).join("")+`</div>`}
 }
+// ================= v16.10.2: DEPUTADOS ESTADUAIS E DISTRITAIS NA RÉGUA =================
+st.rgE={k:"",d:null,erro:"",carregando:false,tudo:false};
+async function renderEstRg(){
+  const uf=(st.rg.uf||"").toUpperCase(), mun=st.rg.mun||"", k=uf+"|"+kk(mun), E=st.rgE, L=$("rgList");
+  if(E.k!==k){E.k=k;E.d=null;E.erro="";E.tudo=false}
+  if(!E.d&&!E.erro){L.innerHTML=`<p class="sub">Lendo os deputados ${uf==="DF"?"distritais":"estaduais"} e os votos de 2026${mun?" em "+esc(mun):""}…</p>`;
+    if(E.carregando) return; E.carregando=true;
+    try{E.d=await api({acao:"estaduaisRegua",uf,municipio:mun})}catch(e){E.erro=e.message==="login"?"":e.message}
+    E.carregando=false; if(st.rg.f!=="E"||E.k!==k) return;}
+  if(E.erro){L.innerHTML=`<p class="empty">Não consegui ler: ${esc(E.erro)}${/desconhecida|inválida/i.test(E.erro)?" (atualize o motor para a v17.4)":""}</p>`;return}
+  const d=E.d; if(!d) return; const dist=d.cargo==="distrital", lugar=mun?esc(mun):esc(UFS[uf.toLowerCase()]||uf);
+  const fica=d.atuais.filter(a=>a.fica), sai=d.atuais.filter(a=>!a.fica);
+  $("rgKpi").innerHTML=[[d.atuais.length,`deputados ${dist?"distritais":"estaduais"} em exercício`],[fica.length,"reeleitos para 2027"],[fmt(d.votosValidos),`votos válidos ${mun?"em "+esc(mun):"no estado"} (2026)`],[d.emEleitos==null?d.novos.length:d.emEleitos+"%",d.emEleitos==null?"novos chegam em 2027":"dos votos da cidade foram em eleitos"]].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("");
+  const item=(a,i,novo)=>{const base=mun&&a.peso!=null&&a.peso>=5;
+    return `<li class="${a.votos?"":"fora"}"><span class="n">${i}</span><span class="ph">${esc(iniciais(a.nome))}${a.foto?`<img loading="lazy" alt="" src="${esc(https_(a.foto))}" onerror="this.remove()">`:""}</span><div>
+      <div class="nm"><b>${esc(tc(a.nome))}</b><span class="sc" style="color:var(--brand)">${a.votos?fmt(a.votos):"—"}</span></div>
+      <div class="det"><span class="pill ${novo?"nv":"re"}">${novo?"Eleito(a) em 2026 · chega em fev/2027":(dist?"Distrital":"Estadual")+" em exercício"}${a.partido?" · "+esc(a.partido):""}</span>${novo?"":`<span class="pill ${a.fica?"ok":"out"}">${esc(a.situacao)}</span>`}${base?`<span class="pill ok">Base eleitoral: ${String(a.peso).replace(".",",")}% dos votos dele vieram daqui</span>`:""}${a.manual?`<span class="pill fora">dado manual</span>`:""}</div>
+      <ul class="pq">${a.votos?`<li>${fmt(a.votos)} votos ${mun?"em "+esc(mun):"no estado"} (${String(a.pct).replace(".",",")}%)${a.pos?` · ${a.pos}º mais votado na cidade`:""}${mun&&a.totalEstado?` · ${fmt(a.totalEstado)} no estado`:""}</li>`:`<li>Sem votos ${mun?"em "+esc(mun):""} em 2026${novo?"":" (ou não foi candidato a estadual)"}</li>`}
+        ${a.email||a.tel||a.gab?`<li>${a.email?`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:""}${a.tel?` · <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g,""))}">${esc(a.tel)}</a>`:""}${a.gab?` · ${esc(a.gab)}`:""}</li>`:""}</ul></div></li>`};
+  const lista=(arr,tit,novo)=>{if(!arr.length) return ""; const vis=E.tudo?arr:arr.slice(0,25); return `<div class="grpT">${tit} (${arr.length})</div><ol class="regua">${vis.map((a,i)=>item(a,i+1,novo)).join("")}</ol>${arr.length>vis.length?`<button class="more" data-rgeall>Ver todos (${arr.length})</button>`:""}`};
+  L.innerHTML=`<p class="sub" style="margin:0 0 8px">${esc(d.casa||"Assembleia")}${d.mandatoEm?` · lista conferida em ${esc(d.mandatoEm)}`:""}. ${mun?`Ordenados pelos votos que tiveram em ${lugar} em 2026.`:"Ordenados pelos votos no estado em 2026. Escolha uma cidade para ver quem tem voto nela."} Não existe base nacional de emendas estaduais: aqui a régua mostra mandato, contato e força eleitoral, não histórico de emendas. A LOA estadual de 2027 é votada pelos deputados atuais.</p>
+    ${d.semMandato?`<p class="sdAviso">A lista de deputados em exercício de ${esc(UFS[uf.toLowerCase()]||uf)} ainda não foi carregada. Rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`:""}
+    ${lista(fica,"Em exercício e reeleitos: ficam em 2027",false)}${lista(sai,"Em exercício até jan/2027: não voltam",false)}${lista(d.novos,"Chegam em fev/2027",true)}`;
+}
+document.addEventListener("click",e=>{if(e.target.closest("[data-rgeall]")){st.rgE.tudo=true;renderEstRg()}});
 function donut(arr,clic){
   const tot=arr.reduce((a,[,v])=>a+v,0)||1; let ang=-Math.PI/2; const R=50,r=30,cx=55,cy=55;
   const paths=arr.map(([k,v],i)=>{const a2=ang+v/tot*Math.PI*2*0.9999;const big=a2-ang>Math.PI?1:0;
@@ -4705,7 +4731,7 @@ document.addEventListener("click",async e=>{
 // ================= v16.7 do painel: CACHE NO APARELHO + SAÚDE DO MOTOR =================
 // Respostas de consulta ficam guardadas neste aparelho por um tempo (régua 30 min, Raio-X 1 h...). Voltar a uma tela
 // já vista abre na hora. Qualquer gravação no motor limpa esse guardado, para nunca mostrar dado velho depois de salvar.
-const API_TTL={fns:360,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
+const API_TTL={fns:360,estaduaisRegua:360,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
 st.tempos=[];
 function apiChave(p){const e=(typeof EU!=="undefined"&&EU&&EU.email)||"anon";return "otm-c:"+e+":"+JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]))}
 function apiCacheLe(p){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(v&&Date.now()-v.t<ttl*60000)return v.d}catch(e){}return null}
