@@ -1221,6 +1221,7 @@ body.modoCli [data-envios]{display:none!important}
 .sdCard b{display:block;font-size:15px;margin:2px 0 4px}.sdCard p{margin:3px 0;font-size:14px;color:#334155}.sdCard .sdAcao{color:#0F172A;font-weight:600}
 .sdCard code{display:inline-block;margin-top:6px;background:#EEF2FF;color:#3730A3;border-radius:6px;padding:2px 8px;font-size:13px}
 .sdOk{margin:14px 0 6px;border:1px solid #86EFAC;background:#F0FDF4;color:#14532D;border-radius:12px;padding:12px 14px;font-weight:600}
+.eeL{list-style:none;margin:6px 0 12px;padding:0;display:grid;gap:6px}.eeL li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px}.eeL small{display:block;color:var(--muted);margin-top:2px;line-height:1.4}
 .sdTag{display:block;margin-top:4px;font-size:12px}.sdTag.vc{color:#B91C1C;font-weight:600}.sdTag.so{color:#64748B}
 .sdLista b{display:block;color:var(--ink);font-size:14.5px}
 .sdLista span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
@@ -3214,31 +3215,77 @@ function renderRegua(){
     $("rgCidT").textContent=`Para onde vai ${area==="todas as áreas"?"o recurso":"o recurso de "+area.toLowerCase()} em ${UFS[st.rg.uf]}`;
     $("rgCid").innerHTML=`<div class="hb">`+d.topCidades.map(([m,v])=>`<button class="hbr${kk(m)===kk(mun)?" on":""}" data-rgmun="${esc(tc(m))}"><span class="lab">${esc(tc(m))}</span><span class="trk"><i style="width:${Math.max(2,v/mx*100)}%;background:var(--brand)"></i></span><span class="val">${fmtR(v)}</span></button>`).join("")+`</div>`}
 }
-// ================= v16.10.2: DEPUTADOS ESTADUAIS E DISTRITAIS NA RÉGUA =================
-st.rgE={k:"",d:null,erro:"",carregando:false,tudo:false};
+// ================= v16.10.2: DEPUTADOS ESTADUAIS E DISTRITAIS NA RÉGUA (mandato + votos 2026 + emendas estaduais) =================
+st.rgE={k:"",d:null,em:null,erro:"",carregando:false,tudo:false};
 async function renderEstRg(){
-  const uf=(st.rg.uf||"").toUpperCase(), mun=st.rg.mun||"", k=uf+"|"+kk(mun), E=st.rgE, L=$("rgList");
-  if(E.k!==k){E.k=k;E.d=null;E.erro="";E.tudo=false}
-  if(!E.d&&!E.erro){L.innerHTML=`<p class="sub">Lendo os deputados ${uf==="DF"?"distritais":"estaduais"} e os votos de 2026${mun?" em "+esc(mun):""}…</p>`;
+  const uf=(st.rg.uf||"").toUpperCase(), mun=st.rg.mun||"", area=st.rg.area||"", cliA=getCli().find(x=>x.id===st.rg.cli), cnpj=cliA&&cliA.cnpj||"";
+  const k=[uf,kk(mun),area,cnpj].join("|"), E=st.rgE, L=$("rgList");
+  if(E.k!==k){E.k=k;E.d=null;E.em=null;E.erro="";E.tudo=false}
+  if(!E.d&&!E.erro){L.innerHTML=`<p class="sub">Lendo os deputados ${uf==="DF"?"distritais":"estaduais"}, as emendas estaduais e os votos de 2026${mun?" em "+esc(mun):""}…</p>`;
     if(E.carregando) return; E.carregando=true;
-    try{E.d=await api({acao:"estaduaisRegua",uf,municipio:mun})}catch(e){E.erro=e.message==="login"?"":e.message}
-    E.carregando=false; if(st.rg.f!=="E"||E.k!==k) return;}
+    const [a,b]=await Promise.allSettled([api({acao:"estaduaisRegua",uf,municipio:mun}),api({acao:"emendasEstaduais",uf,municipio:mun,area,cnpj})]);
+    E.carregando=false; if(E.k!==k) return;
+    E.d=a.status==="fulfilled"?a.value:{atuais:[],novos:[],erroV:a.reason&&a.reason.message};
+    E.em=b.status==="fulfilled"?b.value:{erro:b.reason&&b.reason.message};
+    if(a.status!=="fulfilled"&&b.status!=="fulfilled") E.erro=(a.reason&&a.reason.message)||"";
+    if(st.rg.f!=="E") return;}
   if(E.erro){L.innerHTML=`<p class="empty">Não consegui ler: ${esc(E.erro)}${/desconhecida|inválida/i.test(E.erro)?" (atualize o motor para a v17.4)":""}</p>`;return}
-  const d=E.d; if(!d) return; const dist=d.cargo==="distrital", lugar=mun?esc(mun):esc(UFS[uf.toLowerCase()]||uf);
-  const fica=d.atuais.filter(a=>a.fica), sai=d.atuais.filter(a=>!a.fica);
-  $("rgKpi").innerHTML=[[d.atuais.length,`deputados ${dist?"distritais":"estaduais"} em exercício`],[fica.length,"reeleitos para 2027"],[fmt(d.votosValidos),`votos válidos ${mun?"em "+esc(mun):"no estado"} (2026)`],[d.emEleitos==null?d.novos.length:d.emEleitos+"%",d.emEleitos==null?"novos chegam em 2027":"dos votos da cidade foram em eleitos"]].map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("");
-  const item=(a,i,novo)=>{const base=mun&&a.peso!=null&&a.peso>=5;
-    return `<li class="${a.votos?"":"fora"}"><span class="n">${i}</span><span class="ph">${esc(iniciais(a.nome))}${a.foto?`<img loading="lazy" alt="" src="${esc(https_(a.foto))}" onerror="this.remove()">`:""}</span><div>
-      <div class="nm"><b>${esc(tc(a.nome))}</b><span class="sc" style="color:var(--brand)">${a.votos?fmt(a.votos):"—"}</span></div>
-      <div class="det"><span class="pill ${novo?"nv":"re"}">${novo?"Eleito(a) em 2026 · chega em fev/2027":(dist?"Distrital":"Estadual")+" em exercício"}${a.partido?" · "+esc(a.partido):""}</span>${novo?"":`<span class="pill ${a.fica?"ok":"out"}">${esc(a.situacao)}</span>`}${base?`<span class="pill ok">Base eleitoral: ${String(a.peso).replace(".",",")}% dos votos dele vieram daqui</span>`:""}${a.manual?`<span class="pill fora">dado manual</span>`:""}</div>
-      <ul class="pq">${a.votos?`<li>${fmt(a.votos)} votos ${mun?"em "+esc(mun):"no estado"} (${String(a.pct).replace(".",",")}%)${a.pos?` · ${a.pos}º mais votado na cidade`:""}${mun&&a.totalEstado?` · ${fmt(a.totalEstado)} no estado`:""}</li>`:`<li>Sem votos ${mun?"em "+esc(mun):""} em 2026${novo?"":" (ou não foi candidato a estadual)"}</li>`}
-        ${a.email||a.tel||a.gab?`<li>${a.email?`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:""}${a.tel?` · <a href="tel:${esc(String(a.tel).replace(/[^\d+]/g,""))}">${esc(a.tel)}</a>`:""}${a.gab?` · ${esc(a.gab)}`:""}</li>`:""}</ul></div></li>`};
-  const lista=(arr,tit,novo)=>{if(!arr.length) return ""; const vis=E.tudo?arr:arr.slice(0,25); return `<div class="grpT">${tit} (${arr.length})</div><ol class="regua">${vis.map((a,i)=>item(a,i+1,novo)).join("")}</ol>${arr.length>vis.length?`<button class="more" data-rgeall>Ver todos (${arr.length})</button>`:""}`};
-  L.innerHTML=`<p class="sub" style="margin:0 0 8px">${esc(d.casa||"Assembleia")}${d.mandatoEm?` · lista conferida em ${esc(d.mandatoEm)}`:""}. ${mun?`Ordenados pelos votos que tiveram em ${lugar} em 2026.`:"Ordenados pelos votos no estado em 2026. Escolha uma cidade para ver quem tem voto nela."} Não existe base nacional de emendas estaduais: aqui a régua mostra mandato, contato e força eleitoral, não histórico de emendas. A LOA estadual de 2027 é votada pelos deputados atuais.</p>
-    ${d.semMandato?`<p class="sdAviso">A lista de deputados em exercício de ${esc(UFS[uf.toLowerCase()]||uf)} ainda não foi carregada. Rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`:""}
-    ${lista(fica,"Em exercício e reeleitos: ficam em 2027",false)}${lista(sai,"Em exercício até jan/2027: não voltam",false)}${lista(d.novos,"Chegam em fev/2027",true)}`;
+  const d=E.d||{atuais:[],novos:[]}, em=E.em||{}, dist=uf==="DF", lugar=mun?esc(mun):esc(UFS[uf.toLowerCase()]||uf), temEm=em&&Array.isArray(em.lista);
+  const arL=area?area.toLowerCase():"todas as áreas", vot=nm=>d.atuais.concat(d.novos).find(x=>mesmoNome(x.nome,nm));
+  // KPIs
+  const comEm=temEm?em.lista.filter(x=>area?x.area.previsto>0:x.previsto>0):[];
+  $("rgKpi").innerHTML=(temEm?[[comEm.length,`deputados ${dist?"distritais":"estaduais"} já indicaram emenda ${mun?"para "+esc(mun):"no estado"}${area?" em "+esc(arL):""}`],[fmtR(area?em.totalArea.prev:em.total.prev),"indicado (previsto, não é recurso garantido)"],[fmtR(area?em.totalArea.pago:em.total.pago),"já pago"],[d.atuais.length,"em exercício hoje"]]
+    :[[d.atuais.length,`deputados ${dist?"distritais":"estaduais"} em exercício`],[d.atuais.filter(a=>a.fica).length,"reeleitos para 2027"],[d.votosValidos?fmt(d.votosValidos):"—",`votos válidos ${mun?"em "+esc(mun):"no estado"} (2026)`],[d.novos.length,"novos chegam em 2027"]]).map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join("");
+  const contato=c=>c&&(c.email||c.tel)?`<li>${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:""}${c.tel?` · <a href="tel:${esc(String(c.tel).replace(/[^\d+]/g,""))}">${esc(c.tel)}</a>`:""}${c.gab?` · ${esc(c.gab)}`:""}</li>`:"";
+  const linhaVoto=v=>v&&v.votos?`<li>${fmt(v.votos)} votos ${mun?"em "+esc(mun):"no estado"} em 2026${v.pos?` (${v.pos}º na cidade)`:""}${mun&&v.peso!=null&&v.peso>=5?` · <b>base eleitoral: ${String(v.peso).replace(".",",")}% dos votos dele vieram daqui</b>`:""}</li>`:"";
+  const situ=v=>v&&v.situacao?`<span class="pill ${v.fica?"ok":"out"}">${esc(v.situacao)}</span>`:"";
+  // 1) quem mandou emenda estadual
+  let h="";
+  if(temEm){
+    const vis=E.tudo?comEm:comEm.slice(0,25);
+    h+=`<div class="grpT">Quem indicou emenda estadual ${mun?"para "+lugar:"em "+lugar}${area?" · "+esc(area):""} (${comEm.length})</div>`;
+    h+=comEm.length?`<ol class="regua">${vis.map((o,i)=>{const v=vot(o.autor),x=area?o.area:o;return `<li data-rge="${esc(o.autor)}" style="cursor:pointer"><span class="n">${i+1}</span><span class="ph">${esc(iniciais(o.autor))}</span><div>
+      <div class="nm"><b>${esc(o.autor)}</b><span class="sc" style="color:var(--brand)">${fmtR(x.previsto)}</span></div>
+      <div class="det"><span class="pill ${o.mandato?"re":"fora"}">${o.mandato?(dist?"Distrital":"Estadual")+" em exercício":"Fora do mandato"}${o.partido&&o.partido!=="-"?" · "+esc(o.partido):""}</span>${situ(v)}${o.inst?`<span class="pill ok">Já indicou ${fmtR(o.inst)} direto para ${esc(cliA?cliA.nome:"o cliente")}</span>`:""}</div>
+      <ul class="pq"><li>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${x.n} emenda${x.n>1?"s":""} (${esc(o.anos.join(", "))})</li>${area&&o.previsto>o.area.previsto?`<li>Em todas as áreas ${mun?"para "+lugar:""}: ${fmtR(o.previsto)} indicado (${esc(o.areas.map(a=>a[0]).join(", "))})</li>`:""}${linhaVoto(v)}${contato(o.contato)}</ul></div></li>`}).join("")}</ol>${comEm.length>vis.length?`<button class="more" data-rgeall>Ver todos (${comEm.length})</button>`:""}`
+      :`<p class="empty">Nenhuma emenda estadual ${area?"de "+esc(arL)+" ":""}encontrada ${mun?"para "+lugar:""} desde ${esc(String((em.lista[0]||{}).anos||"2019"))}.</p>`;
+    if(em.instituicao&&em.instituicao.length) h+=`<div class="grpT">Emendas estaduais direto para ${esc(cliA?cliA.nome:"o cliente")} (CNPJ)</div><ul class="eeL">${em.instituicao.map(x=>`<li><b>${x.ano} · ${esc(x.autor)}</b> · ${esc(x.status)}<br><small>${esc(x.objeto)} · indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)}</small></li>`).join("")}</ul>`;
+    if(!mun&&em.topCidades&&em.topCidades.length){const mx=em.topCidades[0][1];h+=`<div class="grpT">Para onde vai a emenda estadual${area?" de "+esc(arL):""} em ${lugar} (indicado)</div><div class="hb">${em.topCidades.map(([m,v])=>`<button class="hbr" data-rgmun="${esc(tc(m))}"><span class="lab">${esc(tc(m))}</span><span class="trk"><i style="width:${Math.max(2,v/mx*100)}%;background:var(--brand)"></i></span><span class="val">${fmtR(v)}</span></button>`).join("")}</div>`}
+  } else if(em&&(em.semFonte||em.semBase)) h+=`<p class="sdAviso">${esc(em.aviso||"")}${em.semFonte?" Por enquanto a régua estadual deste estado mostra mandato, contato e votos.":""}</p>`;
+  else if(em&&em.erro) h+=`<p class="sdAviso">Emendas estaduais: ${esc(em.erro)}${/desconhecida|inválida/i.test(em.erro)?" (atualize o motor para a v17.4)":""}</p>`;
+  // 2) em exercício sem emenda aqui, e quem chega em 2027
+  const ja=new Set(comEm.map(o=>kParlE(o.autor)));
+  const semEm=d.atuais.filter(a=>!temEm||!comEm.some(o=>mesmoNome(o.autor,a.nome)));
+  const item=(a,i,novo)=>`<li class="${a.votos?"":"fora"}"><span class="n">${i}</span><span class="ph">${esc(iniciais(a.nome))}${a.foto?`<img loading="lazy" alt="" src="${esc(https_(a.foto))}" onerror="this.remove()">`:""}</span><div>
+    <div class="nm"><b>${esc(tc(a.nome))}</b><span class="sc" style="color:var(--muted)">${a.votos?fmt(a.votos)+" votos":"—"}</span></div>
+    <div class="det"><span class="pill ${novo?"nv":"re"}">${novo?"Eleito(a) em 2026 · chega em fev/2027":(dist?"Distrital":"Estadual")+" em exercício"}${a.partido?" · "+esc(a.partido):""}</span>${novo?"":situ(a)}${a.manual?`<span class="pill fora">dado manual</span>`:""}</div>
+    <ul class="pq">${linhaVoto(a)||`<li>Sem votos ${mun?"em "+lugar:""} em 2026</li>`}${contato(a)}</ul></div></li>`;
+  const bloco=(arr,tit,novo)=>arr.length?`<div class="grpT">${tit} (${arr.length})</div><ol class="regua">${(E.tudo?arr:arr.slice(0,15)).map((a,i)=>item(a,i+1,novo)).join("")}</ol>${!E.tudo&&arr.length>15?`<button class="more" data-rgeall>Ver todos (${arr.length})</button>`:""}`:"";
+  h+=bloco(semEm,temEm?`Em exercício, ainda sem emenda estadual ${mun?"para "+lugar:""}${area?" em "+esc(arL):""}: relação a abrir, pela ordem de votos`:`Em exercício hoje, pela ordem de votos ${mun?"em "+lugar:"no estado"}`,false);
+  h+=bloco(d.novos,"Chegam em fev/2027 (eleitos em 2026)",true);
+  if(d.semMandato) h+=`<p class="sdAviso">A lista de deputados em exercício ainda não foi carregada: rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`;
+  L.innerHTML=`<p class="sub" style="margin:0 0 8px">${temEm?`Emendas estaduais: ${esc(em.fonte)}${em.atualizado?`, base de ${esc(em.atualizado.split("-").reverse().join("/"))}`:""}. "Indicado" é o valor previsto na emenda, não recurso garantido; canceladas e impedidas ficam de fora. `:""}A LOA estadual de 2027 é votada pelos deputados atuais. Toque num nome para ver todas as emendas estaduais dele.</p>`+h;
 }
-document.addEventListener("click",e=>{if(e.target.closest("[data-rgeall]")){st.rgE.tudo=true;renderEstRg()}});
+function kParlE(n){return kk(n)}
+document.addEventListener("click",e=>{if(e.target.closest("[data-rgeall]")){st.rgE.tudo=true;renderEstRg();return}
+  const li=e.target.closest("[data-rge]"); if(li&&!e.target.closest("a")) abreRaioXEst(li.dataset.rge);});
+async function abreRaioXEst(autor){
+  const uf=(st.rg.uf||"").toUpperCase(), dl=$("dlg"); st.dlgK=null;
+  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Lendo as emendas estaduais…</p></div>`;
+  if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
+  let d; try{d=await api({acao:"emendasEstaduaisAutor",uf,autor})}catch(e){$("dlgIn").querySelector(".pf").innerHTML+=`<p class="empty">${esc(e.message)}</p>`;return}
+  const I=d.itens||[], vivos=I.filter(x=>!/cancel|impedim/i.test(x.status)), soma=k=>vivos.reduce((a,x)=>a+(x[k]||0),0);
+  const porCid={},porArea={}; vivos.forEach(x=>{porCid[x.municipio]=(porCid[x.municipio]||0)+x.previsto;porArea[x.area]=(porArea[x.area]||0)+x.previsto});
+  const cids=Object.entries(porCid).sort((a,b)=>b[1]-a[1]).slice(0,12), ars=Object.entries(porArea).sort((a,b)=>b[1]-a[1]);
+  const mun=kk(st.rg.mun||"");
+  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Emendas estaduais · ${esc(d.fonte||"")} · ${d.total} registro${d.total>1?"s":""}</p>
+    <div class="k3"><div><b>${fmtR(soma("previsto"))}</b><span>indicado</span></div><div><b>${fmtR(soma("empenhado"))}</b><span>empenhado</span></div><div><b>${fmtR(soma("pago"))}</b><span>pago</span></div></div>
+    ${ars.length?`<h4>Em que áreas</h4>${donut(ars)}`:""}
+    ${cids.length?`<h4>Para onde mais indicou</h4>${barras2(cids.map(([k,v])=>[tc(k),v]),cids[0][1],k=>kk(k)===mun)}`:""}
+    <h4>Emendas${mun?" (a cidade escolhida primeiro)":""}</h4><ul class="eeL">${I.slice().sort((a,b)=>(kk(b.municipio)===mun)-(kk(a.municipio)===mun)||b.ano-a.ano).slice(0,120).map(x=>`<li><b>${x.ano} · ${esc(tc(x.municipio))}</b> · ${esc(x.status)}${x.transf?" · transferência voluntária":""}<br><small>${esc(x.beneficiario)} — ${esc(x.objeto)}<br>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${esc(x.area)}${x.numero?" · nº "+esc(x.numero):""}</small></li>`).join("")}</ul>
+    ${I.length>120?`<p class="sub">Mostrando 120 de ${I.length}. A lista completa está no portal.</p>`:""}
+    <div class="lnk"><a href="${esc(d.pag||"#")}" target="_blank" rel="noopener">Portal da Transparência do Estado</a></div></div>`;
+}
 function donut(arr,clic){
   const tot=arr.reduce((a,[,v])=>a+v,0)||1; let ang=-Math.PI/2; const R=50,r=30,cx=55,cy=55;
   const paths=arr.map(([k,v],i)=>{const a2=ang+v/tot*Math.PI*2*0.9999;const big=a2-ang>Math.PI?1:0;
@@ -4731,7 +4778,7 @@ document.addEventListener("click",async e=>{
 // ================= v16.7 do painel: CACHE NO APARELHO + SAÚDE DO MOTOR =================
 // Respostas de consulta ficam guardadas neste aparelho por um tempo (régua 30 min, Raio-X 1 h...). Voltar a uma tela
 // já vista abre na hora. Qualquer gravação no motor limpa esse guardado, para nunca mostrar dado velho depois de salvar.
-const API_TTL={fns:360,estaduaisRegua:360,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
+const API_TTL={fns:360,estaduaisRegua:360,emendasEstaduais:120,emendasEstaduaisAutor:120,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
 st.tempos=[];
 function apiChave(p){const e=(typeof EU!=="undefined"&&EU&&EU.email)||"anon";return "otm-c:"+e+":"+JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]))}
 function apiCacheLe(p){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(v&&Date.now()-v.t<ttl*60000)return v.d}catch(e){}return null}
