@@ -3274,7 +3274,7 @@ async function abreRaioXEst(autor){
   $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Lendo as emendas estaduais…</p></div>`;
   if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
   let d; try{d=await api({acao:"emendasEstaduaisAutor",uf,autor})}catch(e){$("dlgIn").querySelector(".pf").innerHTML+=`<p class="empty">${esc(e.message)}</p>`;return}
-  const I=d.itens||[], vivos=I.filter(x=>!/cancel|impedim/i.test(x.status)), soma=k=>vivos.reduce((a,x)=>a+(x[k]||0),0);
+  const I=d.itens||[], vivos=I.filter(x=>!/cancel|impedim|reprov/i.test(x.status)), soma=k=>vivos.reduce((a,x)=>a+(x[k]||0),0);
   const porCid={},porArea={}; vivos.forEach(x=>{porCid[x.municipio]=(porCid[x.municipio]||0)+x.previsto;porArea[x.area]=(porArea[x.area]||0)+x.previsto});
   const cids=Object.entries(porCid).sort((a,b)=>b[1]-a[1]).slice(0,12), ars=Object.entries(porArea).sort((a,b)=>b[1]-a[1]);
   const mun=kk(st.rg.mun||"");
