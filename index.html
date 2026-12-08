@@ -956,7 +956,7 @@ body:not(.ehAdmin) .soAdmin{display:none!important}
 .calRp dt{font-weight:800}.calRp dt span{display:inline-block;min-width:44px;text-align:center;background:var(--brand);color:#fff;border-radius:8px;padding:2px 6px;font-size:12px}
 .calRp dd{margin:0}.calRp dd b{color:var(--ink)}.calRp .ok{color:var(--win);font-weight:700}.calRp .no{color:var(--err);font-weight:700}
 
-body.modoCli #sb [data-view="sem"],body.modoCli #sb [data-view="qq"],body.modoCli #sb [data-view="gab"],body.modoCli #sb [data-view="saude"],body.modoCli #sb .sbCong{display:none!important}
+body.modoCli #sb [data-view="sem"],body.modoCli #sb [data-view="qq"],body.modoCli #sb [data-view="gab"],body.modoCli #sb [data-view="saude"],body.modoCli #sb [data-view="est"],body.modoCli #sb .sbCong{display:none!important}
 /* calendário de emendas (v14.8) */
 .calK{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 @media (min-width:760px){.calK{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1215,6 +1215,13 @@ body.modoCli [data-envios]{display:none!important}
 .sdLista li>i{width:12px;height:12px;border-radius:50%;background:var(--muted)}
 .sdLista .sd-verde>i{background:#16A34A}.sdLista .sd-amarelo>i{background:#F59E0B}.sdLista .sd-vermelho>i{background:#DC2626}.sdLista .sd-cinza>i{background:#CBD5E1}
 .sdLista .sd-vermelho{border-color:#FCA5A5}
+.sdFazer{margin:14px 0 6px}.sdFazer h3{font-size:16px;margin:0 0 10px}
+.sdCard{border:1px solid var(--line);border-left:6px solid #B45309;background:#FFFBEB;border-radius:12px;padding:12px 14px;margin:0 0 8px;color:#0F172A}
+.sdCard.sdV{border-left-color:#DC2626;background:#FEF2F2}.sdCard small{display:block;font-size:11px;font-weight:700;color:#B45309}.sdCard.sdV small{color:#DC2626}
+.sdCard b{display:block;font-size:15px;margin:2px 0 4px}.sdCard p{margin:3px 0;font-size:14px;color:#334155}.sdCard .sdAcao{color:#0F172A;font-weight:600}
+.sdCard code{display:inline-block;margin-top:6px;background:#EEF2FF;color:#3730A3;border-radius:6px;padding:2px 8px;font-size:13px}
+.sdOk{margin:14px 0 6px;border:1px solid #86EFAC;background:#F0FDF4;color:#14532D;border-radius:12px;padding:12px 14px;font-weight:600}
+.sdTag{display:block;margin-top:4px;font-size:12px}.sdTag.vc{color:#B91C1C;font-weight:600}.sdTag.so{color:#64748B}
 .sdLista b{display:block;color:var(--ink);font-size:14.5px}
 .sdLista span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;overflow-wrap:anywhere}
 .sdQ{text-align:right;font-size:12px;color:var(--muted)}.sdQ b{font-size:13px}.sdQ small{display:block}
@@ -1227,6 +1234,52 @@ body.modoCli [data-envios]{display:none!important}
 .sdTempos th{text-align:left;font-size:12px;color:var(--muted);font-weight:700;padding:9px 12px;border-bottom:1px solid var(--line)}
 .sdTempos td{padding:9px 12px;border-bottom:1px solid var(--track);color:var(--ink)}
 .sdTempos td.lento{color:#B91C1C;font-weight:700}.sdTempos td.medio{color:#B45309;font-weight:700}
+/* v16.8: deputados estaduais nas cidades dos clientes */
+.estNota{background:var(--watchbg);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink);margin:0 0 12px;line-height:1.5}
+.estCid{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.estH{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.estCid h3{margin:0;font-size:18px;color:var(--ink)}
+.estCid h4{margin:14px 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+.estCli{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.estNums{display:flex;flex-wrap:wrap;gap:8px 20px}
+.estNums span{font-size:12px;color:var(--muted);max-width:150px;line-height:1.3}.estNums b{display:block;font-size:20px;color:var(--ink)}
+.estTab{overflow-x:auto}
+.estTab table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px}
+.estTab th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:7px 10px;border-bottom:1px solid var(--line)}
+.estTab td{padding:8px 10px;border-bottom:1px solid var(--track);color:var(--ink);vertical-align:top}
+.estTab td b{display:block}.estTab td small{color:var(--muted);font-size:12px}
+.estTab td.estBase{color:#15803D;font-weight:700}
+.estMais{margin-top:10px}.estMais>summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--brand2);padding:6px 0}
+/* v16.9: barra de prazo, selos, gaveta de filtros, cartão rótulo-número e programas do TransfereGov */
+.pzb{margin-top:10px}.pzbT{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;color:var(--muted)}.pzbT span:first-child{color:var(--win)}
+.pzb i{display:block;height:5px;border-radius:99px;background:var(--track);margin-top:5px;overflow:hidden}.pzb i b{display:block;height:100%;border-radius:99px;background:var(--win)}
+.pzb.q .pzbT span:first-child{color:var(--accent)}.pzb.q i b{background:var(--accent)}.pzb.m .pzbT span:first-child{color:var(--sup)}.pzb.m i b{background:#F08C00}.pzb.pv .pzbT span:first-child{color:var(--sup)}
+.selo{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--track);color:var(--muted)}
+.selo.az{background:var(--watchbg);color:var(--brand)}.selo.vd{background:var(--winbg);color:var(--win)}.selo.am{background:var(--supbg);color:var(--sup)}.selo.vm{background:rgba(227,38,46,.1);color:var(--accent)}
+.rnG{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.rn{text-align:left;background:var(--tint);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit}
+.rn[aria-pressed="true"]{border-color:var(--c,var(--brand));box-shadow:0 0 0 1px var(--c,var(--brand)) inset}.rn:focus-visible,.gavO:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rn .l{display:block;font-size:12px;color:var(--muted);font-weight:700}.rn .n{display:block;font-size:28px;font-weight:800;line-height:1.15;margin-top:4px;color:var(--c,var(--brand))}.rn .s{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.gav{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center}.gavFundo{position:absolute;inset:0;background:rgba(10,16,35,.45);opacity:0;transition:opacity .2s}
+.gavP{position:relative;width:100%;max-width:560px;max-height:86vh;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(100%);transition:transform .22s ease}
+.gav.on .gavFundo{opacity:1}.gav.on .gavP{transform:none}@media(min-width:760px){.gav{align-items:center}.gavP{border-radius:20px}}@media(prefers-reduced-motion:reduce){.gavP,.gavFundo{transition:none}}
+.gavPuxa{width:40px;height:4px;border-radius:99px;background:var(--line);margin:8px auto 0}.gavH{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 4px}.gavH h3{margin:0;font-size:18px}
+.gavX{border:0;background:none;font-size:18px;color:var(--muted);cursor:pointer;padding:6px}.gavC{overflow:auto;padding:4px 18px 12px}.gavC h4{font-size:12.5px;color:var(--muted);margin:16px 0 6px;font-weight:800}
+.gavL{display:flex;flex-direction:column;gap:6px}.gavLinha{flex-direction:row;flex-wrap:wrap}
+.gavO{text-align:left;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.gavO[aria-pressed="true"]{border-color:var(--brand);background:var(--watchbg);font-weight:700}.gavO small{color:var(--muted);font-weight:700}
+.gavBusca{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;margin-bottom:6px}
+.gavA{display:flex;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}.gavA .btn{flex:1}
+.tgBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}.tgBar input{flex:1 1 220px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.tgBar select,.tgDet select{padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.tgChips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.tgChips button{font:inherit;font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer}.tgChips .m{font-size:12px;color:var(--muted);margin-left:auto}
+.tgL{display:flex;flex-direction:column;gap:10px}.tgC{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}.tgC.ab{border-color:var(--brand)}
+.tgTop{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.tgC h4{margin:9px 0 4px;font-size:15.5px;line-height:1.3}.tgC .m,.tgDet .m{font-size:12.5px;color:var(--muted)}
+.tgC .sv{margin-top:9px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--muted)}.tgC .sv span{font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--brand);color:#fff}
+.tgAc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tgDet{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}.tgDet h5{font-size:12.5px;color:var(--muted);font-weight:800;margin:14px 0 6px}
+.tgFicha{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.tgFicha div{background:var(--tint);border-radius:12px;padding:8px 10px;font-size:13px}.tgFicha small{display:block;color:var(--muted);font-size:11.5px;font-weight:700}
+.tgP{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}.tgPI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px}
+.tgPI b.v{white-space:nowrap;text-align:right}.fnsC{margin-top:6px;font-size:12.5px;color:var(--muted);background:var(--tint);border-radius:10px;padding:5px 9px;display:inline-block}.fnsC b{color:var(--win)}.fnsC b.am,.fnsRes b.am{color:var(--sup)}.fnsC span{font-size:11.5px}.fnsRes{display:flex;flex-direction:column;gap:3px;background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--win);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px}.fnsRes.inst{border-left-color:var(--brand)}.fnsRes small{color:var(--muted);font-size:11.5px}.fnsRes ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}.estCt{display:block;margin-top:2px}.estCt a{color:var(--brand);text-decoration:none;margin-right:6px}.estUfG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.estUfI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;font-size:13px}.estUfI small{color:var(--muted)}.estUfI a{color:var(--brand);text-decoration:none;word-break:break-all}.tgPI .w{grid-column:1/-1}.tgPS{display:flex;gap:5px;flex-wrap:wrap}.tgPI .o{grid-column:1/-1;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -1267,12 +1320,14 @@ body.modoCli [data-envios]{display:none!important}
     <button data-view="op" data-optab="ab">Abertos agora<small>Para OSCs, em todo o Brasil</small></button>
     <button data-view="op" data-optab="pv">Previstos<small>O que costuma abrir em breve</small></button>
     <button data-view="op" data-optab="cl">Por cliente<small>O que serve a cada instituição</small></button>
+    <button data-view="tg">Programas do TransfereGov<small>Abertos a OSC, com as propostas já enviadas</small></button>
     <button data-view="fin">Financiadores privados<small>Institutos, fundações e empresas: sites e editais</small></button>
     <button data-view="rou">Lei Rouanet<small>Quem incentiva e comparador de projeto</small></button></div>
   <div class="sbGrp"><p class="sbG">Eleições 2026</p>
     <button data-view="ap">Resultado<small>Eleitos, votação e renovação</small></button>
     <button data-view="vt">Votos por cidade<small>Onde cada candidato foi votado</small></button>
-    <button data-view="pt">Partidos e bancadas<small>Quem fica e quem chega em 2027</small></button></div>
+    <button data-view="pt">Partidos e bancadas<small>Quem fica e quem chega em 2027</small></button>
+    <button data-view="est">Estaduais dos clientes<small>Deputados estaduais eleitos e mais votados nas cidades da carteira</small></button></div>
   <div class="sbGrp"><p class="sbG">Gestão</p>
     <button data-view="cli">Clientes<small>Cadastro e portal de cada instituição</small></button>
     <button data-view="usr" class="soAdmin">Acessos<small>Quem entra no painel e no portal</small></button>
@@ -1387,6 +1442,8 @@ body.modoCli [data-envios]{display:none!important}
     <section class="card" id="rouCard" data-vw="rou" style="margin-bottom:14px"><div id="rouBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="semCard" data-vw="sem" style="margin-bottom:14px"><div id="semBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="qqCard" data-vw="qq" style="margin-bottom:14px"><div id="qqBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="tgCard" data-vw="tg" style="margin-bottom:14px"><div id="tgBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="estCard" data-vw="est" style="margin-bottom:14px"><div id="estBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="gabCard" data-vw="gab" style="margin-bottom:14px"><div id="gabBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="calCard" data-vw="cal" style="margin-bottom:14px"><div id="calBody"><p class="sub">Carregando…</p></div></section>
@@ -2150,13 +2207,20 @@ document.addEventListener("click",e=>{
   const u=t.closest(".ufc[data-uf]"); if(u){setView("uf",u.dataset.uf);return}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.map)setView("uf",e.target.dataset.map)});
-$("cityIn").addEventListener("change",()=>{
-  const v=norm($("cityIn").value); if(!v) return;
-  if(st.view==="uf"){const m=(st.muns[st.uf]||[]).find(x=>norm(x.nm)===v)||(st.muns[st.uf]||[]).find(x=>norm(x.nm).startsWith(v));if(m)abreCidade(st.uf,m.cd);return}
-  const [n,sg]=v.split(" — ");
-  for(const [uf,l] of Object.entries(st.muns)){ if(sg&&UFS[uf].toLowerCase()!==sg) continue;
-    const m=l.find(x=>norm(x.nm)===n); if(m){abreCidade(uf,m.cd);return} }
-});
+// v16.10.1: busca tolerante (sem acento, Enter ou escolha na lista), recarrega a lista de cidades se não veio
+// e, quando o nome existe em mais de um estado, mostra as opções (o estado escolhido na tela vem primeiro)
+async function buscaCidade(){
+  const bruto=$("cityIn").value, v=norm(bruto); if(!v) return; const B=$("cityBody");
+  if(!st.munOk){B.innerHTML=`<p class="sub">Carregando a lista de cidades…</p>`;await loadMuns();if(!st.munOk){B.innerHTML=`<p class="empty">Não consegui carregar a lista de cidades do TSE. Confira a conexão e tente de novo.</p>`;return}}
+  const [n,sg]=v.split(" — "), pref=(st.view==="uf"&&st.uf)||(st.vt&&st.vt.uf)||"";
+  let ach=[];for(const [uf,l] of Object.entries(st.muns)){if(sg&&norm(UFS[uf])!==sg)continue;l.forEach(m=>{const k=norm(m.nm);if(k===n)ach.push([0,uf,m]);else if(k.startsWith(n))ach.push([1,uf,m])})}
+  if(!ach.length){B.innerHTML=`<p class="empty">Nenhuma cidade encontrada para "${esc(bruto)}". Confira a grafia.</p>`;return}
+  const ex=ach.filter(a=>a[0]===0),L=(ex.length?ex:ach).sort((a,b)=>(b[1]===pref)-(a[1]===pref)||a[2].nm.localeCompare(b[2].nm,"pt-BR"));
+  if(L.length===1||(L[0][1]===pref&&ex.length&&ex.filter(a=>a[1]===pref).length===1)){abreCidade(L[0][1],L[0][2].cd);return}
+  B.innerHTML=`<p class="sub">Qual delas?</p><div class="chips">${L.slice(0,20).map(([,uf,m])=>`<button class="btn ghost sm" data-cxabre="${uf}|${m.cd}">${esc(m.nm)} — ${esc(UFS[uf])}</button>`).join(" ")}</div>`}
+$("cityIn").addEventListener("change",buscaCidade);
+$("cityIn").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();buscaCidade()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cxabre]");if(!b)return;const [uf,cd]=b.dataset.cxabre.split("|");abreCidade(uf,cd)});
 
 
 // ======== Mandato atual (Câmara) e renovação ========
@@ -3085,6 +3149,7 @@ async function carregaRegua(){
     $("rgL").textContent=e.message==="sem-link"?"Conecte a planilha (card no fim da página).":"Não consegui ler a planilha. Se você atualizou o script, publique a nova versão (Gerenciar implantações → editar → Nova versão).";$("rgList").innerHTML="";return}
   try{await enriqueceMandato(d,uf)}catch(e){}
   st.rg.dados=d; st.rg.mapaParl=false; renderRegua(); if(VIEW==="rg") desenhaMapaRg(); else st.rg.mapaPend=true;
+  carregaFnsRg(uf,mun,cliA&&cliA.cnpj||"");
   clearTimeout(st.rg.tBc); st.rg.tBc=setTimeout(()=>{if(st.bc.uf!==uf) carregaBancada(uf)},2500);
   agendaVarr(uf,mun,area,0);
 }
@@ -3135,14 +3200,14 @@ function renderRegua(){
     h+=`<li data-rg="${esc(o.autor)}" class="${st.rg.sel===o.autor?"on":""} ${o.grupo===3?"fora":""} ${o.score>=70?"t-alto":o.score>=40?"t-medio":""}"><span class="n">${i}</span>${fotoDe(o)}<div>
       <div class="nm"><b>${esc(nomeDe(o))}</b><span class="sc" style="color:${c}">${o.score}</span></div>
       <div class="sbar" role="img" aria-label="Potencial ${t}, nota ${o.score}"><i style="width:${Math.max(3,o.score)}%;background:${c}"></i></div>
-      <div class="det">${tagDe(o)}${eleicao26(o)}${typeof pillRel==="function"?pillRel(nomeDe(o)):""}</div>${o.porque.length?`<ul class="pq">${o.porque.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></li>`});
+      <div class="det">${tagDe(o)}${eleicao26(o)}${typeof pillRel==="function"?pillRel(nomeDe(o)):""}</div>${fnsChip(o)}${o.porque.length?`<ul class="pq">${o.porque.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div></li>`});
   if(g0) h+="</ol>";
   if(!vis.length) h=`<p class="empty">Ninguém com esse filtro.</p>`;
   if(L.length>vis.length) h+=`<button class="more" data-rgall>Ver todos (${L.length})</button>`;
   const ufR=(st.rg.uf||"").toLowerCase(), R=st.cam&&st.cam[ufR]&&st.cam[ufR].status==="ok"?renovacao(ufR):null;
   if(R&&R.novos.length&&st.rg.f==="todos"){
     h+=`<div class="grpT">Chegam em 2027: novos deputados eleitos em ${esc(UFS[ufR])} (${R.novos.length})</div><p class="sub" style="margin:2px 0 6px">Ainda sem histórico de emendas federais. Toque para ver onde foram votados: quem teve voto na cidade é a porta de entrada.</p><ul class="cl novos">${R.novos.slice().sort((a,b)=>b.c.votos-a.c.votos).map(i=>itemRen(i,it=>situacao(it.c)[1])).join("")}</ul>`}
-  $("rgList").innerHTML=h; if(typeof ligaFotos==="function") ligaFotos($("rgList"));
+  $("rgList").innerHTML=fnsResumo()+h; if(typeof ligaFotos==="function") ligaFotos($("rgList"));
   $("rgCidCard").hidden=!d.topCidades.length;
   if(d.topCidades.length){const mx=d.topCidades[0][1];
     $("rgCidT").textContent=`Para onde vai ${area==="todas as áreas"?"o recurso":"o recurso de "+area.toLowerCase()} em ${UFS[st.rg.uf]}`;
@@ -3177,6 +3242,7 @@ async function abrePerfil(autor,src){
     ${o.sub.length?`<h4>Tipos de projeto ${d.area?"em "+esc(d.area.toLowerCase()):""}</h4>${barras2(o.sub,o.sub[0][1])}`:""}
     ${o.vizCid.length?`<h4>Cidades vizinhas atendidas</h4>${barras2(o.vizCid.map(([k,v])=>[tc(k),v]),o.vizCid[0][1])}`:""}
     ${typeof blocoRel==="function"?blocoRel(nm):""}
+    ${src==="rg"?fnsBlocoPerfil(o):""}
     <h4>Projetos que ele apadrinhou (TransfereGov)</h4><div id="pfPj"><p class="sub">Carregando…</p></div>
     <h4>Mapa de onde mandou em ${esc(ufN)}</h4><div class="mapW" id="pfMapa"><p class="sub">Carregando o mapa…</p></div>
     <h4>Para onde mandou (toque para ver o detalhe)</h4><div id="pfCid"><p class="sub">Carregando…</p></div>
@@ -3498,11 +3564,13 @@ const VIEWS={ini:["capt","Início",""],
   qq:["capt","Quem é quem","Presidentes da Câmara e do Senado, Mesas, líderes, comando das comissões e da CMO, coordenadores das frentes das áreas dos clientes. Com foto, telefone, e-mail e gabinete."],
   cal:["capt","Calendário de emendas","Prazos oficiais do ano: indicação de beneficiários, cadastro de propostas, impedimentos técnicos, ajustes e empenho. O motor confere todo dia e avisa por e-mail quando muda."],
   op:["capt","Editais e chamamentos","Editais, chamamentos e programas que OSCs podem disputar, por estado e área. Busca diária em ministérios, diários oficiais, notícias e curadorias."],
+  tg:["capt","Programas do TransfereGov","Programas federais com janela aberta para proposta voluntária, emenda ou beneficiário específico, com quem pode pleitear, prazo e as propostas que outras instituições já enviaram. Atualizado todo dia a partir dos dados abertos do TransfereGov."],
   fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: associados do GIFE e nomes indicados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. O motor lê os sites todo domingo e avisa na segunda o que mudou."],
   rou:["capt","Lei Rouanet","Quem mais incentiva pela Rouanet desde 1992 e um comparador: cole o resumo do seu projeto e veja os parecidos da base do SALIC, o que eles trazem e o que ajustar."],
   pj:["capt","Projetos aprovados","Projetos que já viraram emenda no TransfereGov. Compare a sua ideia ou um PDF."],
   ap:["dados","Resultado da eleição","Eleitos, votação, mapa e renovação, por estado e cargo."],
   vt:["dados","Votos por cidade","Onde cada candidato foi votado e quem foi mais votado em cada cidade."],
+  est:["capt","Deputados estaduais nas cidades dos clientes","Para cada cidade da carteira: os deputados estaduais (no DF, distritais) eleitos em 2026 e os mais votados ali, com a fatia da cidade e quanto cada um depende dela. Serve para escolher a quem pedir emenda estadual a partir de 2027."],
   pt:["dados","Partidos e bancadas","Toque num partido para ver os eleitos dele; toque no rosto para abrir o dossiê. Embaixo, quem fica e quem sai da bancada."],
   cli:["capt","Clientes","Instituições atendidas: dados usados na régua e no ofício."],
   saude:["capt","Saúde do motor","Cada rotina automática com a hora em que rodou pela última vez: verde em dia, amarelo atrasada, vermelho parada, com erro ou não instalada. Também mostra os erros recentes e quanto tempo cada consulta do painel leva."],
@@ -3513,7 +3581,7 @@ const HINT_CLI={cal:"Prazos oficiais das emendas parlamentares: quando os parlam
 const VIEW_ALIAS={mapa:"rg",hs:"rg",exp:"dos",rk:"dos",bc:"pt",cx:"vt",base:"ap",ren:"ap"};
 function marcaViews(){
   const q=(sel,v)=>{const el=typeof sel==="string"?document.querySelector(sel):sel;if(el)el.dataset.vw=v};
-  q("#iniCard","ini"); const sm=$("sim")&&$("sim").closest("label"); if(sm) q(sm,"ap vt pt"); const T="rg dos cal pj sem qq gab saude fin rou ap vt pt cli con usr"; q("#vHero",T); q(".ttl",T); q("#vHint",T); q(".rule",T);
+  q("#iniCard","ini"); const sm=$("sim")&&$("sim").closest("label"); if(sm) q(sm,"ap vt pt"); const T="rg dos cal pj sem qq gab saude est tg fin rou ap vt pt cli con usr"; q("#vHero",T); q(".ttl",T); q("#vHint",T); q(".rule",T);
   q("#pCapt .hero","rg"); q("#rgKpi","rg"); q("#mapCardRg","rg"); q("#pCapt .rgGrid","rg"); q("#rgCidCard","rg"); q("#hsCard","rg");
   q("#dosCard","dos"); q("#dosBoxCard","dos"); q("#rkCard","dos"); q("#expCard","nenhum");
   q("#bcCard","pt"); q("#pjCard","pj"); q("#cliCard","cli");
@@ -3529,7 +3597,7 @@ function marcaViews(){
 let VIEW="rg";
 function irPara(v,semRolar){
   if(VIEW_ALIAS[v]) v=VIEW_ALIAS[v]; if(!VIEWS[v]) v="ini";
-  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
+  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude|est)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
   if(v==="usr"&&!(EU&&EU.perfil==="admin")) v="ini";
   VIEW=v; try{localStorage.setItem("otm-view2",v)}catch(e){}
   if(st.pane!==VIEWS[v][0]) _setPane2(VIEWS[v][0]);
@@ -3541,7 +3609,7 @@ function irPara(v,semRolar){
   if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
   if(VIEWS[v][0]==="dados"&&!st.apOk&&v!=="vt"){st.apOk=true;load()}
   if(v==="dos"&&!rkFeito){rkFeito=true;carregaRank()}       // apuração só carrega quando for usada
-  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
+  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
   if(v==="hs"&&$("hsCard").hidden){$("vEmpty").hidden=false;$("vEmpty").textContent="Ainda não há registros dos Cadernos Parlamentares para esta instituição. Escolha um cliente na Régua de potencial."}else $("vEmpty").hidden=true;
   fechaSb(); if(!semRolar) window.scrollTo({top:0});
 }
@@ -4073,7 +4141,7 @@ function filtraOp(){
 function cardOp(o,cls){
   const cor=OP_COR[o.area]||OP_COR.Outras,dd=diasAte(o.prazo),sit=o.situacao,sc=sit==="Aberto"?"ab":sit==="Previsto"?"pv":"an";
   const lugar=lugarOp(o);
-  const pz=o.prazo?`<div class="pz ${dd!=null&&dd<=7?"q":""}">⏳ ${dd===0?"Fecha hoje":dd===1?"Fecha amanhã":dd>1?`Faltam ${dd} dias`:"Prazo"} · ${esc(o.prazo)}</div>`:(sit==="Previsto"&&o.abertura?`<div class="pz">📅 Abre em ${esc(o.abertura)}</div>`:"");
+  const pz=o.prazo&&dd!=null&&dd>=0?barraPrazo(o.prazo,sit==="Previsto"?o.abertura:(o.abertura||""),""):o.prazo?`<div class="pz ${dd!=null&&dd<=7?"q":""}">⏳ ${dd===0?"Fecha hoje":dd===1?"Fecha amanhã":dd>1?`Faltam ${dd} dias`:"Prazo"} · ${esc(o.prazo)}</div>`:(sit==="Previsto"&&o.abertura?`<div class="pz">📅 Abre em ${esc(o.abertura)}</div>`:"");
   return `<article class="opC" style="--cor:${cor}"><div class="tg"><span class="opT ${sc}"><i></i>${esc(sit==="Anunciado"?"Anunciado · confirmar prazo":sit)}</span><span class="opT">${OP_IC[o.area]||""} ${esc(o.area)}</span><span class="opT">${esc(lugar)}</span><span class="opT">${esc(String(o.tipo).replace("Programa Transferegov – ","Transferegov · "))}</span></div>
     <h4>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.titulo)}</a>`:esc(o.titulo)}</h4>
     <div class="m">${esc(o.orgao&&o.orgao!==o.fonte?tc(o.orgao)+" · ":"")}${esc(o.fonte||"")}${o.encontrado?(/^Página oficial/.test(o.tipo)?" · na lista desde ":" · publicado em ")+esc(o.encontrado):""}</div>${(()=>{const p=dPubOp(o),dd2=p?Math.round((Date.now()-p)/864e5):null;return !o.prazo&&o.situacao!=="Previsto"&&dd2!=null&&dd2>20?`<div class="m" style="color:var(--loss,#C2410C)"><b>Publicado há ${dd2} dias e sem prazo confirmado.</b> Confira no edital antes de indicar ao cliente.</div>`:""})()}
@@ -4494,7 +4562,7 @@ document.addEventListener("click",e=>{
 // ================= v16.6: menu em grupos que abrem e fecham, com busca =================
 const SB_CHAVES={rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
   sem:"agenda congresso câmara senado comissão reunião audiência semana visita",qq:"quem é quem presidente líder comissão cmo contato telefone",gab:"gabinete gabinetes contato telefone e-mail email suplente titular deputado senador assessor sala anexo mandato",op:"edital editais chamamento chamada pública oportunidade",fin:"financiador instituto fundação empresa privado gife",rou:"rouanet cultura incentivo salic",
-  ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste",saude:"saúde motor rotina atualizando parado erro lento demora tempo gatilho"};
+  ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste",tg:"transferegov programa programas convênio convenio proposta voluntária termo de fomento colaboração siconv discricionária",est:"estadual estaduais deputado deputada assembleia alesp almg ales base eleitoral cidade cliente distrital",saude:"saúde motor rotina atualizando parado erro lento demora tempo gatilho"};
 function montaMenuSb(){
   const sb=$("sb"); if(!sb||sb.dataset.v166) return; sb.dataset.v166="1";
   const ini=sb.querySelector(".sbIni");
@@ -4637,7 +4705,7 @@ document.addEventListener("click",async e=>{
 // ================= v16.7 do painel: CACHE NO APARELHO + SAÚDE DO MOTOR =================
 // Respostas de consulta ficam guardadas neste aparelho por um tempo (régua 30 min, Raio-X 1 h...). Voltar a uma tela
 // já vista abre na hora. Qualquer gravação no motor limpa esse guardado, para nunca mostrar dado velho depois de salvar.
-const API_TTL={regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
+const API_TTL={fns:360,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
 st.tempos=[];
 function apiChave(p){const e=(typeof EU!=="undefined"&&EU&&EU.email)||"anon";return "otm-c:"+e+":"+JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]))}
 function apiCacheLe(p){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(v&&Date.now()-v.t<ttl*60000)return v.d}catch(e){}return null}
@@ -4648,7 +4716,7 @@ function apiCacheLimpa(){try{JSON.parse(localStorage.getItem("otm-cidx")||"[]").
 function regTempo(acao,ms,cache){st.tempos.push({acao,ms,cache,t:Date.now()});if(st.tempos.length>80)st.tempos.shift()}
 
 // ---- tela Saúde do motor ----
-const SAUDE_LAB={saude:"Saúde do motor",regua:"Quem pode mandar emenda (régua)",deputado:"Raio-X do parlamentar",autores:"Busca de parlamentar",emendas:"Lista de emendas",status:"Situação do motor",clientes:"Clientes",calendario:"Calendário de emendas",semana:"Semana no Congresso",quem:"Quem é quem",gabinetes:"Gabinetes",oportunidades:"Oportunidades",portal:"Portal do cliente",relac:"Cadernos parlamentares",projetos:"Projetos",financiadores:"Financiadores",rouanet:"Lei Rouanet",votos:"Votos",votosCidade:"Votos por cidade",parlamentares:"Parlamentares",enviosDoCliente:"Envios do cliente",contatosGabinete:"Contatos de gabinete",usuarios:"Acessos"};
+const SAUDE_LAB={estaduais:"Estaduais dos clientes",saude:"Saúde do motor",regua:"Quem pode mandar emenda (régua)",deputado:"Raio-X do parlamentar",autores:"Busca de parlamentar",emendas:"Lista de emendas",status:"Situação do motor",clientes:"Clientes",calendario:"Calendário de emendas",semana:"Semana no Congresso",quem:"Quem é quem",gabinetes:"Gabinetes",oportunidades:"Oportunidades",portal:"Portal do cliente",relac:"Cadernos parlamentares",projetos:"Projetos",financiadores:"Financiadores",rouanet:"Lei Rouanet",votos:"Votos",votosCidade:"Votos por cidade",parlamentares:"Parlamentares",enviosDoCliente:"Envios do cliente",contatosGabinete:"Contatos de gabinete",usuarios:"Acessos"};
 st.saude={d:null,carregando:false};
 async function abreSaude(){
   const B=$("saudeBody"); if(!B||st.saude.carregando) return; st.saude.carregando=true;
@@ -4668,7 +4736,10 @@ function renderSaude(){
   B.innerHTML=`<div class="sdTopo"><p class="sub" style="margin:0">Conferido em ${esc(d.em||"")}${d.indices?` · resumos da busca rápida: ${esc(d.indices)}`:""}</p><button type="button" class="btn ghost sm" id="sdAtual">Conferir de novo</button></div>
     ${d.cota?`<p class="sdAviso">${esc(d.cota)}. Rode <b>liberarCota</b> no Apps Script se precisar destravar antes.</p>`:""}
     <div class="calK"><div><b style="color:#15803D">${cnt("verde")}</b><span>em dia</span></div><div><b style="color:#B45309">${cnt("amarelo")}</b><span>atrasadas ou com aviso</span></div><div><b style="color:#B91C1C">${cnt("vermelho")}</b><span>paradas, com erro ou não instaladas</span></div><div><b style="color:var(--muted)">${cnt("cinza")}</b><span>sem registro ainda</span></div></div>
-    <ul class="sdLista">${R.slice().sort((a,b)=>ord[a.cor]-ord[b.cor]).map(r=>`<li class="sd-${r.cor}"><i aria-hidden="true"></i><div><b>${esc(r.nome)}</b>${r.aviso?`<span>${esc(r.aviso)}</span>`:""}</div><div class="sdQ">${r.ultima?`<b>${idade(r.idadeH)}</b><small>${esc(r.ultima)}</small>`:"<small>sem registro</small>"}<small>${esp(r.esperadoH)}</small></div></li>`).join("")}</ul>
+    ${(()=>{const P=R.filter(r=>r.cor==="vermelho"&&!r.sozinho), I=d.implantacao||[];   /* v16.10.2: o que fazer agora */
+      if(!P.length&&!I.length) return `<div class="sdOk">Nada para você fazer agora. As rotinas em amarelo, se houver, o motor resolve sozinho.</div>`;
+      return `<div class="sdFazer"><h3>O que fazer agora</h3>${P.map(r=>`<div class="sdCard sdV"><small>Precisa de você</small><b>${esc(r.nome)}</b><p>${esc(r.aviso)}</p><p class="sdAcao">${esc(r.acao||"")}</p>${r.comando?`<code>${esc(r.comando)}</code>`:""}</div>`).join("")}${I.map(x=>`<div class="sdCard sdI"><small>Falta implantar</small><b>${esc(x.titulo)}</b><p class="sdAcao">${esc(x.passo)}</p>${x.comando?`<code>${esc(x.comando)}</code>`:""}</div>`).join("")}<p class="sub" style="margin:6px 0 0">Como rodar: no Apps Script, escolha a função na lista ao lado de Depurar e clique em <b>Executar</b>.</p></div>`})()}
+    <ul class="sdLista">${R.slice().sort((a,b)=>ord[a.cor]-ord[b.cor]).map(r=>`<li class="sd-${r.cor}"><i aria-hidden="true"></i><div><b>${esc(r.nome)}</b>${r.aviso?`<span>${esc(r.aviso)}</span>`:""}${r.acao&&r.cor!=="verde"?`<span class="sdTag ${r.sozinho?"so":"vc"}">${r.sozinho?"Resolve sozinho":"Precisa de você"} · ${esc(r.acao)}</span>`:""}</div><div class="sdQ">${r.ultima?`<b>${idade(r.idadeH)}</b><small>${esc(r.ultima)}</small>`:"<small>sem registro</small>"}<small>${esp(r.esperadoH)}</small></div></li>`).join("")}</ul>
     <h3 class="iniH">Erros dos últimos 3 dias</h3>
     ${(d.erros||[]).length?`<ul class="sdErros">${d.erros.map(e=>`<li><span>${esc(e[0])}</span><b>${esc(e[1])}</b> ${esc(e[2])}</li>`).join("")}</ul>`:`<p class="sub">Nenhum erro registrado no Log nos últimos 3 dias.</p>`}
     <h3 class="iniH">Tempo das consultas</h3>
@@ -4677,6 +4748,172 @@ function renderSaude(){
     ${navL.length?`<table><thead><tr><th>Consulta</th><th>No seu aparelho (mediana)</th><th>Do aparelho</th><th>Vezes</th></tr></thead><tbody>${navL.map(t=>`<tr><td>${esc(SAUDE_LAB[t.a]||t.a)}</td><td class="${t.med>8000?"lento":t.med>3000?"medio":""}">${t.med==null?"—":seg(t.med)}</td><td>${t.c}</td><td>${t.n}</td></tr>`).join("")}</tbody></table>`:""}</div>`;
 }
 document.addEventListener("click",e=>{if(e.target.id==="sdAtual"){st.saude.d=null;abreSaude()}});
+
+// ================= v16.8 do painel: DEPUTADOS ESTADUAIS NAS CIDADES DOS CLIENTES (Etapa A) =================
+st.est={d:null,carregando:false,abertos:{}};
+async function abreEst(forca){
+  const B=$("estBody"); if(!B||st.est.carregando) return;
+  if(st.est.d&&!forca){renderEst();return}
+  st.est.carregando=true; if(!st.est.d) B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div><div class="skel" style="margin-top:8px"></div>`;
+  try{st.est.d=await api(forca?{acao:"estaduais",forca:"1",_t:String(Date.now())}:{acao:"estaduais"})}
+  catch(e){if(e.message!=="login")B.innerHTML=`<p class="empty">Não consegui ler os deputados estaduais: ${esc(e.message)}${/inválida|desconhecida/i.test(e.message)?" (atualize o motor para a v17.1)":""}</p>`;st.est.carregando=false;return}
+  st.est.carregando=false; renderEst();
+}
+function renderEst(){
+  const B=$("estBody"),d=st.est.d; if(!B||!d) return;
+  const n=x=>Number(x||0).toLocaleString("pt-BR"), p=x=>x==null?"—":String(x).replace(".",",")+"%";
+  const ct=h=>h?`<small class="estCt">${h.email?`<a href="mailto:${esc(h.email.split(" / ")[0])}">✉ ${esc(h.email.split(" / ")[0])}</a>`:""}${h.tel?` <a href="tel:${esc(h.tel.replace(/[^\d+]/g,""))}">☎ ${esc(h.tel)}</a>`:""}${h.gab?` · ${esc(h.gab)}`:""}${!h.email&&!h.tel&&!h.gab?"contato não veio da Assembleia":""}</small>`:"";
+  const linha=c=>`<tr><td><b>${esc(c.nome)}</b>${c.hoje?' <span class="selo vd">Deputado hoje</span>':""}<small>${esc(c.partido)}${c.situacao?" · "+esc(c.situacao):""}</small>${ct(c.hoje)}</td><td>${n(c.votos)}</td><td>${p(c.pct)}</td><td>${c.pos}º</td><td title="Votos nesta cidade ÷ total do deputado no estado" class="${(c.peso||0)>=5?"estBase":""}">${p(c.peso)}${(c.peso||0)>=5?" · base":""}</td></tr>`;
+  const tab=(L,vazio)=>L.length?`<div class="estTab"><table><thead><tr><th>Deputado</th><th>Votos na cidade</th><th>% da cidade</th><th>Posição na cidade</th><th>Peso da cidade no total dele</th></tr></thead><tbody>${L.map(linha).join("")}</tbody></table></div>`:`<p class="sub">${vazio}</p>`;
+  const cid=d.cidades||[];
+  B.innerHTML=`<p class="estNota"><b>Mandato 2027–2030, posse em 1º/2/2027.</b> Até lá, quem vota as emendas estaduais, inclusive as do orçamento estadual de 2027 em votação agora, são os deputados atuais: eles aparecem com o selo <b>Deputado hoje</b> e o contato do gabinete. O <b>peso da cidade</b> mostra quanto o deputado depende dela: 5% ou mais já é base eleitoral relevante.</p>
+    <div class="sdTopo"><p class="sub" style="margin:0">${cid.length} ${cid.length===1?"cidade":"cidades"} da carteira · TSE, resultado oficial de 2026${d.em?` · lido em ${esc(d.em)}`:""}</p><button type="button" class="btn ghost sm" id="estAtual">Ler de novo do TSE</button></div>
+    ${d.aviso?`<p class="empty">${esc(d.aviso)}</p>`:""}
+    ${cid.map((c,i)=>{const k=c.uf+"|"+c.cidade, ab=st.est.abertos[k];
+      if(c.erro) return `<section class="estCid"><h3>${esc(c.cidade)}/${esc(c.uf)}</h3><p class="estCli">${esc(c.clientes.join(", "))}</p><p class="sdAviso">${esc(c.erro)}</p></section>`;
+      const forte=c.eleitos.filter(x=>(x.peso||0)>=5);
+      return `<section class="estCid"><div class="estH"><div><h3>${esc(c.cidade)}/${esc(c.uf)}</h3><p class="estCli">${esc(c.clientes.join(", "))}</p></div>
+        <div class="estNums"><span><b>${c.eleitos.length}</b>${c.cargo==="distrital"?"distritais":"estaduais"} eleitos com voto aqui</span><span><b>${p(c.votaramEmEleitos)}</b>dos votos da cidade foram para eleitos</span><span><b>${forte.length}</b>têm a cidade como base (peso ≥ 5%)</span></div></div>
+        ${(c.atuaisAqui||[]).length?`<h4>Já são deputados hoje e tiveram voto aqui em 2026</h4><p class="sub" style="margin:0 0 6px">Quem procurar agora para emenda estadual: estão no mandato até 31/1/2027 e conhecem a cidade pelo voto.</p>${tab(c.atuaisAqui,"")}`:(d.mandato&&d.mandato[c.uf]&&!d.mandato[c.uf].n?`<p class="sdAviso">A lista de deputados em exercício ${d.mandato[c.uf].casa?"da "+esc(d.mandato[c.uf].casa)+" ":""}ainda não foi lida. No Apps Script, rode <code>instalarAssembleias</code> (ou preencha a aba "Deputados estaduais (manual)").</p>`:"")}
+        <h4>Eleitos, do mais votado na cidade ao menos votado</h4>${tab(ab?c.eleitos:c.eleitos.slice(0,8),"Nenhum eleito recebeu voto registrado nesta cidade.")}
+        ${c.eleitos.length>8?`<button type="button" class="iniMais" data-estab="${esc(k)}">${ab?"Mostrar menos":`Ver todos os ${c.eleitos.length} eleitos`}</button>`:""}
+        <details class="estMais"><summary>Mais votados na cidade (inclui quem não se elegeu) e primeiros suplentes</summary><h4>Os 10 mais votados</h4>${tab(c.top,"")}<h4>Suplentes com mais voto aqui</h4>${tab(c.suplentes,"Nenhum suplente entre os votados.")}</details></section>`}).join("")}
+    ${[...new Set(cid.map(c=>c.uf))].map(uf=>{const m=(d.mandato||{})[uf]||{};return `<details class="estMais estUf" data-estuf="${esc(uf)}"><summary>Todos os deputados ${uf==="DF"?"distritais":"estaduais"} em exercício hoje · ${esc(m.casa||uf)}${m.n?` (${m.n})`:""}</summary><div class="estUfL" id="estUf-${esc(uf)}"><p class="sub">Carregando…</p></div></details>`}).join("")}`;
+}
+// v16.9 (Etapa B): lista completa da Assembleia, carregada só quando abre
+st.ale=null;
+async function abreEstUf(uf){const B=$("estUf-"+uf);if(!B)return;
+  try{if(!st.ale)st.ale=await api({acao:"assembleias"})}catch(e){B.innerHTML=`<p class="empty">Não consegui ler: ${esc(e.message)}${/inválida|desconhecida/i.test(e.message)?" (atualize o motor para a v17.1)":""}</p>`;return}
+  const A=(st.ale.porUf||{})[uf];if(!A||!A.lista.length){B.innerHTML=`<p class="empty">Lista ainda não lida. No Apps Script, rode <code>instalarAssembleias</code>; se a Assembleia não publicar a lista, preencha a aba "Deputados estaduais (manual)".</p>`;return}
+  B.innerHTML=`<input type="search" class="gavBusca" data-estufq="${esc(uf)}" placeholder="Buscar nome ou partido" aria-label="Buscar deputado">
+    <div class="estUfG">${A.lista.map(x=>`<div class="estUfI" data-n="${esc(nrm(x.nome+" "+x.partido))}"><b>${esc(x.nome)}</b><small>${esc(x.partido||"")}${x.manual?" · preenchido à mão":""}</small>${x.email?`<a href="mailto:${esc(x.email.split(" / ")[0])}">✉ ${esc(x.email.split(" / ")[0])}</a>`:""}${x.tel?`<a href="tel:${esc(x.tel.replace(/[^\d+]/g,""))}">☎ ${esc(x.tel)}</a>`:""}${x.gab?`<small>${esc(x.gab)}</small>`:""}</div>`).join("")}</div>
+    <p class="sub" style="margin-top:8px">Fonte: ${esc(A.casa)}${A.pag?` · <a href="${esc(A.pag)}" target="_blank" rel="noopener">página oficial ↗</a>`:""}${st.ale.atualizado?" · conferido em "+esc(st.ale.atualizado):""}. O motor confere toda segunda.</p>`}
+document.addEventListener("toggle",e=>{const t=e.target;if(t.matches&&t.matches("details[data-estuf]")&&t.open)abreEstUf(t.dataset.estuf)},true);
+document.addEventListener("input",e=>{const t=e.target;if(!t.matches||!t.matches("[data-estufq]"))return;const q=nrm(t.value);t.parentElement.querySelectorAll(".estUfI").forEach(x=>x.style.display=!q||x.dataset.n.includes(q)?"":"none")});
+document.addEventListener("click",e=>{const t=e.target; if(!t.closest||!t.closest("#estBody")) return;
+  if(t.id==="estAtual"){abreEst(true);return}
+  const a=t.closest("[data-estab]"); if(a){st.est.abertos[a.dataset.estab]=!st.est.abertos[a.dataset.estab];renderEst()}});
+
+
+// ================= v16.9 do painel: BARRA DE PRAZO, GAVETA DE FILTROS E PROGRAMAS DO TRANSFEREGOV =================
+// barra de prazo: quanto falta da janela (início → fim). Vermelha até 7 dias, laranja até 15, verde depois.
+function barraPrazo(fim,ini,rot){const df=dBR(fim);if(!df)return "";const h=new Date();h.setHours(0,0,0,0);const d=Math.round((df-h)/864e5);if(d<0)return "";
+  const di=dBR(ini),abre=!!(di&&di>h),tot=di?Math.max(1,Math.round((df-di)/864e5)):60,fr=abre?0:Math.max(.03,Math.min(1,d/tot)),c=abre?"pv":d<=7?"q":d<=15?"m":"ok";
+  const txt=abre?(()=>{const a=Math.round((di-h)/864e5);return a===1?"Abre amanhã":`Abre em ${a} dias`})():d===0?"Fecha hoje":d===1?"Fecha amanhã":`${d} dias restantes`;
+  return `<div class="pzb ${c}"><div class="pzbT"><span>${rot?esc(rot)+" · ":""}${txt}</span><span>${abre?"de "+esc(ini)+" a ":"até "}${esc(fim)}</span></div><i><b style="width:${Math.round(fr*100)}%"></b></i></div>`}
+// gaveta de filtros: sobe de baixo no celular, abre no meio no computador
+st.gav=null;
+function abreGav(tit,html,ao){fechaGav();const g=document.createElement("div");g.id="gav";g.className="gav";
+  g.innerHTML=`<div class="gavFundo" data-gavfecha></div><div class="gavP" role="dialog" aria-modal="true" aria-label="${esc(tit)}"><div class="gavPuxa"></div><div class="gavH"><h3>${esc(tit)}</h3><button type="button" class="gavX" data-gavfecha aria-label="Fechar">✕</button></div><div class="gavC">${html}</div><div class="gavA"><button type="button" class="btn ghost" data-gavlimpa>Limpar filtros</button><button type="button" class="btn" data-gavaplica>Aplicar</button></div></div>`;
+  document.body.appendChild(g);st.gav=ao||{};requestAnimationFrame(()=>g.classList.add("on"));const x=g.querySelector(".gavX");if(x)x.focus()}
+function fechaGav(){const g=$("gav");if(g)g.remove();st.gav=null}
+function gavValores(){const o={};document.querySelectorAll("#gav [data-gk]").forEach(b=>{if(!(b.dataset.gk in o))o[b.dataset.gk]="";if(b.getAttribute("aria-pressed")==="true")o[b.dataset.gk]=b.dataset.gv});return o}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#gav"))return;
+  if(t.closest("[data-gavfecha]")){fechaGav();return}
+  const o=t.closest("[data-gk]");if(o){document.querySelectorAll(`#gav [data-gk="${o.dataset.gk}"]`).forEach(b=>b.setAttribute("aria-pressed",String(b===o)));return}
+  if(t.closest("[data-gavlimpa]")){if(st.gav&&st.gav.limpa)st.gav.limpa();fechaGav();return}
+  if(t.closest("[data-gavaplica]")){const v=gavValores();const f=st.gav&&st.gav.aplica;fechaGav();if(f)f(v)}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gav"))fechaGav()});
+document.addEventListener("input",e=>{const t=e.target;if(!t.matches||!t.matches("#gav [data-gavbusca]"))return;const q=nrm(t.value);
+  document.querySelectorAll(`#gav [data-gk="${t.dataset.gavbusca}"]`).forEach(b=>{b.style.display=!q||b.dataset.gv===""||nrm(b.textContent).includes(q)?"":"none"})});
+
+// ---- Programas do TransfereGov (arquivo gerado pela ação do GitHub "Programas TransfereGov") ----
+st.tg={d:null,carregando:false,erro:"",q:"",f:{quem:"osc",tipo:"",mod:"",org:"",uf:""},ord:"prazo",kpi:"",lim:30,ab:null,pUf:""};
+try{const s=JSON.parse(store.get("otm-tgf")||"null");if(s)Object.assign(st.tg.f,s)}catch(e){}
+const TG_TIPO={voluntaria:"Proposta voluntária",emenda:"Emenda parlamentar",especifico:"Beneficiário específico"};
+const tgMi=v=>{v=Number(v)||0;return v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":v>=1e3?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":v?"R$ "+Math.round(v).toLocaleString("pt-BR"):"—"};
+function tgPrep(p){const h=new Date();h.setHours(0,0,0,0);const n=nrm(p.nome+" "+p.orgao),a=OP_AREA_RX.find(([,rx])=>rx.test(n));p.area=a?a[0]:"Outras";
+  const ab=p.jan.filter(j=>{const i=dBR(j[1]),f=dBR(j[2]);return f&&f>=h&&(!i||i<=h)}),pv=p.jan.filter(j=>{const i=dBR(j[1]);return i&&i>h});
+  p.aberto=ab.length>0;p.jp=(ab.length?ab:pv).slice().sort((x,y)=>dBR(x[2])-dBR(y[2]))[0]||p.jan[0];p.dias=diasAte(p.jp[2]);return p}
+function tgServe(p,c){if(!p.osc)return false;const cu=String(c.uf||"").toUpperCase();if(p.ufs.length&&!p.ufs.includes(cu))return false;const as=areasDoTema(c.tema||"");return !as.length||p.area==="Outras"||as.includes(p.area)}
+async function abreTg(forca){const B=$("tgBody");if(!B||st.tg.carregando)return;if(st.tg.d&&!forca){renderTg();return}
+  st.tg.carregando=true;if(!st.tg.d)B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div><div class="skel" style="margin-top:8px"></div>`;
+  try{const j=await dfJson("transferegov-programas.json");j.programas.forEach(tgPrep);st.tg.d=j;st.tg.erro=""}
+  catch(e){st.tg.erro=e.message==="semdados"?"semdados":e.message}
+  st.tg.carregando=false;renderTg()}
+function tgFiltra(){const d=st.tg.d,f=st.tg.f,q=nrm(st.tg.q.trim()),cl=getCli();
+  return d.programas.filter(p=>(f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true)&&(!f.tipo||p.jan.some(j=>j[0]===f.tipo))&&(!f.mod||p.mod===f.mod)&&(!f.org||p.orgao===f.org)
+    &&(!f.uf||!p.ufs.length||p.ufs.includes(f.uf))&&(!q||nrm(p.nome+" "+p.orgao+" "+p.cod+" "+p.acao).includes(q))
+    &&(st.tg.kpi==="fe"?p.aberto&&p.dias!=null&&p.dias<=15:st.tg.kpi==="pv"?!p.aberto:st.tg.kpi==="cl"?cl.some(c=>tgServe(p,c)):true))}
+function tgSitCurta(s){const n=nrm(s);return /APROVAD/.test(n)?"Aprovada":/CELEBRAD|ASSINAD/.test(n)?"Assinada":/EXECUC/.test(n)?"Em execução":/REJEIT/.test(n)?"Rejeitada":/CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"Cancelada":/ANALISE|ENVIAD/.test(n)?"Em análise":/CADASTR/.test(n)?"Cadastrada":String(s||"—").slice(0,28)}
+function tgSituacao(s){const n=nrm(s);return /APROVAD|CELEBRAD|ASSINAD|EM EXECUC/.test(n)?"vd":/REJEIT|CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"vm":/ANALISE|ENVIAD/.test(n)?"az":"am"}
+function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(EU&&EU.perfil==="cliente");
+  if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>${equipe?'No GitHub, repositório <code>painel</code> › Actions › <b>Programas TransfereGov</b> › Run workflow. Leva alguns minutos; depois a lista se atualiza sozinha todo dia às 6h20.':"A Otimistas está preparando esta lista. Volte em breve."}</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
+  const d=st.tg.d;if(!d)return;const cl=getCli(),f=st.tg.f,todos=d.programas,base=todos.filter(p=>f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true);
+  const nAb=base.filter(p=>p.aberto).length,nFe=base.filter(p=>p.aberto&&p.dias<=15).length,nPv=base.filter(p=>!p.aberto).length,nCl=base.filter(p=>cl.some(c=>tgServe(p,c))).length;
+  const L=tgFiltra().sort(st.tg.ord==="rec"?(a,b)=>(dBR(b.disp)||0)-(dBR(a.disp)||0):st.tg.ord==="props"?(a,b)=>b.qtd-a.qtd:(a,b)=>(a.aberto?0:1)-(b.aberto?0:1)||(a.dias??999)-(b.dias??999));
+  const nF=["tipo","mod","org","uf"].filter(k=>f[k]).length+(f.quem!=="osc"?1:0),quem={osc:"Abertos a OSC",pub:"Só órgãos públicos","":"Quem pode: todos"}[f.quem];
+  const ger=d.gerado?new Date(d.gerado).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"";
+  const rn=(k,l,n,s,c)=>`<button type="button" class="rn" data-tgk="${k}" aria-pressed="${st.tg.kpi===k}" style="--c:${c}"><span class="l">${l}</span><span class="n">${n.toLocaleString("pt-BR")}</span><span class="s">${s}</span></button>`;
+  B.innerHTML=`<p class="sub" style="margin-top:0">Programas com janela aberta ou que abre em até 60 dias, com as propostas que outras instituições já enviaram a cada um. ${esc(d.fonte||"")}${ger?" · atualizado em "+esc(ger):""}.</p>
+    ${(d.avisos||[]).length&&equipe?`<p class="sdAviso">${d.avisos.map(esc).join(" · ")}</p>`:""}
+    <div class="rnG">${rn("","Abertos agora",nAb,f.quem==="osc"?"a OSC e entidades sem fins lucrativos":"com janela aberta","var(--brand)")}${rn("fe","Fecham em 15 dias",nFe,"prazo mais perto primeiro","var(--accent)")}${rn("pv","Previstos",nPv,"abrem em até 60 dias","var(--sup)")}${cl.length?rn("cl","Servem aos clientes",nCl,CLI_MODO?"para a sua instituição":"pelo estado e pela área","var(--win)"):""}</div>
+    <div class="tgBar"><input type="search" id="tgQ" placeholder="Buscar programa, órgão, código ou ação" value="${esc(st.tg.q)}" aria-label="Buscar programa"><button type="button" class="btn ghost" id="tgFil">Filtros${nF?` · ${nF} ativo${nF>1?"s":""}`:""}</button>
+      <select id="tgOrd" aria-label="Ordenar"><option value="prazo"${st.tg.ord==="prazo"?" selected":""}>Prazo mais perto</option><option value="rec"${st.tg.ord==="rec"?" selected":""}>Mais recentes</option><option value="props"${st.tg.ord==="props"?" selected":""}>Mais propostas enviadas</option></select></div>
+    <div class="tgChips"><span class="selo az">${esc(quem)}</span>${f.tipo?`<button type="button" data-tgtira="tipo">${esc(TG_TIPO[f.tipo])} ✕</button>`:""}${f.mod?`<button type="button" data-tgtira="mod">${esc(tc(f.mod))} ✕</button>`:""}${f.org?`<button type="button" data-tgtira="org">${esc(tc(f.org))} ✕</button>`:""}${f.uf?`<button type="button" data-tgtira="uf">${esc(f.uf)} ✕</button>`:""}<span class="m">${L.length.toLocaleString("pt-BR")} ${L.length===1?"programa":"programas"}</span></div>
+    ${L.length?`<div class="tgL">${L.slice(0,st.tg.lim).map(p=>tgCard(p,cl)).join("")}</div>${L.length>st.tg.lim?`<button type="button" class="opMais" style="margin-top:10px" id="tgMais">Mostrar mais (${L.length-st.tg.lim})</button>`:""}`:`<p class="empty">Nenhum programa com esses filtros. Tente limpar os filtros ou mudar "Quem pode pleitear".</p>`}
+    <p class="sub" style="margin-top:12px">O prazo é o da janela mais próxima (proposta voluntária, emenda ou beneficiário específico). Confira sempre o edital no TransfereGov antes de cadastrar. As propostas enviadas são dados públicos do próprio TransfereGov.</p>`}
+function tgCard(p,cl){const sv=cl.filter(c=>tgServe(p,c)),ab=st.tg.ab===p.id;
+  return `<article class="tgC${ab?" ab":""}"><div class="tgTop"><span class="selo az">${esc(tc(p.mod||"Programa"))}</span>${p.qtd?`<span class="selo am">${p.qtd.toLocaleString("pt-BR")} ${p.qtd===1?"proposta enviada":"propostas enviadas"}</span>`:`<span class="selo vd">Nenhuma proposta ainda</span>`}</div>
+    <h4>${esc(p.nome)}</h4><div class="m">🏛 ${esc(tc(p.orgao))} · Cód. ${esc(p.cod)} · ${esc(p.jan.map(j=>TG_TIPO[j[0]]).filter((x,i,a)=>a.indexOf(x)===i).join(", "))}${p.osc?"":" · só órgãos públicos"}</div>
+    ${barraPrazo(p.jp[2],p.jp[1],TG_TIPO[p.jp[0]])}
+    ${sv.length?`<div class="sv">Serve para: ${sv.slice(0,4).map(c=>`<span>${esc(c.nome)}</span>`).join("")}${sv.length>4?` +${sv.length-4}`:""}</div>`:""}
+    <div class="tgAc"><button type="button" class="btn ghost sm" data-tgab="${esc(p.id)}" aria-expanded="${ab}">${ab?"Fechar detalhes":"Ver detalhes e propostas"}</button><button type="button" class="btn ghost sm" data-tgcod="${esc(p.cod)}">Copiar código</button></div>
+    ${ab?tgDet(p):""}</article>`}
+function tgDet(p){const ufs=Object.entries(p.porUf||{}).sort((a,b)=>b[1]-a[1]),pu=st.tg.pUf,P=(p.props||[]).filter(x=>!pu||x[1]===pu);
+  const top=ufs.slice(0,3).map(([u,n])=>`${u} (${n})`).join(", ");
+  return `<div class="tgDet"><h5>Janelas</h5>${p.jan.map(j=>barraPrazo(j[2],j[1],TG_TIPO[j[0]])||`<div class="m">${esc(TG_TIPO[j[0]])}: de ${esc(j[1])} a ${esc(j[2])}</div>`).join("")}
+    <h5>Ficha do programa</h5><div class="tgFicha"><div><small>Quem pode pleitear</small>${esc(p.nat||"não informado")}</div><div><small>Modalidade</small>${esc(tc(p.mod||"—"))}</div><div><small>Órgão</small>${esc(tc(p.orgao))}</div>${p.acao?`<div><small>Ação orçamentária</small>${esc(/^[0-9]{4}[0-9A-Z]{4}$/i.test(p.acao)?p.acao.slice(4)+" (programa "+p.acao.slice(0,4)+")":p.acao)}</div>`:""}<div><small>Estados</small>${p.ufs.length?esc(p.ufs.join(", ")):"Todo o Brasil"}</div>${p.disp?`<div><small>Disponibilizado em</small>${esc(p.disp)}</div>`:""}<div><small>Área (estimada pelo nome)</small>${OP_IC[p.area]||""} ${esc(p.area)}</div></div>
+    <div class="tgAc"><a class="btn sm" href="https://discricionarias.transferegov.sistema.gov.br/" target="_blank" rel="noopener">Abrir o TransfereGov ↗</a><span class="m" style="align-self:center">No TransfereGov, procure pelo código ${esc(p.cod)}.</span></div>
+    <h5>Propostas já enviadas · ${p.qtd.toLocaleString("pt-BR")}</h5>
+    ${p.qtd?`<p class="m" style="margin:0 0 8px">${p.mediana?`Valor do meio: <b>${tgMi(p.mediana)}</b> · `:""}${p.oscProp?`${p.oscProp} de OSCs · `:""}${top?"mais em "+esc(top):""}</p>
+      ${ufs.length>1?`<select data-tgpuf aria-label="Estado do proponente" style="margin-bottom:8px"><option value="">Todos os estados</option>${ufs.map(([u,n])=>`<option value="${esc(u)}"${pu===u?" selected":""}>${esc(u)} (${n})</option>`).join("")}</select>`:""}
+      <div class="tgP">${P.map(x=>`<div class="tgPI"><span class="tgPS"><span class="selo ${tgSituacao(x[4])}" title="${esc(x[4])}">${esc(tgSitCurta(x[4]))}</span>${x[6]?'<span class="selo vd">OSC</span>':""}</span><b class="v">${tgMi(x[3])}</b><span class="w"><b>${esc(x[0])}</b></span><span class="m w">${esc(tc(x[2]||""))}${x[1]?"/"+esc(x[1]):""}${x[5]?" · "+esc(x[5]):""}</span>${x[7]?`<span class="o">${esc(x[7])}</span>`:""}</div>`).join("")||`<p class="empty">Nenhuma proposta desse estado entre as ${(p.props||[]).length} mais recentes.</p>`}</div>
+      ${p.qtd>(p.props||[]).length?`<p class="m">Mostrando as ${(p.props||[]).length} mais recentes de ${p.qtd.toLocaleString("pt-BR")}. As contagens por estado contam todas.</p>`:""}`:`<p class="m">Ninguém enviou proposta ainda: menos concorrência, e nenhum modelo para comparar.</p>`}</div>`}
+function tgFiltros(){const d=st.tg.d,f=st.tg.f,P=d.programas,cnt=(fn)=>{const o={};P.forEach(p=>fn(p).forEach(k=>{if(k)o[k]=(o[k]||0)+1}));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const op=(k,v,t,n)=>`<button type="button" class="gavO" data-gk="${k}" data-gv="${esc(v)}" aria-pressed="${f[k]===v}"><span>${esc(t)}</span>${n!=null?`<small>${n}</small>`:""}</button>`;
+  const mods=cnt(p=>[p.mod]),orgs=cnt(p=>[p.orgao]),ufs=cnt(p=>p.ufs.length?p.ufs:[]);
+  abreGav("Filtros",`<h4>Quem pode pleitear</h4><div class="gavL">${op("quem","osc","Organização da sociedade civil e entidades sem fins lucrativos",P.filter(p=>p.osc).length)}${op("quem","pub","Só órgãos públicos (prefeitura, estado, consórcio)",P.filter(p=>!p.osc).length)}${op("quem","","Todos",P.length)}</div>
+    <h4>Tipo de proposta</h4><div class="gavL">${op("tipo","","Todos")}${Object.keys(TG_TIPO).map(k=>op("tipo",k,TG_TIPO[k],P.filter(p=>p.jan.some(j=>j[0]===k)).length)).join("")}</div>
+    <h4>Modalidade</h4><div class="gavL gavLinha">${op("mod","","Todas")}${mods.map(([m,n])=>op("mod",m,tc(m),n)).join("")}</div>
+    <h4>Órgão</h4><input class="gavBusca" data-gavbusca="org" placeholder="Buscar órgão" aria-label="Buscar órgão"><div class="gavL">${op("org","","Todos os órgãos")}${orgs.map(([o,n])=>op("org",o,tc(o),n)).join("")}</div>
+    <h4>Estado habilitado</h4><p class="m" style="margin:0 0 6px">Programas sem estado definido valem para todo o Brasil e continuam aparecendo.</p><div class="gavL gavLinha">${op("uf","","Todos")}${ufs.map(([u,n])=>op("uf",u,u,n)).join("")}</div>`,
+    {aplica:v=>{Object.assign(st.tg.f,v);store.set("otm-tgf",JSON.stringify(st.tg.f));st.tg.lim=30;renderTg()},limpa:()=>{st.tg.f={quem:"osc",tipo:"",mod:"",org:"",uf:""};store.set("otm-tgf",JSON.stringify(st.tg.f));st.tg.lim=30;renderTg()}})}
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#tgBody"))return;
+  if(t.closest("#tgFil")){tgFiltros();return}
+  if(t.closest("#tgMais")){st.tg.lim+=30;renderTg();return}
+  const k=t.closest("[data-tgk]");if(k){st.tg.kpi=st.tg.kpi===k.dataset.tgk?"":k.dataset.tgk;st.tg.lim=30;renderTg();return}
+  const x=t.closest("[data-tgtira]");if(x){st.tg.f[x.dataset.tgtira]="";store.set("otm-tgf",JSON.stringify(st.tg.f));renderTg();return}
+  const a=t.closest("[data-tgab]");if(a){st.tg.ab=st.tg.ab===a.dataset.tgab?null:a.dataset.tgab;st.tg.pUf="";renderTg();return}
+  const c=t.closest("[data-tgcod]");if(c){try{navigator.clipboard.writeText(c.dataset.tgcod);c.textContent="Código copiado"}catch(er){}return}});
+document.addEventListener("input",e=>{if(e.target.id==="tgQ"){st.tg.q=e.target.value;st.tg.lim=30;clearTimeout(st.tg.tq);st.tg.tq=setTimeout(()=>{renderTg();const i=$("tgQ");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}});
+document.addEventListener("change",e=>{if(e.target.id==="tgOrd"){st.tg.ord=e.target.value;renderTg()}else if(e.target.matches&&e.target.matches("[data-tgpuf]")){st.tg.pUf=e.target.value;renderTg()}});
+
+
+// ================= v16.10 do painel: FUNDO NACIONAL DE SAÚDE NA RÉGUA =================
+// Para a cidade da régua: emendas de saúde fundo a fundo de cada parlamentar (pago, empenhado aguardando, em análise),
+// lidas pelo motor na consulta pública do FNS. Com cliente escolhido: convênios da própria instituição com o FNS.
+st.rg.fns=null;
+const fnsTk=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/^(DEP|SEN|DEPUTAD[OA]|SENADOR[A]?)\.?\s+/,"").replace(/[^A-Z ]/g," ").split(/\s+/).filter(w=>w.length>2&&!/^(DOS|DAS|DEL)$/.test(w));
+function fnsMesmo(a,b){const x=fnsTk(a),y=fnsTk(b);if(!x.length||!y.length)return false;if(x.join(" ")===y.join(" "))return true;const[p,q]=x.length<=y.length?[x,y]:[y,x];return p.length>=2&&p.every(w=>q.includes(w))}
+async function carregaFnsRg(uf,mun,cnpj){
+  st.rg.fns=null; if(!mun||CLI_MODO||(EU&&EU.perfil==="cliente")) return;
+  const chave=uf+"|"+kk(mun)+"|"+cnpj;st.rg.fnsK=chave;
+  try{const r=await api({acao:"fns",uf:String(uf).toUpperCase(),municipio:mun,cnpj});if(st.rg.fnsK!==chave)return;st.rg.fns=r;renderRegua()}
+  catch(e){if(st.rg.fnsK===chave){st.rg.fns={cidade:{erro:/inválida|desconhecida/i.test(e.message)?"Atualize o motor para a v17.3 para ver o FNS.":e.message}};renderRegua()}}}
+function fnsDe(o){const c=st.rg.fns&&st.rg.fns.cidade;if(!c||!c.porParl)return null;return c.porParl.find(p=>fnsMesmo(p.nome,nomeDe(o))||fnsMesmo(p.nome,o.autor))||null}
+function fnsChip(o){const p=fnsDe(o);if(!p||!(p.pago+p.emp+p.analise))return "";
+  return `<div class="fnsC" title="Fundo Nacional de Saúde, emendas fundo a fundo para ${esc(st.rg.mun)}">🏥 FNS em ${esc(st.rg.mun)}: ${p.pago?`<b>${fmtR(p.pago)}</b> pago`:""}${p.emp?`${p.pago?" · ":""}<b class="am">${fmtR(p.emp)}</b> empenhado aguardando`:""}${p.analise?` · ${fmtR(p.analise)} em análise`:""} <span>(${p.anos.slice().sort().join(", ")})</span></div>`}
+function fnsResumo(){const f=st.rg.fns;if(!f||!st.rg.mun)return "";const c=f.cidade,e=f.entidade,cli=getCli().find(x=>x.id===st.rg.cli);let h="";
+  if(c&&c.erro)h+=`<p class="sdAviso">FNS: ${esc(c.erro)}</p>`;
+  else if(c&&c.total){const t=c.total,ne=(c.pend||[]).filter(x=>x.fase==="emp").length;
+    h+=`<div class="fnsRes"><b>Saúde (FNS) para ${esc(st.rg.mun)}, ${c.anos[0]}–${c.anos[1]}</b><span>${fmtR(t.pago)} pagos em emendas fundo a fundo${t.emp?` · <b class="am">${fmtR(t.emp)} empenhados aguardando formalização${ne?` (${ne})`:""}</b>`:""}${t.analise?` · ${fmtR(t.analise)} em análise`:""}</span><small>Dinheiro para o Fundo Municipal de Saúde, não para a instituição. Fonte: consulta pública do FNS, lida em ${esc(c.em||"")}.</small></div>`}
+  if(e&&e.lista&&cli)h+=`<div class="fnsRes inst"><b>Convênios de ${esc(cli.nome)} com o FNS</b><span>${e.lista.length?`${fmtR(e.recebido)} recebidos desde 2015${e.aReceber?` · <b class="am">${fmtR(e.aReceber)} aprovados ou em execução, ainda sem pagamento</b>`:""}`:"nenhum convênio no CNPJ"}</span>${e.lista.length?`<details><summary>Ver os ${e.lista.length} convênios</summary><ul>${e.lista.map(x=>`<li>${x.ano} · nº ${esc(x.convenio)} · ${esc(tc(String(x.objeto||"")))} · ${fmtR(x.valor)}${x.pago?` · pago ${fmtR(x.pago)}`:" · <b>sem pagamento</b>"} · ${esc(x.situacao||"")}</li>`).join("")}</ul></details>`:""}</div>`;
+  else if(e&&e.erro&&cli)h+=`<p class="sdAviso">Convênios no FNS: ${esc(e.erro)}</p>`;
+  return h}
+function fnsBlocoPerfil(o){const p=fnsDe(o),c=st.rg.fns&&st.rg.fns.cidade;if(!p||!c)return "";const pe=(c.pend||[]).filter(x=>fnsMesmo(x.nome,p.nome));
+  return `<h4>Fundo Nacional de Saúde em ${esc(st.rg.mun)} (${c.anos[0]}–${c.anos[1]})</h4><div class="k3"><div><b>${fmtR(p.pago)}</b><span>pago</span></div><div><b>${fmtR(p.emp)}</b><span>empenhado, aguardando formalização</span></div><div><b>${fmtR(p.analise)}</b><span>em análise no FNS</span></div></div>
+    ${pe.length?`<ul class="pq" style="font-size:13px">${pe.map(x=>`<li>${x.fase==="emp"?"Empenhada, aguardando formalização":"Em análise"} · ${x.ano} · ${esc(String(x.tipo).toLowerCase())} · ${fmtR(x.valor)}${x.portaria?` · portaria de ${esc(x.portaria)}`:""}</li>`).join("")}</ul><p class="sub" style="margin:0">Empenho parado é assunto para levar ao gabinete e à Secretaria de Saúde: a formalização é do município.</p>`:""}`}
 
 // ================= v16.1: CENTRAL DE ENVIOS (ofícios em lote, por cliente) =================
 st.env={cli:null,fonte:"uf",com:"",part:"",lista:[],marc:{},email:{},trat:{},ofi:{},env:{},cota:null,modoOf:"modelo",busca:""};
