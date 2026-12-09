@@ -3223,11 +3223,15 @@ async function renderEstRg(){
   if(E.k!==k){E.k=k;E.d=null;E.em=null;E.erro="";E.tudo=false}
   if(!E.d&&!E.erro){L.innerHTML=`<p class="sub">Lendo os deputados ${uf==="DF"?"distritais":"estaduais"}, as emendas estaduais e os votos de 2026${mun?" em "+esc(mun):""}…</p>`;
     if(E.carregando) return; E.carregando=true;
-    const [a,b]=await Promise.allSettled([api({acao:"estaduaisRegua",uf,municipio:mun}),api({acao:"emendasEstaduais",uf,municipio:mun,area,cnpj})]);
-    E.carregando=false; if(E.k!==k) return;
-    E.d=a.status==="fulfilled"?a.value:{atuais:[],novos:[],erroV:a.reason&&a.reason.message};
-    E.em=b.status==="fulfilled"?b.value:{erro:b.reason&&b.reason.message};
-    if(a.status!=="fulfilled"&&b.status!=="fulfilled") E.erro=(a.reason&&a.reason.message)||"";
+    /* v16.10.2: mostra as emendas assim que chegam; votos e mandato completam a tela depois */
+    const pV=api({acao:"estaduaisRegua",uf,municipio:mun}).then(v=>({ok:1,v}),e=>({e}));
+    const pE=api({acao:"emendasEstaduais",uf,municipio:mun,area,cnpj}).then(v=>({ok:1,v}),e=>({e}));
+    const b=await pE; if(E.k!==k) return;
+    E.em=b.ok?b.v:{erro:b.e&&b.e.message}; E.d={atuais:[],novos:[],parcial:1};
+    if(st.rg.f==="E") renderEstRg();
+    const a=await pV; E.carregando=false; if(E.k!==k) return;
+    E.d=a.ok?a.v:{atuais:[],novos:[],erroV:a.e&&a.e.message};
+    if(!a.ok&&!b.ok) E.erro=(a.e&&a.e.message)||"";
     if(st.rg.f!=="E") return;}
   if(E.erro){L.innerHTML=`<p class="empty">Não consegui ler: ${esc(E.erro)}${/desconhecida|inválida/i.test(E.erro)?" (atualize o motor para a v17.4)":""}</p>`;return}
   const d=E.d||{atuais:[],novos:[]}, em=E.em||{}, dist=uf==="DF", lugar=mun?esc(mun):esc(UFS[uf.toLowerCase()]||uf), temEm=em&&Array.isArray(em.lista);
@@ -3244,7 +3248,7 @@ async function renderEstRg(){
   if(temEm){
     const vis=E.tudo?comEm:comEm.slice(0,25);
     h+=`<div class="grpT">Quem indicou emenda estadual ${mun?"para "+lugar:"em "+lugar}${area?" · "+esc(area):""} (${comEm.length})</div>`;
-    h+=comEm.length?`<ol class="regua">${vis.map((o,i)=>{const v=vot(o.autor),x=area?o.area:o;return `<li data-rge="${esc(o.autor)}" style="cursor:pointer"><span class="n">${i+1}</span><span class="ph">${esc(iniciais(o.autor))}</span><div>
+    h+=comEm.length?`<ol class="regua">${vis.map((o,i)=>{const v=vot(o.autor),x=area?o.area:o;return `<li data-rge="${esc(o.autor)}" style="cursor:pointer"><span class="n">${i+1}</span><span class="ph">${esc(iniciais(o.autor))}${o.foto?`<img loading="lazy" alt="" src="${esc(https_(o.foto))}" onerror="this.remove()">`:""}</span><div>
       <div class="nm"><b>${esc(o.autor)}</b><span class="sc" style="color:var(--brand)">${fmtR(x.previsto)}</span></div>
       <div class="det"><span class="pill ${o.mandato?"re":"fora"}">${o.mandato?(dist?"Distrital":"Estadual")+" em exercício":"Fora do mandato"}${o.partido&&o.partido!=="-"?" · "+esc(o.partido):""}</span>${situ(v)}${o.inst?`<span class="pill ok">Já indicou ${fmtR(o.inst)} direto para ${esc(cliA?cliA.nome:"o cliente")}</span>`:""}</div>
       <ul class="pq"><li>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${x.n} emenda${x.n>1?"s":""} (${esc(o.anos.join(", "))})</li>${area&&o.previsto>o.area.previsto?`<li>Em todas as áreas ${mun?"para "+lugar:""}: ${fmtR(o.previsto)} indicado (${esc(o.areas.map(a=>a[0]).join(", "))})</li>`:""}${linhaVoto(v)}${contato(o.contato)}</ul></div></li>`}).join("")}</ol>${comEm.length>vis.length?`<button class="more" data-rgeall>Ver todos (${comEm.length})</button>`:""}`
@@ -3263,6 +3267,7 @@ async function renderEstRg(){
   const bloco=(arr,tit,novo)=>arr.length?`<div class="grpT">${tit} (${arr.length})</div><ol class="regua">${(E.tudo?arr:arr.slice(0,15)).map((a,i)=>item(a,i+1,novo)).join("")}</ol>${!E.tudo&&arr.length>15?`<button class="more" data-rgeall>Ver todos (${arr.length})</button>`:""}`:"";
   h+=bloco(semEm,temEm?`Em exercício, ainda sem emenda estadual ${mun?"para "+lugar:""}${area?" em "+esc(arL):""}: relação a abrir, pela ordem de votos`:`Em exercício hoje, pela ordem de votos ${mun?"em "+lugar:"no estado"}`,false);
   h+=bloco(d.novos,"Chegam em fev/2027 (eleitos em 2026)",true);
+  if(d.parcial) h+=`<p class="sub">Carregando mandato, contatos e votos de 2026…</p>`;
   if(d.semMandato) h+=`<p class="sdAviso">A lista de deputados em exercício ainda não foi carregada: rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`;
   L.innerHTML=`<p class="sub" style="margin:0 0 8px">${temEm?`Emendas estaduais: ${esc(em.fonte)}${em.atualizado?`, base de ${esc(em.atualizado.split("-").reverse().join("/"))}`:""}. "Indicado" é o valor previsto na emenda, não recurso garantido; canceladas e impedidas ficam de fora. `:""}A LOA estadual de 2027 é votada pelos deputados atuais. Toque num nome para ver todas as emendas estaduais dele.</p>`+h;
 }
@@ -3278,7 +3283,7 @@ async function abreRaioXEst(autor){
   const porCid={},porArea={}; vivos.forEach(x=>{porCid[x.municipio]=(porCid[x.municipio]||0)+x.previsto;porArea[x.area]=(porArea[x.area]||0)+x.previsto});
   const cids=Object.entries(porCid).sort((a,b)=>b[1]-a[1]).slice(0,12), ars=Object.entries(porArea).sort((a,b)=>b[1]-a[1]);
   const mun=kk(st.rg.mun||"");
-  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Emendas estaduais · ${esc(d.fonte||"")} · ${d.total} registro${d.total>1?"s":""}</p>
+  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><div style="display:flex;gap:12px;align-items:center">${d.foto?`<img alt="" src="${esc(https_(d.foto))}" onerror="this.remove()" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">`:""}<div><h3 id="dlgNome" style="margin:0">${esc(autor)}${d.partido?` <small style="font-weight:500;color:var(--muted)">· ${esc(d.partido)}</small>`:""}</h3>${d.contato&&(d.contato.email||d.contato.tel)?`<p class="sub" style="margin:2px 0 0">${d.contato.email?`<a href="mailto:${esc(d.contato.email)}">${esc(d.contato.email)}</a>`:""}${d.contato.tel?` · <a href="tel:${esc(String(d.contato.tel).replace(/[^\d+]/g,""))}">${esc(d.contato.tel)}</a>`:""}</p>`:""}</div></div><p class="sub">Emendas estaduais · ${esc(d.fonte||"")} · ${d.total} registro${d.total>1?"s":""}</p>
     <div class="k3"><div><b>${fmtR(soma("previsto"))}</b><span>indicado</span></div><div><b>${fmtR(soma("empenhado"))}</b><span>empenhado</span></div><div><b>${fmtR(soma("pago"))}</b><span>pago</span></div></div>
     ${ars.length?`<h4>Em que áreas</h4>${donut(ars)}`:""}
     ${cids.length?`<h4>Para onde mais indicou</h4>${barras2(cids.map(([k,v])=>[tc(k),v]),cids[0][1],k=>kk(k)===mun)}`:""}
