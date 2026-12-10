@@ -400,7 +400,8 @@ textarea.nota{min-height:70px;font-size:14px}
 .regua .n{font-weight:800;color:var(--accent);font-stretch:80%;font-size:17px;text-align:center}
 .regua .ph{flex-basis:44px;width:44px;height:44px}
 .regua .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.regua .nm b{color:var(--ink);font-size:15px}
+.regua .nm b{color:var(--ink);font-size:15px;min-width:0;overflow-wrap:anywhere}
+.regua .nm .sc{flex:none;white-space:nowrap}
 .regua .sc{font-weight:800;font-size:18px;font-stretch:80%}
 .sbar{height:9px;background:var(--track);border-radius:9px;overflow:hidden;margin:5px 0 4px}
 .sbar i{display:block;height:100%;border-radius:9px}
@@ -491,7 +492,7 @@ select,input[type=search]{border:1.5px solid var(--line);background:var(--panel)
 .hb{display:flex;flex-direction:column;gap:2px;font-size:14px}
 .hbr{display:grid;grid-template-columns:minmax(78px,150px) 1fr auto;gap:10px;align-items:center;border:0;background:none;padding:4px 6px;margin:0 -6px;border-radius:6px;cursor:pointer;text-align:left;width:calc(100% + 12px)}
 .hbr:hover,.hbr.on{background:var(--track)}
-.hb .lab{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb .lab{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
 .hb .trk{height:16px;background:var(--track);border-radius:4px;overflow:hidden}
 .hb .trk i{display:block;height:100%;border-radius:4px;transition:width .5s}
 .hb .val{text-align:right;font-weight:700;white-space:nowrap}
@@ -2258,7 +2259,7 @@ function renovacao(uf){
 async function loadRenov(uf){ await Promise.all([camUF(uf),fetchArq(uf,"6"),fetchArq(uf,"5"),fetchArq(uf,"3")]); renderRenov() }
 function itemRen(it,extra){
   const c=it.c, a=it.a; const nome=a?a.nome:c.nome; const part=a?a.siglaPartido:c.partido;
-  const ph=a&&a.urlFoto?`<span class="ph" aria-hidden="true">${esc(iniciais(nome))}<img loading="lazy" alt="" src="${esc(a.urlFoto)}" onerror="this.remove()"></span>`:(c?foto(c):`<span class="ph">${esc(iniciais(nome))}</span>`);
+  const ph=a&&a.urlFoto?`<span class="ph" aria-hidden="true">${esc(iniciais(nome))}<img loading="lazy" alt="" src="${esc(a.urlFoto)}" onerror="fotoErr(this)"></span>`:(c?foto(c):`<span class="ph">${esc(iniciais(nome))}</span>`);
   return `<li ${c?`data-c="${esc(cid(c))}"`:""}><span class="cw">${ph}<span><b>${esc(nome)}</b><br><span class="sub">${esc(part||"")}${c?` · ${fmt(c.votos)} votos`:""}${extra?` · ${extra(it)}`:""}</span></span></span></li>`;
 }
 function renderRenov(){
@@ -2798,7 +2799,7 @@ function calItem(i,h){
 }
 function renderCal(){
   const B=$("calBody"), d=st.cal.d; if(!B||!d) return; const h=new Date(); h.setHours(0,0,0,0);
-  if(!d.itens.length){ B.innerHTML=`<div class="calVazio"><b>O calendário ainda está vazio.</b><p>${EU&&EU.perfil!=="cliente"&&!CLI_MODO?"No Apps Script, rode <code>instalarCalendarioEmendas</code> uma vez. O motor passa a ler os cronogramas oficiais todo dia às 7h e avisa por e-mail quando um prazo muda.":"A Otimistas está montando o calendário. Volte em breve."}</p></div>`; return }
+  if(!d.itens.length){ B.innerHTML=`<div class="calVazio"><b>O calendário ainda está vazio.</b><p>${EU&&EU.perfil==="admin"&&!CLI_MODO?"No Apps Script, rode <code>instalarCalendarioEmendas</code> uma vez. O motor passa a ler os cronogramas oficiais todo dia às 7h e avisa por e-mail quando um prazo muda.":"A Otimistas está montando o calendário. Volte em breve."}</p></div>`; return }
   const its=d.itens.map(i=>({...i,x:calFase(i,h)})), tipos={}; its.forEach(i=>tipos[i.tipo]=(tipos[i.tipo]||0)+1);
   let base=st.cal.tipo?its.filter(i=>i.tipo===st.cal.tipo):its;
   const ab=base.filter(i=>i.x.f==="aberta").sort((a,b)=>a.x.n-b.x.n), br=base.filter(i=>i.x.f==="breve").sort((a,b)=>a.x.n-b.x.n), enc=base.filter(i=>i.x.f==="enc").sort((a,b)=>dBR(b.fim)-dBR(a.fim)), sem=base.filter(i=>i.x.f==="sem");
@@ -2845,7 +2846,7 @@ async function abreSem(forca){
     try{ st.sem.d=await api({acao:"semana",semana:st.sem.semana}) }catch(e){ if(e.message!=="login") B.innerHTML=`<p class="empty">Não consegui ler a agenda: ${esc(e.message)}${/inválida/.test(e.message)?" (atualize o motor para a v14.9 e rode instalarCongresso)":""}</p>`; return } }
   renderSem();
 }
-const fotoP=(p,cls="")=>{const u=https_(p&&p.foto||"");return `<span class="ph ${cls}">${esc(iniciais(p&&p.nome||"?"))}${u?`<img loading="lazy" alt="" src="${esc(u)}" onerror="this.remove()">`:""}</span>`};
+const fotoP=(p,cls="")=>{const u=https_(p&&p.foto||"");return `<span class="ph ${cls}">${esc(iniciais(p&&p.nome||"?"))}${u?`<img loading="lazy" alt="" src="${esc(u)}" onerror="fotoErr(this)">`:""}</span>`};
 function semCard(e){
   const m=e.marca&&e.marca.status||"", cl=st.sem.cli?e.clientes.filter(c=>c.id===st.sem.cli):e.clientes;
   const rostos=[]; cl.forEach(c=>c.rostos.forEach(r=>{if(!rostos.some(x=>x.id===r.id))rostos.push(r)}));
@@ -2996,7 +2997,7 @@ function renderExp(){
   const B=$("expBody"), E=st.exp; if(!E){B.innerHTML="";return}
   const tot=E.itens.reduce((a,x)=>a+x.empenhado,0), pago=E.itens.reduce((a,x)=>a+x.pago,0);
   const a=E.dep, nm=a?a.nome:tc(E.autor);
-  const ph=a&&a.urlFoto?`<span class="ph">${esc(iniciais(nm))}<img alt="" src="${esc(a.urlFoto)}" onerror="this.remove()"></span>`:`<span class="ph">${esc(iniciais(nm))}</span>`;
+  const ph=a&&a.urlFoto?`<span class="ph">${esc(iniciais(nm))}<img alt="" src="${esc(a.urlFoto)}" onerror="fotoErr(this)"></span>`:`<span class="ph">${esc(iniciais(nm))}</span>`;
   let h=`<div class="dep">${ph}<div><b>${esc(nm)}</b>${a?` <span class="sub">${esc(a.siglaPartido)}-${esc(a.siglaUf)}</span>`:""}
     <div class="kpi"><span><strong>${E.itens.length}</strong> emendas</span><span><strong>${fmtR(tot)}</strong> empenhado</span><span><strong>${fmtR(pago)}</strong> pago</span></div></div></div>
     <div class="btns" style="margin-top:10px"><button class="btn sm" data-texto="${esc(E.autor)}">Texto de apresentação</button><button class="btn ghost sm" id="expReset">Nova pesquisa</button></div>
@@ -3180,7 +3181,7 @@ function eleicao26(o){
   return has(R.novos)?`<span class="pill ok">Eleito(a) para 2027</span>`:"";
 }
 function tagDe(o){const u=(o.mand&&o.mand.uf)||o.ufPrinc||"";return (!o.mand?`<span class="pill fora">Fora do mandato${o.ufPrinc?" · atuou em "+esc(o.ufPrinc):""}</span>`:o.mand.cargo==="S"?`<span class="pill sen">Senador(a) · ${esc(o.mand.partido||"")}/${esc(u)}</span>`:`<span class="pill re">Deputado(a) · ${esc(o.mand.partido||"")}/${esc(u)}</span>`)+(o.perto?`<span class="pill dist">${o.perto[1]<=1?"Já atende a cidade":"A "+o.perto[1]+" km: "+esc(o.perto[0])}</span>`:"")}
-const fotoDe=(o,cls="")=>{const u=https_(o.mand&&o.mand.foto||fotoPorNome(nomeDe(o))||fotoPorNome(o.autor));return `<span class="ph ${cls}">${esc(iniciais(nomeDe(o)))}${u?`<img loading="lazy" alt="" src="${esc(u)}" onerror="this.remove()">`:""}</span>`};
+const fotoDe=(o,cls="")=>{const u=https_(o.mand&&o.mand.foto||fotoPorNome(nomeDe(o))||fotoPorNome(o.autor));return `<span class="ph ${cls}">${esc(iniciais(nomeDe(o)))}${u?`<img loading="lazy" alt="" src="${esc(u)}" onerror="fotoErr(this)">`:""}</span>`};
 function filtra(L,f){return f==="perto"?L.filter(o=>o.perto).sort((a,b)=>a.grupo-b.grupo||a.perto[1]-b.perto[1]||b.score-a.score):f==="cid"?L.filter(o=>o.cid>0):f==="viz"?L.filter(o=>o.viz>0):f==="D"||f==="S"?L.filter(o=>o.mand&&o.mand.cargo===f):f==="mand"?L.filter(o=>o.mand):L}
 function renderRegua(){
   const d=st.rg.dados; if(!d||!Array.isArray(d.lista)) return;
@@ -3248,7 +3249,7 @@ async function renderEstRg(){
   if(temEm){
     const vis=E.tudo?comEm:comEm.slice(0,25);
     h+=`<div class="grpT">Quem indicou emenda estadual ${mun?"para "+lugar:"em "+lugar}${area?" · "+esc(area):""} (${comEm.length})</div>`;
-    h+=comEm.length?`<ol class="regua">${vis.map((o,i)=>{const v=vot(o.autor),x=area?o.area:o;return `<li data-rge="${esc(o.autor)}" style="cursor:pointer"><span class="n">${i+1}</span><span class="ph">${esc(iniciais(o.autor))}${o.foto?`<img loading="lazy" alt="" src="${esc(https_(o.foto))}" onerror="this.remove()">`:""}</span><div>
+    h+=comEm.length?`<ol class="regua">${vis.map((o,i)=>{const v=vot(o.autor),x=area?o.area:o;return `<li data-rge="${esc(o.autor)}" style="cursor:pointer"><span class="n">${i+1}</span><span class="ph">${esc(iniciais(o.autor))}${o.foto?`<img loading="lazy" alt="" src="${esc(https_(o.foto))}" onerror="fotoErr(this)">`:""}</span><div>
       <div class="nm"><b>${esc(o.autor)}</b><span class="sc" style="color:var(--brand)">${fmtR(x.previsto)}</span></div>
       <div class="det"><span class="pill ${o.mandato?"re":"fora"}">${o.mandato?(dist?"Distrital":"Estadual")+" em exercício":"Fora do mandato"}${o.partido&&o.partido!=="-"?" · "+esc(o.partido):""}</span>${situ(v)}${o.inst?`<span class="pill ok">Já indicou ${fmtR(o.inst)} direto para ${esc(cliA?cliA.nome:"o cliente")}</span>`:""}</div>
       <ul class="pq"><li>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${x.n} emenda${x.n>1?"s":""} (${esc(o.anos.join(", "))})</li>${area&&o.previsto>o.area.previsto?`<li>Em todas as áreas ${mun?"para "+lugar:""}: ${fmtR(o.previsto)} indicado (${esc(o.areas.map(a=>a[0]).join(", "))})</li>`:""}${linhaVoto(v)}${contato(o.contato)}</ul></div></li>`}).join("")}</ol>${comEm.length>vis.length?`<button class="more" data-rgeall>Ver todos (${comEm.length})</button>`:""}`
@@ -3260,7 +3261,7 @@ async function renderEstRg(){
   // 2) em exercício sem emenda aqui, e quem chega em 2027
   const ja=new Set(comEm.map(o=>kParlE(o.autor)));
   const semEm=d.atuais.filter(a=>!temEm||!comEm.some(o=>mesmoNome(o.autor,a.nome)));
-  const item=(a,i,novo)=>`<li class="${a.votos?"":"fora"}"><span class="n">${i}</span><span class="ph">${esc(iniciais(a.nome))}${a.foto?`<img loading="lazy" alt="" src="${esc(https_(a.foto))}" onerror="this.remove()">`:""}</span><div>
+  const item=(a,i,novo)=>`<li class="${a.votos?"":"fora"}"><span class="n">${i}</span><span class="ph">${esc(iniciais(a.nome))}${a.foto?`<img loading="lazy" alt="" src="${esc(https_(a.foto))}" onerror="fotoErr(this)">`:""}</span><div>
     <div class="nm"><b>${esc(tc(a.nome))}</b><span class="sc" style="color:var(--muted)">${a.votos?fmt(a.votos)+" votos":"—"}</span></div>
     <div class="det"><span class="pill ${novo?"nv":"re"}">${novo?"Eleito(a) em 2026 · chega em fev/2027":(dist?"Distrital":"Estadual")+" em exercício"}${a.partido?" · "+esc(a.partido):""}</span>${novo?"":situ(a)}${a.manual?`<span class="pill fora">dado manual</span>`:""}</div>
     <ul class="pq">${linhaVoto(a)||`<li>Sem votos ${mun?"em "+lugar:""} em 2026</li>`}${contato(a)}</ul></div></li>`;
@@ -3268,29 +3269,60 @@ async function renderEstRg(){
   h+=bloco(semEm,temEm?`Em exercício, ainda sem emenda estadual ${mun?"para "+lugar:""}${area?" em "+esc(arL):""}: relação a abrir, pela ordem de votos`:`Em exercício hoje, pela ordem de votos ${mun?"em "+lugar:"no estado"}`,false);
   h+=bloco(d.novos,"Chegam em fev/2027 (eleitos em 2026)",true);
   if(d.parcial) h+=`<p class="sub">Carregando mandato, contatos e votos de 2026…</p>`;
-  if(d.semMandato) h+=`<p class="sdAviso">A lista de deputados em exercício ainda não foi carregada: rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`;
+  if(d.semMandato&&EU&&EU.perfil==="admin") h+=`<p class="sdAviso">A lista de deputados em exercício ainda não foi carregada: rode <b>atualizarAssembleias</b> no Apps Script (Executar) ou preencha a aba "Deputados estaduais (manual)".</p>`;
   L.innerHTML=`<p class="sub" style="margin:0 0 8px">${temEm?`Emendas estaduais: ${esc(em.fonte)}${em.atualizado?`, base de ${esc(em.atualizado.split("-").reverse().join("/"))}`:""}. "Indicado" é o valor previsto na emenda, não recurso garantido; canceladas e impedidas ficam de fora. `:""}A LOA estadual de 2027 é votada pelos deputados atuais. Toque num nome para ver todas as emendas estaduais dele.</p>`+h;
 }
 function kParlE(n){return kk(n)}
 document.addEventListener("click",e=>{if(e.target.closest("[data-rgeall]")){st.rgE.tudo=true;renderEstRg();return}
   const li=e.target.closest("[data-rge]"); if(li&&!e.target.closest("a")) abreRaioXEst(li.dataset.rge);});
 async function abreRaioXEst(autor){
-  const uf=(st.rg.uf||"").toUpperCase(), dl=$("dlg"); st.dlgK=null;
-  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Lendo as emendas estaduais…</p></div>`;
-  if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}
-  let d; try{d=await api({acao:"emendasEstaduaisAutor",uf,autor})}catch(e){$("dlgIn").querySelector(".pf").innerHTML+=`<p class="empty">${esc(e.message)}</p>`;return}
+  /* v16.11: raio-X estadual no painel ao lado (como os federais), com mapa, gráficos e botão de PDF */
+  const uf=(st.rg.uf||"").toUpperCase(), lado=matchMedia("(min-width:980px)").matches, mun=kk(st.rg.mun||"");
+  const poe=html=>{ if(lado){$("rgPerfil").innerHTML=html} else {st.dlgK=null;$("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button>`+html;const dl=$("dlg");if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}} };
+  const em=(st.rgE&&st.rgE.em&&st.rgE.em.lista||[]).find(x=>x.autor===autor)||{}, vt=(st.rgE&&st.rgE.d?st.rgE.d.atuais.concat(st.rgE.d.novos||[]):[]).find(x=>mesmoNome(x.nome,autor))||{};
+  poe(`<div class="pf" id="pfEst"><h3 id="dlgNome">${esc(autor)}</h3><p class="sub">Lendo as emendas estaduais…</p></div>`);
+  let d; try{d=await api({acao:"emendasEstaduaisAutor",uf,autor})}catch(e){const b=$("pfEst");if(b)b.innerHTML+=`<p class="empty">${esc(e.message)}</p>`;return}
   const I=d.itens||[], vivos=I.filter(x=>!/cancel|impedim|reprov/i.test(x.status)), soma=k=>vivos.reduce((a,x)=>a+(x[k]||0),0);
-  const porCid={},porArea={}; vivos.forEach(x=>{porCid[x.municipio]=(porCid[x.municipio]||0)+x.previsto;porArea[x.area]=(porArea[x.area]||0)+x.previsto});
-  const cids=Object.entries(porCid).sort((a,b)=>b[1]-a[1]).slice(0,12), ars=Object.entries(porArea).sort((a,b)=>b[1]-a[1]);
-  const mun=kk(st.rg.mun||"");
-  $("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button><div class="pf"><div style="display:flex;gap:12px;align-items:center">${d.foto?`<img alt="" src="${esc(https_(d.foto))}" onerror="this.remove()" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">`:""}<div><h3 id="dlgNome" style="margin:0">${esc(autor)}${d.partido?` <small style="font-weight:500;color:var(--muted)">· ${esc(d.partido)}</small>`:""}</h3>${d.contato&&(d.contato.email||d.contato.tel)?`<p class="sub" style="margin:2px 0 0">${d.contato.email?`<a href="mailto:${esc(d.contato.email)}">${esc(d.contato.email)}</a>`:""}${d.contato.tel?` · <a href="tel:${esc(String(d.contato.tel).replace(/[^\d+]/g,""))}">${esc(d.contato.tel)}</a>`:""}</p>`:""}</div></div><p class="sub">Emendas estaduais · ${esc(d.fonte||"")} · ${d.total} registro${d.total>1?"s":""}</p>
+  const porCid={},porArea={},porAno={}; vivos.forEach(x=>{porCid[x.municipio]=(porCid[x.municipio]||0)+x.previsto;porArea[x.area]=(porArea[x.area]||0)+x.previsto;porAno[x.ano]=(porAno[x.ano]||0)+x.previsto});
+  const cids=Object.entries(porCid).sort((a,b)=>b[1]-a[1]).slice(0,12), ars=Object.entries(porArea).sort((a,b)=>b[1]-a[1]), anos=Object.entries(porAno).sort((a,b)=>a[0]-b[0]);
+  const foto=d.foto||em.foto||vt.foto||"", partido=d.partido||em.partido||vt.partido||"", ct=d.contato||em.contato||{};
+  const sit=vt.situacao?`<span class="pill ${vt.fica?"ok":"out"}">${esc(vt.situacao)}</span>`:(em.mandato===false?`<span class="pill fora">Fora do mandato hoje</span>`:"");
+  const html=`<div class="pf" id="pfEst">
+    <div class="top2"><span class="ph" style="width:64px;height:64px">${esc(iniciais(autor))}${foto?`<img alt="" src="${esc(https_(foto))}" onerror="fotoErr(this)">`:""}</span><div><h3 id="dlgNome">${esc(autor)}</h3>
+      <div style="margin-top:4px"><span class="pill re">${uf==="DF"?"Distrital":"Estadual"} · ${esc(uf)}${partido?" · "+esc(partido):""}</span> ${sit}</div>
+      ${ct.email||ct.tel?`<p class="sub" style="margin:4px 0 0">${ct.email?`<a href="mailto:${esc(ct.email)}">${esc(ct.email)}</a>`:""}${ct.tel?` · <a href="tel:${esc(String(ct.tel).replace(/[^\d+]/g,""))}">${esc(ct.tel)}</a>`:""}${ct.gab?` · ${esc(ct.gab)}`:""}</p>`:""}</div></div>
     <div class="k3"><div><b>${fmtR(soma("previsto"))}</b><span>indicado</span></div><div><b>${fmtR(soma("empenhado"))}</b><span>empenhado</span></div><div><b>${fmtR(soma("pago"))}</b><span>pago</span></div></div>
+    <p class="sub" style="margin:6px 0 0">Emendas estaduais · ${esc(d.fonte||"")} · ${d.total} registro${d.total>1?"s":""}. "Indicado" é o valor previsto na emenda, não recurso garantido.${vt.votos?` Teve ${fmt(vt.votos)} votos ${st.rg.mun?"em "+esc(st.rg.mun):"no estado"} em 2026.`:""}</p>
+    ${anos.length>1?`<h4>Por ano (indicado)</h4>${barras2(anos.map(([a,v])=>[a,v]),Math.max(...anos.map(x=>x[1])))}`:""}
     ${ars.length?`<h4>Em que áreas</h4>${donut(ars)}`:""}
+    <h4>Mapa de onde indicou em ${esc(UFS[uf.toLowerCase()]||uf)}</h4><div class="mapW" id="pfMapaE"><p class="sub">Carregando o mapa…</p></div>
     ${cids.length?`<h4>Para onde mais indicou</h4>${barras2(cids.map(([k,v])=>[tc(k),v]),cids[0][1],k=>kk(k)===mun)}`:""}
-    <h4>Emendas${mun?" (a cidade escolhida primeiro)":""}</h4><ul class="eeL">${I.slice().sort((a,b)=>(kk(b.municipio)===mun)-(kk(a.municipio)===mun)||b.ano-a.ano).slice(0,120).map(x=>`<li><b>${x.ano} · ${esc(tc(x.municipio))}</b> · ${esc(x.status)}${x.transf?" · transferência voluntária":""}<br><small>${esc(x.beneficiario)} — ${esc(x.objeto)}<br>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${esc(x.area)}${x.numero?" · nº "+esc(x.numero):""}</small></li>`).join("")}</ul>
-    ${I.length>120?`<p class="sub">Mostrando 120 de ${I.length}. A lista completa está no portal.</p>`:""}
-    <div class="lnk"><a href="${esc(d.pag||"#")}" target="_blank" rel="noopener">Portal da Transparência do Estado</a></div></div>`;
+    <h4>Emendas${mun?" (a cidade escolhida primeiro)":""}</h4><ul class="eeL">${I.slice().sort((a,b)=>(kk(b.municipio)===mun)-(kk(a.municipio)===mun)||b.ano-a.ano).slice(0,120).map(x=>`<li><b>${x.ano} · ${esc(tc(x.municipio))}</b> · ${esc(x.status)}${x.transf?" · transferência":""}<small>${esc(x.beneficiario)} — ${esc(x.objeto)}<br>Indicado ${fmtR(x.previsto)} · empenhado ${fmtR(x.empenhado)} · pago ${fmtR(x.pago)} · ${esc(x.area)}${x.numero?" · nº "+esc(x.numero):""}</small></li>`).join("")}</ul>
+    ${I.length>120?`<p class="sub">Mostrando 120 de ${I.length}.</p>`:""}
+    <div class="btns" style="margin-top:14px"><button class="btn" data-pdf="pfEst" data-pdfnm="${esc(autor)}">Baixar PDF</button></div></div>`;
+  poe(html);
+  if(UFS[uf.toLowerCase()]) mapaEmendas("pfMapaE",uf.toLowerCase(),vivos.map(x=>({municipio:x.municipio,empenhado:x.previsto,funcao:x.area})));
 }
+/* v16.11: PDF do que está aberto (raio-X federal ou estadual), na hora, com a identidade da Otimistas e o nome de quem baixou */
+function baixarPdf(boxId,titulo){
+  const el=$(boxId); if(!el) return;
+  const css=[...document.querySelectorAll("style")].map(x=>x.innerHTML).join("\n"), logo=(document.querySelector(".logo img")||{}).src||"";
+  const quem=EU?(EU.nome||EU.email||""):"", hoje=new Date().toLocaleDateString("pt-BR");
+  const w=window.open("","_blank"); if(!w){el.insertAdjacentHTML("afterbegin",`<p class="sdAviso">Libere as janelas pop-up deste site para baixar o PDF.</p>`);return}
+  w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(titulo)} · Otimistas</title><style>${css}
+    @page{size:A4;margin:14mm 12mm}
+    body{background:#fff!important;padding:0;margin:0 auto;max-width:780px;color:#0F172A}
+    .btns,.x,.more,[data-rgeall],.zoomPh::after{display:none!important}
+    .pdfTop{display:flex;justify-content:space-between;align-items:center;background:#1E3A8A;color:#fff;border-radius:14px;padding:14px 18px;margin:0 0 14px}
+    .pdfTop img{height:38px;background:#fff;border-radius:8px;padding:4px 8px}.pdfTop small{opacity:.85}
+    .pf h4{break-after:avoid}.mapW,.eeL li,.k3{break-inside:avoid}
+    .pdfRod{margin-top:14px;border-top:1px solid #E2E8F0;padding-top:6px;font-size:10px;color:#64748B}
+  </style></head><body><div class="pdfTop">${logo?`<img alt="Otimistas" src="${logo}">`:"<b>OTIMISTAS</b>"}<div style="text-align:right"><b>Raio-X do parlamentar</b><br><small>Gerado em ${hoje}</small></div></div>
+  ${el.outerHTML}<div class="pdfRod">Otimistas Consultoria · Grupo Cipriano Ayala · documento de uso interno gerado para ${esc(quem)} em ${hoje}. Indicado, empenhado e pago não são recurso captado por nenhuma instituição até se confirmar o favorecido.</div>
+  <script>setTimeout(function(){window.print()},700)<\/script></body></html>`);
+  w.document.close();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pdf]"); if(b){e.preventDefault();baixarPdf(b.dataset.pdf,b.dataset.pdfnm||"Raio-X")}});
 function donut(arr,clic){
   const tot=arr.reduce((a,[,v])=>a+v,0)||1; let ang=-Math.PI/2; const R=50,r=30,cx=55,cy=55;
   const paths=arr.map(([k,v],i)=>{const a2=ang+v/tot*Math.PI*2*0.9999;const big=a2-ang>Math.PI?1:0;
@@ -3311,7 +3343,7 @@ async function abrePerfil(autor,src){
     :o.viz>0?["var(--watchbg)",`<b>Atende as cidades vizinhas.</b> Leve o argumento regional: o hospital/projeto atende essa mesma região.`]
     :o.ufArea>0?["var(--supbg)",`<b>Atua na área no estado, mas não nesta região.</b> Bom para abrir relação.`]
     :["var(--track)","Sem histórico de emendas no estado desde 2023. Relação a construir do zero."];
-  const html=`<div class="pf">
+  const html=`<div class="pf" id="pfFed">
     <div class="top2"><button class="zoomPh" data-zoom="${esc(o.mand&&o.mand.foto||"")}" data-zoomnm="${esc(nm)}" aria-label="Ampliar foto">${fotoDe(o)}</button><div><h3 id="dlgNome">${esc(nm)}</h3><div style="margin-top:4px">${tagDe(o)} <span class="pill" style="background:${c};color:#fff">Potencial ${t} · ${o.score}</span></div></div></div>
     <div class="verdito" style="background:${ver[0]}">${ver[1]}</div>
     <div class="k3"><div><b>${fmtR(mun?o.cid:o.ufArea)}</b><span>${mun?"para "+esc(mun):"na área"}</span></div><div><b>${fmtR(mun?o.viz:o.uf)}</b><span>${mun?"cidades vizinhas":"total "+esc(ufN)}</span></div><div><b>${o.ult||"—"}</b><span>último envio</span></div></div>
@@ -3324,7 +3356,7 @@ async function abrePerfil(autor,src){
     <h4>Projetos que ele apadrinhou (TransfereGov)</h4><div id="pfPj"><p class="sub">Carregando…</p></div>
     <h4>Mapa de onde mandou em ${esc(ufN)}</h4><div class="mapW" id="pfMapa"><p class="sub">Carregando o mapa…</p></div>
     <h4>Para onde mandou (toque para ver o detalhe)</h4><div id="pfCid"><p class="sub">Carregando…</p></div>
-    <div class="btns" style="margin-top:14px"><button class="btn" data-texto="${esc(o.autor)}" data-cli="${esc(st.rg.cli||"")}" ${o.mand&&o.mand.cargo==="S"?'data-sen="1"':""}>Texto de apresentação</button>
+    <div class="btns" style="margin-top:14px"><button class="btn" data-pdf="pfFed" data-pdfnm="${esc(nm)}">Baixar PDF</button><button class="btn" data-texto="${esc(o.autor)}" data-cli="${esc(st.rg.cli||"")}" ${o.mand&&o.mand.cargo==="S"?'data-sen="1"':""}>Texto de apresentação</button>
       <button class="btn" data-oficio="${esc(o.autor)}" data-src="${src}">Ofício + e-mail</button>
       <button class="btn ghost" data-caminho="${esc(o.autor)}">Caminho completo</button>
       <button class="btn ghost" data-dos="${esc(o.autor)}" data-dosfoto="${esc(o.mand&&o.mand.foto||"")}" data-dosnm="${esc(nm)}" data-dosuf="${esc(o.mand&&o.mand.uf||"")}" data-doscargo="${esc(o.mand&&o.mand.cargo||"")}">Abrir dossiê completo</button></div>
@@ -3417,7 +3449,7 @@ function renderRx(){
   const crumbs=`<nav class="crumb rxCrumb" aria-label="Caminho"><button data-rxback="0" ${R.path.length?"":'aria-current="true"'}>Tudo</button>${R.path.map((f,i)=>`<span aria-hidden="true">›</span><button data-rxback="${i+1}" ${i===R.path.length-1?'aria-current="true"':""}>${esc(f.t==="uf"&&UFS[f.v.toLowerCase()]?UFS[f.v.toLowerCase()]:f.v)}</button>`).join("")}</nav>`;
   const area=!fix.has("area")?agrupaSoma(its,RXF.area):[];
   const lista=its.length<=25||fix.has("loc")?`<h4>Emendas (${its.length}) · toque para ver quem recebeu</h4><ul class="cl rxEm">${its.slice().sort((a,b)=>b.ano-a.ano||b.empenhado-a.empenhado).slice(0,40).map(x=>`<li data-rxem="${esc(x.codigo)}"><span><b>${x.ano}</b> · ${esc(x.funcao||"")}<br><span class="sub">${esc(x.subfuncao||"")} · ${esc(String(x.tipo||"").replace("Emenda ",""))} · ${esc(locLabel(x))}${x.via?" · via fundo municipal":""}</span><div class="rxFav" id="rxf${esc(x.codigo)}"></div></span><span class="r"><b>${fmtR(x.empenhado)}</b><br><span class="sub">${x.pago?fmtR(x.pago)+" pago":"não pago"}</span></span></li>`).join("")}</ul>`:"";
-  box.innerHTML=`<div class="pf"><div class="top2"><button class="zoomPh" data-zoom="${esc(R.foto||"")}" data-zoomnm="${esc(R.nm)}" aria-label="Ampliar foto"><span class="ph">${esc(iniciais(R.nm))}${R.foto?`<img alt="" src="${esc(R.foto)}" onerror="this.remove()">`:""}</span></button>
+  box.innerHTML=`<div class="pf"><div class="top2"><button class="zoomPh" data-zoom="${esc(R.foto||"")}" data-zoomnm="${esc(R.nm)}" aria-label="Ampliar foto"><span class="ph">${esc(iniciais(R.nm))}${R.foto?`<img alt="" src="${esc(R.foto)}" onerror="fotoErr(this)">`:""}</span></button>
       <div><h3 id="dlgNome">${esc(R.nm)}</h3><p class="sub" style="margin:2px 0 0">Emendas federais desde 2023${R.autor&&kk(R.autor)!==kk(R.nm)?` · no Portal como “${esc(R.autor)}”`:""}</p></div></div>
     ${crumbs}
     ${!R.itens.length?`<p class="empty">Nenhuma emenda encontrada para esse nome desde 2023. Se for novo na Câmara, é esperado; se não, o nome no Portal pode ser diferente.</p>`:`
@@ -3475,7 +3507,7 @@ function ptAbre(p){
   const el=cs.filter(c=>nasVagas(c)).sort((a,b)=>b.votos-a.votos), resto=cs.filter(c=>!nasVagas(c)).sort((a,b)=>b.votos-a.votos).slice(0,30);
   $("ptT").textContent=`${p}: ${el.length} eleito${el.length===1?"":"s"} ou nas vagas`;
   const porUf={}; el.forEach(c=>{(porUf[c.uf]=porUf[c.uf]||[]).push(c)});
-  const r=c=>`<button class="rosto" data-dos="${esc(c.nome)}" data-dosfoto="${esc(fotoUrl(c.uf,c.sq,c.ele))}" data-dosnm="${esc(tc(c.nome))}" data-dosuf="${esc(String(c.uf).toUpperCase())}" data-doscargo="${c.cargo==="5"?"S":"D"}" data-dospart="${esc(c.partido)}"><span class="ph">${esc(iniciais(c.nome))}<img loading="lazy" alt="" src="${esc(fotoUrl(c.uf,c.sq,c.ele))}" onerror="this.remove()"></span><b>${esc(tc(c.nome))}</b><small>${esc(c.partido)}/${esc(String(c.uf).toUpperCase())} · ${fmt(c.votos)} votos</small><small class="v">${esc(situacao(c)[1])}</small></button>`;
+  const r=c=>`<button class="rosto" data-dos="${esc(c.nome)}" data-dosfoto="${esc(fotoUrl(c.uf,c.sq,c.ele))}" data-dosnm="${esc(tc(c.nome))}" data-dosuf="${esc(String(c.uf).toUpperCase())}" data-doscargo="${c.cargo==="5"?"S":"D"}" data-dospart="${esc(c.partido)}"><span class="ph">${esc(iniciais(c.nome))}<img loading="lazy" alt="" src="${esc(fotoUrl(c.uf,c.sq,c.ele))}" onerror="fotoErr(this)"></span><b>${esc(tc(c.nome))}</b><small>${esc(c.partido)}/${esc(String(c.uf).toUpperCase())} · ${fmt(c.votos)} votos</small><small class="v">${esc(situacao(c)[1])}</small></button>`;
   $("ptBody").innerHTML=(el.length?Object.entries(porUf).sort((a,b)=>b[1].length-a[1].length).map(([u,l])=>`<h3 class="iniH">${esc(UFS[u]||String(u).toUpperCase())} (${l.length})</h3><div class="rostos">${l.map(r).join("")}</div>`).join(""):`<p class="empty">Nenhum eleito desse partido com o filtro atual.</p>`)
     +(resto.length?`<details class="lst"><summary>Não eleitos mais votados (${resto.length})</summary><div class="rostos">${resto.map(r).join("")}</div></details>`:"");
   $("ptLista").scrollIntoView({behavior:reduz()?"auto":"smooth",block:"start"});
@@ -3500,7 +3532,7 @@ function dosModo(m){
   $("dosLista").innerHTML=""; if(m==="uf") dosPorUf(); if(m==="nome") dosParl("");
 }
 const rosto=(p,extra)=>{p={...p,foto:https_(p.foto||fotoPorNome(p.nome))};return `<button class="rosto" data-dos="${esc(p.nome)}" data-dosfoto="${esc(p.foto||"")}" data-dosnm="${esc(tc(p.nome))}" data-dosuf="${esc(p.uf||"")}" data-doscargo="${esc(p.cargo||"")}" data-dospart="${esc(p.partido||"")}">
-  <span class="ph">${esc(iniciais(p.nome))}${p.foto?`<img loading="lazy" alt="" src="${esc(p.foto)}" onerror="this.remove()">`:""}</span><b>${esc(tc(p.nome))}</b><small>${p.cargo==="S"?"Senador(a)":"Deputado(a)"} · ${esc(p.partido||"")}/${esc(p.uf||"")}</small>${extra?`<small class="v">${extra}</small>`:""}</button>`};
+  <span class="ph">${esc(iniciais(p.nome))}${p.foto?`<img loading="lazy" alt="" src="${esc(p.foto)}" onerror="fotoErr(this)">`:""}</span><b>${esc(tc(p.nome))}</b><small>${p.cargo==="S"?"Senador(a)":"Deputado(a)"} · ${esc(p.partido||"")}/${esc(p.uf||"")}</small>${extra?`<small class="v">${extra}</small>`:""}</button>`};
 async function dosPorUf(){
   const uf=$("dosUf").value; $("dosLista").innerHTML=`<p class="sub">Carregando a bancada de ${esc(UFS[uf])}…</p>`;
   const L=await dosParl(uf); if(st.dos.modo!=="uf") return;
@@ -3643,7 +3675,7 @@ const VIEWS={ini:["capt","Início",""],
   cal:["capt","Calendário de emendas","Prazos oficiais do ano: indicação de beneficiários, cadastro de propostas, impedimentos técnicos, ajustes e empenho. O motor confere todo dia e avisa por e-mail quando muda."],
   op:["capt","Editais e chamamentos","Editais, chamamentos e programas que OSCs podem disputar, por estado e área. Busca diária em ministérios, diários oficiais, notícias e curadorias."],
   tg:["capt","Programas do TransfereGov","Programas federais com janela aberta para proposta voluntária, emenda ou beneficiário específico, com quem pode pleitear, prazo e as propostas que outras instituições já enviaram. Atualizado todo dia a partir dos dados abertos do TransfereGov."],
-  fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: associados do GIFE e nomes indicados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. O motor lê os sites todo domingo e avisa na segunda o que mudou."],
+  fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: mapeados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. Atualizado toda semana."],
   rou:["capt","Lei Rouanet","Quem mais incentiva pela Rouanet desde 1992 e um comparador: cole o resumo do seu projeto e veja os parecidos da base do SALIC, o que eles trazem e o que ajustar."],
   pj:["capt","Projetos aprovados","Projetos que já viraram emenda no TransfereGov. Compare a sua ideia ou um PDF."],
   ap:["dados","Resultado da eleição","Eleitos, votação, mapa e renovação, por estado e cargo."],
@@ -4089,6 +4121,8 @@ $("dlg").addEventListener("close",()=>$("dlg").classList.remove("wide"));
 // ---- fotos: um índice de todos os deputados e senadores em mandato (Câmara + Senado), guardado 24 h no aparelho
 st.fotos=null;
 function https_(u){return String(u||"").replace(/^http:\/\//,"https://")}
+/* v16.11: foto que não abre tenta o outro servidor da Alesp antes de virar iniciais */
+function fotoErr(img){const u=img.getAttribute("src")||"";if(!img.dataset.t2&&/\/\/www\.al\.sp\.gov\.br\//.test(u)){img.dataset.t2=1;img.src=u.replace("//www.al.sp.gov.br/","//www3.al.sp.gov.br/");return}img.remove()}
 function fotoPorNome(n){ if(!st.fotos||!n) return ""; const k=kParl(n); if(!k) return ""; if(st.fotos[k]) return st.fotos[k];
   const t=kk(tiraTitulo(n)); for(const [x,u] of Object.entries(st.fotos)){ if((t.length>5&&x===t)||(Math.abs(x.length-k.length)<=2&&lev(x,k)<=2)) return u } return "" }
 function emailPorNome(n){ if(!st.emails||!n) return ""; const k=kParl(n); if(st.emails[k]) return st.emails[k];
@@ -4170,7 +4204,7 @@ function renderAtencoes(itens){
     const sv=L.filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveOp(o,c)));
     if(sv.length) at.push(["#00A35C",sv.length,`oportunidades abertas para a sua carteira`,"Veja por cliente o que vale apresentar","op","cl"]);
     const pv=L.filter(o=>o.situacao==="Previsto"); if(pv.length) at.push(["#B07800",pv.length,"oportunidades previstas para as próximas semanas","Prepare documentos antes de abrir","op","pv"]);}
-  else at.push(["#2F7BFF","→","Ative as oportunidades","No Apps Script, rode instalarOportunidades","op","ab"]);
+  else if(EU&&EU.perfil==="admin") at.push(["#2F7BFF","→","Ative as oportunidades","No Apps Script, rode instalarOportunidades","op","ab"]);
   (itens||[]).filter(x=>!x[1]).slice(0,2).forEach(x=>at.push(["#F0C766","!",x[0],x[2],x[3],""]));
   box.innerHTML=at.map(([c,n,t,sub,v,tab])=>`<button style="--c:${c}" data-ir="${v}"${tab?` data-iroptab="${tab}"`:""}><span class="n">${n}</span><span class="t">${esc(t)}<small>${esc(sub||"")}</small></span></button>`).join("")||`<p class="sub">Nada pendente. Bom trabalho.</p>`;
 }
@@ -4256,7 +4290,7 @@ function renderOp(){
     renderOpCli(cl,ab,pv);return}
   base.sort(ord);
   $("opRes").innerHTML=base.length?`<div class="opL">${base.slice(0,st.op.lim).map(o=>cardOp(o,serve(o))).join("")}</div>${base.length>st.op.lim?`<button class="opMais" style="margin-top:10px" id="opMais">Mostrar mais (${base.length-st.op.lim})</button>`:""}<p class="sub" style="margin-top:12px">"Anunciado" = divulgado, prazo ainda não confirmado: abra o edital antes de decidir. Fontes: páginas oficiais, Transferegov, diários oficiais municipais (Querido Diário), notícias e o calendário da Otimistas.</p>`
-    :`<p class="empty">${d.lista.length?"Nada com esses filtros. Tente outro estado ou área.":"Ainda não há oportunidades na planilha. No Apps Script, rode instalarOportunidades."}</p>`;
+    :`<p class="empty">${d.lista.length?"Nada com esses filtros. Tente outro estado ou área.":(EU&&EU.perfil==="admin"?"Ainda não há oportunidades na planilha. No Apps Script, rode instalarOportunidades.":"Estamos preparando as oportunidades. Volte em breve.")}</p>`;
 }
 document.addEventListener("click",e=>{
   const t=e.target;
@@ -4528,7 +4562,7 @@ function finStatus(f){const s=String(f.status||"");
   return ["vz","Ainda não verificado"]}
 function finCard(f){const [cls,txt]=finStatus(f),tp=FIN_COMO[f.tipo]?f.tipo:"_",nv=f.novidades&&f.novidades.itens||[];
   return `<article class="finC ${nv.length?"nov":""}">
-    <div class="finT">${finLogo(f)}<div><h4>${esc(f.nome)}</h4><span>${esc(f.tipo||"tipo a confirmar")}${f.origem?" · "+esc(f.origem):""}</span></div></div>
+    <div class="finT">${finLogo(f)}<div><h4>${esc(f.nome)}</h4><span>${esc(f.tipo||"tipo a confirmar")}</span></div></div>
     ${nv.length?`<div class="finNov"><b>Novo desde ${esc(f.novidades.data)}</b>${nv.slice(0,3).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`:""}
     <p class="finSt ${cls}"><i></i>${esc(txt)}</p>
     ${f.achados&&f.achados.length?`<ul class="finAch">${f.achados.slice(0,3).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>`:""}
@@ -4538,7 +4572,7 @@ function finCard(f){const [cls,txt]=finStatus(f),tp=FIN_COMO[f.tipo]?f.tipo:"_",
     <details class="finComo"><summary>Como captar: ${esc(FIN_COMO[tp][0].toLowerCase())}</summary>${FIN_COMO[tp][1]}</details></article>`}
 function renderFin(){
   const B=$("finBody"),d=st.fin.d; if(!B||!d) return;
-  if(!d.lista||!d.lista.length){B.innerHTML=`<div class="calVazio"><b>A base de financiadores ainda está vazia.</b><p>${EU&&EU.perfil!=="cliente"&&!CLI_MODO?"No Apps Script, rode <code>instalarFinanciadores</code> uma vez. O motor carrega os associados do GIFE e os nomes indicados, lê os sites aos domingos e manda o resumo na segunda.":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
+  if(!d.lista||!d.lista.length){B.innerHTML=`<div class="calVazio"><b>A base de financiadores ainda está vazia.</b><p>${EU&&EU.perfil==="admin"&&!CLI_MODO?"No Apps Script, rode <code>instalarFinanciadores</code> uma vez. ":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
   const L=d.lista, q=nrm(st.fin.q);
   const K=[["",L.length,"financiadores monitorados"],["ed",L.filter(f=>f.nAchados).length,"com edital ou chamada no site"],["nov",L.filter(f=>f.novidades).length,"com novidade na semana"],["sem",L.filter(f=>!f.site).length,"sem site cadastrado"]];
   const tipos={}; L.forEach(f=>{const t=f.tipo||"A confirmar";tipos[t]=(tipos[t]||0)+1});
@@ -4556,7 +4590,7 @@ function renderFin(){
       <li>Toda segunda chega por e-mail o que mudou nos sites. Novidade aparece aqui com o selo verde.</li></ol></details>
     <div class="finG">${base.slice(0,st.fin.lim).map(finCard).join("")||`<p class="empty">Nada com esses filtros.</p>`}</div>
     ${base.length>st.fin.lim?`<button type="button" class="opMais" id="finMais" style="margin-top:10px">Mostrar mais (${base.length-st.fin.lim})</button>`:""}
-    <p class="calNota">Associados do GIFE${d.gife?` (lista atualizada em ${esc(d.gife)})`:""}, nomes indicados pela Otimistas e logos das apresentações. O motor lê a página inicial e a página de editais de cada site aos domingos${d.ultima?`; última varredura concluída em ${esc(d.ultima)}`:""}. Link de edital achado no site não é garantia de que esteja aberto ou de que a instituição seja elegível: abra e confira. Para corrigir um site ou o tipo, edite a aba Financiadores.</p>`;
+    <p class="calNota">Financiadores mapeados pela Otimistas, atualizados toda semana${d.ultima?` (última atualização em ${esc(d.ultima)})`:""}. Link de edital achado no site não é garantia de que esteja aberto ou de que a instituição seja elegível: abra e confira.</p>`;
   const qi=$("finQ"); if(qi){qi.addEventListener("input",()=>{st.fin.q=qi.value;st.fin.lim=60;clearTimeout(st.fin.tq);st.fin.tq=setTimeout(()=>{renderFin();const n=$("finQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)})}
 }
 document.addEventListener("click",e=>{
@@ -4591,7 +4625,7 @@ function rouCmpHtml(r){
     <p class="calNota">${esc(r.aviso)} Para comparar valores e captação de projetos específicos, use também o <a href="https://aplicacoes.cultura.gov.br/comparar/salicnet/" target="_blank" rel="noopener">SALICNet Comparar</a>.</p></section>`}
 function renderRou(){
   const B=$("rouBody"),d=st.rou.d; if(!B||!d) return;
-  if(d.vazio||(!d.nInc&&!d.nProj)){B.innerHTML=`<div class="calVazio"><b>A base da Rouanet ainda não foi importada.</b><p>${EU&&EU.perfil!=="cliente"&&!CLI_MODO?"Suba no Google Drive os arquivos baixados do SALICNet (os nomes começam com <code>grid_</code>, por exemplo grid_Incentivadores.xlsx) e, no Apps Script, rode <code>importarSalic</code>. Dá para importar mais arquivos depois: o motor junta tudo.":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
+  if(d.vazio||(!d.nInc&&!d.nProj)){B.innerHTML=`<div class="calVazio"><b>A base da Rouanet ainda não foi importada.</b><p>${EU&&EU.perfil==="admin"&&!CLI_MODO?"Suba no Google Drive os arquivos baixados do SALICNet (os nomes começam com <code>grid_</code>, por exemplo grid_Incentivadores.xlsx) e, no Apps Script, rode <code>importarSalic</code>. Dá para importar mais arquivos depois: o motor junta tudo.":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
   const T=[["cmp","Comparar meu projeto"],["inc","Quem incentiva"],["como","Como captar"]];
   let h=`<div class="opTabs" role="tablist">${T.map(([id,t])=>`<button role="tab" type="button" data-routab="${id}" aria-selected="${st.rou.tab===id}">${t}</button>`).join("")}</div>`;
   if(st.rou.tab==="cmp"){
@@ -4862,7 +4896,7 @@ function renderEst(){
 st.ale=null;
 async function abreEstUf(uf){const B=$("estUf-"+uf);if(!B)return;
   try{if(!st.ale)st.ale=await api({acao:"assembleias"})}catch(e){B.innerHTML=`<p class="empty">Não consegui ler: ${esc(e.message)}${/inválida|desconhecida/i.test(e.message)?" (atualize o motor para a v17.1)":""}</p>`;return}
-  const A=(st.ale.porUf||{})[uf];if(!A||!A.lista.length){B.innerHTML=`<p class="empty">Lista ainda não lida. No Apps Script, rode <code>instalarAssembleias</code>; se a Assembleia não publicar a lista, preencha a aba "Deputados estaduais (manual)".</p>`;return}
+  const A=(st.ale.porUf||{})[uf];if(!A||!A.lista.length){B.innerHTML=`<p class="empty">${EU&&EU.perfil==="admin"?'Lista ainda não lida. No Apps Script, rode <code>instalarAssembleias</code>; se a Assembleia não publicar a lista, preencha a aba "Deputados estaduais (manual)".':"Lista ainda em preparação. Volte em breve."}</p>`;return}
   B.innerHTML=`<input type="search" class="gavBusca" data-estufq="${esc(uf)}" placeholder="Buscar nome ou partido" aria-label="Buscar deputado">
     <div class="estUfG">${A.lista.map(x=>`<div class="estUfI" data-n="${esc(nrm(x.nome+" "+x.partido))}"><b>${esc(x.nome)}</b><small>${esc(x.partido||"")}${x.manual?" · preenchido à mão":""}</small>${x.email?`<a href="mailto:${esc(x.email.split(" / ")[0])}">✉ ${esc(x.email.split(" / ")[0])}</a>`:""}${x.tel?`<a href="tel:${esc(x.tel.replace(/[^\d+]/g,""))}">☎ ${esc(x.tel)}</a>`:""}${x.gab?`<small>${esc(x.gab)}</small>`:""}</div>`).join("")}</div>
     <p class="sub" style="margin-top:8px">Fonte: ${esc(A.casa)}${A.pag?` · <a href="${esc(A.pag)}" target="_blank" rel="noopener">página oficial ↗</a>`:""}${st.ale.atualizado?" · conferido em "+esc(st.ale.atualizado):""}. O motor confere toda segunda.</p>`}
@@ -4916,7 +4950,7 @@ function tgFiltra(){const d=st.tg.d,f=st.tg.f,q=nrm(st.tg.q.trim()),cl=getCli();
 function tgSitCurta(s){const n=nrm(s);return /APROVAD/.test(n)?"Aprovada":/CELEBRAD|ASSINAD/.test(n)?"Assinada":/EXECUC/.test(n)?"Em execução":/REJEIT/.test(n)?"Rejeitada":/CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"Cancelada":/ANALISE|ENVIAD/.test(n)?"Em análise":/CADASTR/.test(n)?"Cadastrada":String(s||"—").slice(0,28)}
 function tgSituacao(s){const n=nrm(s);return /APROVAD|CELEBRAD|ASSINAD|EM EXECUC/.test(n)?"vd":/REJEIT|CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"vm":/ANALISE|ENVIAD/.test(n)?"az":"am"}
 function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(EU&&EU.perfil==="cliente");
-  if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>${equipe?'No GitHub, repositório <code>painel</code> › Actions › <b>Programas TransfereGov</b> › Run workflow. Leva alguns minutos; depois a lista se atualiza sozinha todo dia às 6h20.':"A Otimistas está preparando esta lista. Volte em breve."}</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
+  if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>Leva alguns minutos; depois a lista se atualiza sozinha todo dia às 6h20.</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
   const d=st.tg.d;if(!d)return;const cl=getCli(),f=st.tg.f,todos=d.programas,base=todos.filter(p=>f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true);
   const nAb=base.filter(p=>p.aberto).length,nFe=base.filter(p=>p.aberto&&p.dias<=15).length,nPv=base.filter(p=>!p.aberto).length,nCl=base.filter(p=>cl.some(c=>tgServe(p,c))).length;
   const L=tgFiltra().sort(st.tg.ord==="rec"?(a,b)=>(dBR(b.disp)||0)-(dBR(a.disp)||0):st.tg.ord==="props"?(a,b)=>b.qtd-a.qtd:(a,b)=>(a.aberto?0:1)-(b.aberto?0:1)||(a.dias??999)-(b.dias??999));
@@ -5168,7 +5202,7 @@ async function abreDf(){
   const B=$("dfBody"); if(!B) return;
   if(!st.df.loc){ B.innerHTML=`<p class="sub">Carregando os locais de votação do DF…</p>`;
     try{ const j=await dfJson("tse-df-2026-locais.json"); const C=j.campos; st.df.loc=j.locais.map(a=>{const o={};C.forEach((k,i)=>o[k]=a[i]);return o}); st.df.gerado=j.gerado; st.df.fonte=j.fonteData }
-    catch(e){ B.innerHTML=e.message==="semdados"?`<div class="calVazio"><b>Os votos do DF por região ainda não foram gerados.</b><p>No GitHub, abra o repositório do painel › <b>Actions</b> › <b>Dados TSE DF</b> › <b>Run workflow</b>. Em poucos minutos os arquivos ficam prontos e este mapa aparece.</p></div>`:`<p class="empty">Não consegui ler os dados do DF: ${esc(e.message)}</p>`; return } }
+    catch(e){ B.innerHTML=e.message==="semdados"?`<div class="calVazio"><b>Os votos do DF por região ainda não foram gerados.</b><p>Leva alguns minutos; depois o mapa aparece aqui.</p></div>`:`<p class="empty">Não consegui ler os dados do DF: ${esc(e.message)}</p>`; return } }
   await dfCarregaCargo(); renderDf();
 }
 async function dfCarregaCargo(){
