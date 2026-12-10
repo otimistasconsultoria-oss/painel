@@ -2944,6 +2944,10 @@ const API_PADRAO="https://script.google.com/macros/s/AKfycbx5na7PyvABZtqE_yafud8
 const apiBase=()=>store.get("otm-api")||API_PADRAO;
 async function api(params){const u=apiBase(); if(!u) throw new Error("sem-link");
   const t0=Date.now(), c=apiCacheLe(params); if(c){regTempo(params.acao,Date.now()-t0,true);return c}      // v16.7: já visto há pouco, abre na hora
+  const cv=apiCacheLe(params,true); if(cv){const k=apiChave(params);                                       // v16.11.1: mostra o último guardado e renova sem travar a tela
+    if(!API_RENOVA[k]){API_RENOVA[k]=1;const t=tok();fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams(t?{...params,t}:params)).then(r=>r.ok?r.json():null)
+      .then(j=>{if(j&&!j.erro)apiCacheGrava(params,j)}).catch(()=>{}).finally(()=>{delete API_RENOVA[k]})}
+    regTempo(params.acao,Date.now()-t0,true);return cv}
   const lab=PROG_LAB[params.acao]; if(lab) progIni(typeof lab==="function"?lab(params):lab);
   try{const t=tok(); const r=await fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams(t?{...params,t}:params)); if(!r.ok) throw new Error("HTTP "+r.status);
     const j=await r.json(); if(j&&j.erro==="LOGIN"){sessaoCaiu();throw new Error("login")} if(j&&j.erro) throw new Error(j.erro);
@@ -4820,7 +4824,10 @@ document.addEventListener("click",async e=>{
 const API_TTL={fns:360,estaduaisRegua:360,emendasEstaduais:120,emendasEstaduaisAutor:120,estaduais:360,regua:30,deputado:60,autores:60,calendario:30,quem:360,gabinetes:360,financiadores:120,rouanet:120,projetos:60,votos:60,votosLista:60,votosCidade:60,semana:10,oportunidades:30,parlamentares:120,cartilhas:360,favorecidos:60};
 st.tempos=[];
 function apiChave(p){const e=(typeof EU!=="undefined"&&EU&&EU.email)||"anon";return "otm-c:"+e+":"+JSON.stringify(Object.keys(p).sort().map(k=>[k,p[k]]))}
-function apiCacheLe(p){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(v&&Date.now()-v.t<ttl*60000)return v.d}catch(e){}return null}
+function apiCacheLe(p,velho){const ttl=API_TTL[p.acao];if(!ttl)return null;try{const v=JSON.parse(localStorage.getItem(apiChave(p))||"null");if(!v)return null;const id=Date.now()-v.t;
+  if(id<ttl*60000)return v.d;
+  if(velho&&ttl>=30&&id<12*3600000)return v.d}catch(e){}return null}   // v16.11.1: guardado vencido há menos de 12 h abre na hora e se renova por trás
+const API_RENOVA={};
 function apiCacheGrava(p,d){if(!API_TTL[p.acao])return;const k=apiChave(p);try{let ix=JSON.parse(localStorage.getItem("otm-cidx")||"[]").filter(x=>x!==k);ix.push(k);while(ix.length>40){localStorage.removeItem(ix.shift())}
   try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){ix.slice(0,20).forEach(x=>localStorage.removeItem(x));ix=ix.slice(20);try{localStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e2){}}
   localStorage.setItem("otm-cidx",JSON.stringify(ix))}catch(e){}}
