@@ -1,0 +1,32 @@
+name: Programas TransfereGov
+# Gera dados/transferegov-programas.json (programas abertos e propostas já enviadas) para o painel.
+# Roda à mão (Actions > Programas TransfereGov > Run workflow) e todo dia às 6h20 de Brasília.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/transferegov_programas.py'
+  schedule:
+    - cron: '20 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: dados-painel
+  cancel-in-progress: false
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Baixar do TransfereGov e gerar os arquivos
+        run: python scripts/transferegov_programas.py
+      - name: Gravar no repositório (só se mudou)
+        run: |
+          git config user.name "painel-otimistas-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dados/
+          if git diff --cached --quiet; then echo "Nada mudou."; else git commit -m "Programas TransfereGov atualizados"; git pull --rebase; git push; fi

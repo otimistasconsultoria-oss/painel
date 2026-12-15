@@ -1350,7 +1350,7 @@ body.vendoComo{padding-top:40px}
 
 .rvFab{position:fixed;right:18px;bottom:18px;z-index:940;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 18px 12px 14px;background:#E3262E;color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;box-shadow:0 8px 24px rgba(227,38,46,.35);cursor:pointer}
 .rvFab[hidden]{display:none}.rvFab svg{width:20px;height:20px}
-body.vendoComo .rvFab{display:none}
+body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
 .rv{position:fixed;inset:0;z-index:1150;background:rgba(10,16,36,.5);display:flex;justify-content:flex-end;align-items:stretch}
 .rv[hidden]{display:none}
 .rvP{width:100%;max-width:460px;height:100%;background:var(--bg);overflow:auto;box-sizing:border-box;padding:16px 18px 110px;display:flex;flex-direction:column;gap:12px}
@@ -2804,7 +2804,7 @@ function pedeTermos(){ return new Promise(r=>{TERMOS_RES=r; mostraTermos(true)})
 // ======== v16.13 · Registrar visita e Mural do cliente ========
 const RV_TIPOS=["Visita","Ofício entregue","Reunião","Ligação","Evento","Pendência"];
 let RV={fotos:[],tipo:"Visita",rec:null};
-function rvPode(){return !!(EU&&EU.perfil&&EU.perfil!=="cliente"&&!EU.verComo)}
+function rvPode(){return !!(EU&&EU.perfil&&EU.perfil!=="cliente"&&!EU.verComo&&!CLI_MODO)}
 function rvFab(){let b=$("rvFab"); if(!b){b=document.createElement("button");b.id="rvFab";b.type="button";b.className="rvFab";
   b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar visita`;
   b.addEventListener("click",()=>abreRv());document.body.appendChild(b)} b.hidden=!rvPode()}
@@ -2882,7 +2882,7 @@ const FOTO_MEMO={};
 function muralHtml(d){
   const L=d.mural||[], eq=PTL.admin, n=t=>L.filter(x=>x.tipo===t).length;
   const sin=L.filter(x=>x.sinal), pend=sin.filter(x=>x.sinal.status==="pendente").length, fotos=L.reduce((a,x)=>a+x.fotos.length,0);
-  let h=`<div class="mural"><section class="ptlCard"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2>Mural</h2><p class="sub" style="margin:0">${eq?"Tudo o que a equipe lançou para este cliente. O cliente vê só o que está marcado como visível, sem diálogo nem contatos.":"O que a equipe da Otimistas fez pela instituição: visitas, ofícios entregues e registros."}</p></div>${eq&&rvPode()?`<button class="btn" type="button" data-muralnovo>+ Registrar visita</button>`:""}</div>
+  let h=`<div class="mural">${eq&&rvPode()?`<div class="ptlAviso" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Só a equipe vê este quadro.</b>Registre aqui a visita, o ofício ou a reunião deste cliente.</span><button class="btn sm" type="button" data-muralnovo>+ Registrar visita</button></div>`:""}<section class="ptlCard"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2>Mural</h2><p class="sub" style="margin:0">${eq?"Tudo o que a equipe lançou para este cliente. O cliente vê só o que está marcado como visível, sem diálogo nem contatos.":"O que a equipe da Otimistas fez pela instituição: visitas, ofícios entregues e registros."}</p></div></div>
     <div class="muralK" style="margin-top:12px"><div><b>${n("Visita")+n("Reunião")}</b><span>visitas e reuniões</span></div><div><b>${n("Ofício entregue")}</b><span>ofícios entregues</span></div><div><b>${sin.filter(x=>x.sinal.status==="aprovada").length}</b><span>sinalizações${eq&&pend?` · ${pend} para aprovar`:""}</span></div><div><b>${fotos}</b><span>fotos</span></div></div></section>`;
   if(!L.length) return h+`<p class="ptlVazio">${eq?"Nenhum registro ainda. Use “Registrar visita” logo depois de sair do gabinete.":"Os registros da equipe aparecem aqui."}</p></div>`;
   h+=L.map(x=>`<article class="mItem"><div class="tp"><span class="mTag ${x.tipo==="Ofício entregue"?"ofi":""}">${esc(x.tipo)}</span><b>${esc(x.data)}</b>${eq&&x.autor?`<span>· por ${esc(x.autor)}</span>`:""}${eq&&!x.clienteVe?`<span class="mTag int">só equipe</span>`:""}${x.sinal?`<span class="mTag sin">Sinalização${x.sinal.valor&&eq?`: ${esc(x.sinal.valor)}`:""}${eq?` · ${esc(x.sinal.status)}`:""}</span>`:""}</div>
@@ -5335,7 +5335,7 @@ function tgFiltra(){const d=st.tg.d,f=st.tg.f,q=nrm(st.tg.q.trim()),cl=getCli();
 function tgSitCurta(s){const n=nrm(s);return /APROVAD/.test(n)?"Aprovada":/CELEBRAD|ASSINAD/.test(n)?"Assinada":/EXECUC/.test(n)?"Em execução":/REJEIT/.test(n)?"Rejeitada":/CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"Cancelada":/ANALISE|ENVIAD/.test(n)?"Em análise":/CADASTR/.test(n)?"Cadastrada":String(s||"—").slice(0,28)}
 function tgSituacao(s){const n=nrm(s);return /APROVAD|CELEBRAD|ASSINAD|EM EXECUC/.test(n)?"vd":/REJEIT|CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"vm":/ANALISE|ENVIAD/.test(n)?"az":"am"}
 function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(EU&&EU.perfil==="cliente");
-  if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>Leva alguns minutos; depois a lista se atualiza sozinha todo dia às 6h20.</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
+  if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>A lista é montada por uma rotina diária do site (6h20), que baixa os arquivos do TransfereGov. Enquanto ela não rodar com sucesso, esta tela fica vazia: não adianta esperar aqui.</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
   const d=st.tg.d;if(!d)return;const cl=getCli(),f=st.tg.f,todos=d.programas,base=todos.filter(p=>f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true);
   const nAb=base.filter(p=>p.aberto).length,nFe=base.filter(p=>p.aberto&&p.dias<=15).length,nPv=base.filter(p=>!p.aberto).length,nCl=base.filter(p=>cl.some(c=>tgServe(p,c))).length;
   const L=tgFiltra().sort(st.tg.ord==="rec"?(a,b)=>(dBR(b.disp)||0)-(dBR(a.disp)||0):st.tg.ord==="props"?(a,b)=>b.qtd-a.qtd:(a,b)=>(a.aberto?0:1)-(b.aberto?0:1)||(a.dias??999)-(b.dias??999));
