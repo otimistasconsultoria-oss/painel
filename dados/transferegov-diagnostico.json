@@ -1,0 +1,122 @@
+{
+ "arquivos": {
+  "programa": {
+   "url": "https://repositorio.dados.gov.br/seges/detru/siconv_programa.csv.zip"
+  }
+ },
+ "avisos": [
+  "Não consegui baixar o arquivo de programas (HTTP Error 404: Not Found). O TransfereGov desligou o repositório antigo em 31/08/2026; veja \"descoberta\" neste diagnóstico e cole o endereço certo em FONTES_MANUAIS no script."
+ ],
+ "descoberta": {
+  "testados": [
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads",
+    "http": 200,
+    "tipo": "text/html",
+    "inicio": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-J0Y3PT598Y\"></script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-J0Y3PT598Y');\n</script"
+   },
+   {
+    "url": "https://www.googletagmanager.com/gtag/js?id=G-J0Y3PT598Y",
+    "http": 200,
+    "tipo": "application/javascript; charset=UTF-8",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/api/arquivos",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/arquivos",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/api/downloads",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/api/files",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/files",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/lista",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/api",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/manifest.json",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/arquivos.json",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   }
+  ],
+  "links": [
+   "__ccd_em_download",
+   "__module_ccdEmDownloadActivity",
+   "__module_ccdEmDownloadListener",
+   "ae_block_downloads",
+   "download",
+   "enableDownload",
+   "file",
+   "file_download",
+   "file_extension",
+   "file_name",
+   "vtp_enableDownload"
+  ],
+  "api": {
+   "documento": "https://api-publica.transferegov.gestao.gov.br/discricionarias/openapi.json",
+   "caminhos": [
+    "/apoiadores-emendas-programas",
+    "/consorcios",
+    "/data-atualizacao",
+    "/emenda",
+    "/etapa-crono-fisico",
+    "/instrumento",
+    "/justificativas-proposta",
+    "/meta-crono-fisico",
+    "/perguntas-respostas-selecao-pac",
+    "/plano-aplicado-detalhado",
+    "/proponentes",
+    "/proposta-formalizacao-pac",
+    "/propostas",
+    "/propostas-canceladas",
+    "/propostas-selecao-pac",
+    "/solicitacao-ajuste-pt",
+    "/todos-programas"
+   ],
+   "servidores": [
+    {
+     "url": "/discricionarias"
+    }
+   ]
+  },
+  "arquivos_encontrados": [],
+  "usados": {}
+ }
+}
