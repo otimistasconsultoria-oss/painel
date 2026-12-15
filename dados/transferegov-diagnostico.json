@@ -1,14 +1,108 @@
 {
  "arquivos": {
   "programa": {
-   "url": "https://repositorio.dados.gov.br/seges/detru/siconv_programa.csv.zip"
+   "url": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa.zip",
+   "falhas": [
+    "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa.csv.zip: HTTP Error 404: The specified blob does not exist."
+   ],
+   "arquivo": "siconv_programa.csv",
+   "codificacao": "utf-8-sig",
+   "separador": ";",
+   "colunas": [
+    "COD_ORGAO_SUP_PROGRAMA",
+    "DESC_ORGAO_SUP_PROGRAMA",
+    "ID_PROGRAMA",
+    "COD_PROGRAMA",
+    "NOME_PROGRAMA",
+    "SIT_PROGRAMA",
+    "DATA_DISPONIBILIZACAO",
+    "ANO_DISPONIBILIZACAO",
+    "DT_PROG_INI_RECEB_PROP",
+    "DT_PROG_FIM_RECEB_PROP",
+    "DT_PROG_INI_EMENDA_PAR",
+    "DT_PROG_FIM_EMENDA_PAR",
+    "DT_PROG_INI_BENEF_ESP",
+    "DT_PROG_FIM_BENEF_ESP",
+    "MODALIDADE_PROGRAMA",
+    "NATUREZA_JURIDICA_PROGRAMA",
+    "UF_PROGRAMA",
+    "ACAO_ORCAMENTARIA",
+    "NOME_SUBTIPO_PROGRAMA",
+    "DESCRICAO_SUBTIPO_PROGRAMA"
+   ]
+  },
+  "prog_prop": {
+   "url": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa_proposta.zip",
+   "falhas": [
+    "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_programa_proposta.csv.zip: HTTP Error 404: The specified blob does not exist."
+   ]
+  },
+  "programa_proposta": {
+   "arquivo": "siconv_programa_proposta.csv",
+   "codificacao": "utf-8-sig",
+   "separador": ";",
+   "colunas": [
+    "ID_PROGRAMA",
+    "ID_PROPOSTA"
+   ]
+  },
+  "proposta": {
+   "url": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_proposta.zip",
+   "falhas": [
+    "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/siconv_proposta.csv.zip: HTTP Error 404: The specified blob does not exist."
+   ],
+   "arquivo": "siconv_proposta.csv",
+   "codificacao": "utf-8-sig",
+   "separador": ";",
+   "colunas": [
+    "ID_PROPOSTA",
+    "UF_PROPONENTE",
+    "MUNIC_PROPONENTE",
+    "COD_MUNIC_IBGE",
+    "COD_ORGAO_SUP",
+    "DESC_ORGAO_SUP",
+    "NATUREZA_JURIDICA",
+    "NR_PROPOSTA",
+    "DIA_PROP",
+    "MES_PROP",
+    "ANO_PROP",
+    "DIA_PROPOSTA",
+    "COD_ORGAO",
+    "DESC_ORGAO",
+    "MODALIDADE",
+    "IDENTIF_PROPONENTE",
+    "NM_PROPONENTE",
+    "CEP_PROPONENTE",
+    "ENDERECO_PROPONENTE",
+    "BAIRRO_PROPONENTE",
+    "NM_BANCO",
+    "SITUACAO_CONTA",
+    "SITUACAO_PROJETO_BASICO",
+    "SIT_PROPOSTA",
+    "DIA_INIC_VIGENCIA_PROPOSTA",
+    "DIA_FIM_VIGENCIA_PROPOSTA",
+    "OBJETO_PROPOSTA",
+    "ITEM_INVESTIMENTO",
+    "ENVIADA_MANDATARIA",
+    "NOME_SUBTIPO_PROPOSTA",
+    "DESCRICAO_SUBTIPO_PROPOSTA",
+    "VL_GLOBAL_PROP",
+    "VL_REPASSE_PROP",
+    "VL_CONTRAPARTIDA_PROP",
+    "CD_AGENCIA",
+    "CD_CONTA"
+   ]
   }
  },
- "avisos": [
-  "Não consegui baixar o arquivo de programas (HTTP Error 404: Not Found). O TransfereGov desligou o repositório antigo em 31/08/2026; veja \"descoberta\" neste diagnóstico e cole o endereço certo em FONTES_MANUAIS no script."
- ],
+ "avisos": [],
  "descoberta": {
   "testados": [
+   {
+    "url": "https://api-publica.transferegov.gestao.gov.br/downloads/dadosgov/",
+    "http": 404,
+    "tipo": "",
+    "inicio": ""
+   },
    {
     "url": "https://api-publica.transferegov.gestao.gov.br/downloads",
     "http": 200,
@@ -118,5 +212,17 @@
   },
   "arquivos_encontrados": [],
   "usados": {}
- }
+ },
+ "programas": {
+  "linhas_lidas": 1260969,
+  "abertos_ou_previstos": 193,
+  "abertos_a_osc": 66
+ },
+ "programa_proposta": {
+  "propostas_ligadas_a_programas_abertos": 24562
+ },
+ "proposta": {
+  "propostas_encontradas": 24562
+ },
+ "gerado": "2026-12-15T01:50Z"
 }
