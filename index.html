@@ -3110,7 +3110,10 @@ document.addEventListener("input",e=>{ if(e.target.id==="qqQ"){ st.qq.q=e.target
 
 // ======== conexão com a planilha ========
 const API_PADRAO="https://script.google.com/macros/s/AKfycbx5na7PyvABZtqE_yafud8fc0_1yveO4pEC9eeIw4ccNPNm72CIQdDZmTTtV-y2EyUv/exec";
-const apiBase=()=>store.get("otm-api")||API_PADRAO;
+// v16.12.1: o painel fala com o motor pela Cloudflare (cache em D1, respostas já vistas voltam em menos de 1 s). Se a Cloudflare falhar, vai direto ao motor.
+const API_MOTOR=API_PADRAO, API_CF="https://otimistas-api.otimistasconsultoria.workers.dev/";
+const apiBase=()=>{const s=store.get("otm-api");return (!s||s===API_MOTOR)?API_CF:s};
+(()=>{const f0=window.fetch.bind(window);window.fetch=async(u,i)=>{try{return await f0(u,i)}catch(e){if(typeof u==="string"&&u.indexOf(API_CF)===0){return f0(API_MOTOR+u.slice(API_CF.length).replace(/^\?/,"?"),i)}throw e}}})();
 async function api(params){const u=apiBase(); if(!u) throw new Error("sem-link");
   const t0=Date.now(), c=apiCacheLe(params); if(c){regTempo(params.acao,Date.now()-t0,true);return c}      // v16.7: já visto há pouco, abre na hora
   const cv=apiCacheLe(params,true); if(cv){const k=apiChave(params);                                       // v16.11.1: mostra o último guardado e renova sem travar a tela
