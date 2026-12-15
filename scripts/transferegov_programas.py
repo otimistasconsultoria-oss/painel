@@ -19,6 +19,7 @@ import csv, io, json, os, re, statistics, sys, tempfile, unicodedata, urllib.req
 
 BASE = 'https://repositorio.dados.gov.br/seges/detru/'
 NOVA = 'https://api-publica.transferegov.gestao.gov.br'
+DADOSGOV = NOVA + '/downloads/dadosgov/'   # carga diária dos siconv_*.zip (conferido em 14/12/2026 por terceiros que usam a mesma fonte)
 ARQ = {'programa': 'siconv_programa.csv.zip', 'prog_prop': 'siconv_programa_proposta.csv.zip', 'proposta': 'siconv_proposta.csv.zip'}
 # Se o diagnóstico mostrar o endereço certo de cada arquivo e a descoberta automática falhar, cole aqui (ex.: 'programa': 'https://...zip')
 FONTES_MANUAIS = {}
@@ -56,6 +57,10 @@ def descobre_fontes():
             achados.add(m)
         for m in re.findall(r'["\'](/[^"\'\s<>]*?\.(?:zip|csv))["\']', txt):
             achados.add(NOVA + m)
+    c0, t0, lst = pega_texto(DADOSGOV)
+    guarda(DADOSGOV, c0, t0, lst or '')
+    for m in re.findall(r'href=["\']([^"\'?#]+?\.zip)["\']', lst or '', re.I):
+        achados.add(m if m.startswith('http') else (NOVA + m if m.startswith('/') else DADOSGOV + m))
     cod, tp, html = pega_texto(NOVA + '/downloads')
     guarda(NOVA + '/downloads', cod, tp, html)
     scripts = re.findall(r'<script[^>]+src="([^"]+)"', html or '')
@@ -108,17 +113,28 @@ def baixa(chave):
     nome = ARQ[chave]
     if LOCAL:
         return os.path.join(LOCAL, nome)
-    url = FONTES_MANUAIS.get(chave) or FONTES.get(chave) or BASE + nome
-    DIAG['arquivos'].setdefault(chave, {})['url'] = url
-    print('baixando', url, file=sys.stderr)
-    req = urllib.request.Request(url, headers=UA)
-    fd, cam = tempfile.mkstemp(suffix='.zip')
-    with urllib.request.urlopen(req, timeout=900) as r, os.fdopen(fd, 'wb') as f:
-        while True:
-            b = r.read(1 << 20)
-            if not b:
-                break
-            f.write(b)
+    cands = [u for u in [FONTES_MANUAIS.get(chave), FONTES.get(chave), DADOSGOV + nome, DADOSGOV + nome.replace('.csv.zip', '.zip'), BASE + nome] if u]
+    erro = None
+    for url in cands:
+        DIAG['arquivos'].setdefault(chave, {})['url'] = url
+        print('baixando', url, file=sys.stderr)
+        fd, cam = tempfile.mkstemp(suffix='.zip')
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=900) as r, os.fdopen(fd, 'wb') as f:
+                while True:
+                    b = r.read(1 << 20)
+                    if not b:
+                        break
+                    f.write(b)
+            if not zipfile.is_zipfile(cam):
+                raise ValueError('não é zip')
+            erro = None
+            break
+        except Exception as e:  # tenta o próximo endereço
+            erro = e
+            DIAG['arquivos'][chave].setdefault('falhas', []).append('%s: %s' % (url, e))
+    if erro:
+        raise erro
     print('  ', os.path.getsize(cam) // (1 << 20), 'MB', file=sys.stderr)
     return cam
 
