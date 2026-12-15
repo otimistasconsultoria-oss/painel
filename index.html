@@ -1338,7 +1338,61 @@ body.vendoComo{padding-top:40px}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .usrX{display:block;font-size:12px;color:var(--muted)}
 </style>
+<style id="v1613">
+/* v16.13 · Registrar visita e Mural do cliente */
+.rouVitG{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
+.rouCard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);transition:box-shadow .15s}
+.rouCard:hover,.rouCard:focus-visible{box-shadow:var(--shadow)}
+.rouCard .tp{display:flex;justify-content:space-between;gap:8px;font-size:12px}.rouCard .ar{color:var(--c);font-weight:800}.rouCard .pr{color:var(--muted)}
+.rouCard b{font-size:15px;line-height:1.3}.rouCard .mt{font-size:12px;color:var(--muted)}
+.rouCard p{margin:0;font-size:13px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.rouCard .vs{margin-top:auto;font-size:13px;font-weight:700;color:var(--brand)}
 
+.rvFab{position:fixed;right:18px;bottom:18px;z-index:940;display:flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:12px 18px 12px 14px;background:#E3262E;color:#fff;font:800 15px "Plus Jakarta Sans",sans-serif;box-shadow:0 8px 24px rgba(227,38,46,.35);cursor:pointer}
+.rvFab[hidden]{display:none}.rvFab svg{width:20px;height:20px}
+body.vendoComo .rvFab{display:none}
+.rv{position:fixed;inset:0;z-index:1150;background:rgba(10,16,36,.5);display:flex;justify-content:flex-end;align-items:stretch}
+.rv[hidden]{display:none}
+.rvP{width:100%;max-width:460px;height:100%;background:var(--bg);overflow:auto;box-sizing:border-box;padding:16px 18px 110px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.rv{align-items:flex-end}.rvP{max-width:none;height:94vh;border-radius:22px 22px 0 0}}
+.rvTop{display:flex;align-items:flex-start;gap:10px}.rvTop h2{margin:0;font-size:22px;color:var(--ink)}.rvTop p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.rvX{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer;flex-shrink:0}
+.rvF{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted)}
+.rvF input,.rvF select,.rvF textarea{font:inherit;font-size:15px;font-weight:500;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);box-sizing:border-box;width:100%}
+.rvF textarea{min-height:110px;resize:vertical;line-height:1.45}
+.rvVoz{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;border:0;background:#0F1E45;color:#fff;text-align:left;font-family:inherit;cursor:pointer;width:100%}
+.rvVoz .mic{width:48px;height:48px;border-radius:50%;background:#E3262E;display:grid;place-items:center;flex-shrink:0}
+.rvVoz b{display:block;font-size:15px}.rvVoz span{display:block;font-size:12px;color:#A3AECB}
+.rvVoz.on .mic{animation:pulsa 1s ease-in-out infinite alternate}@keyframes pulsa{to{box-shadow:0 0 0 8px rgba(227,38,46,.3)}}
+.rvTipos{display:flex;flex-wrap:wrap;gap:8px}
+.rvTipos button{font:inherit;font-size:13px;font-weight:700;padding:9px 13px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;min-height:40px}
+.rvTipos button[aria-pressed="true"]{background:#1F3FA0;border-color:#1F3FA0;color:#fff}
+.rvDuo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rvSinal{background:#FFF6E0;border:1px solid #F0C766;border-radius:14px;padding:12px;display:grid;gap:8px;font-size:13px;color:#6B5418}
+.rvSinal label{display:flex;gap:8px;align-items:center;font-weight:700;color:#4A3A0C}
+.rvChk{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--ink)}.rvChk input{width:20px;height:20px}
+.rvFotos{display:flex;flex-wrap:wrap;gap:8px}.rvFotos img{width:76px;height:58px;object-fit:cover;border-radius:10px}
+.rvAuto{background:#EAF0FF;border-radius:12px;padding:10px 12px;font-size:13px;color:#1F3FA0;font-weight:600}
+.rvPe{position:sticky;bottom:-110px;margin:auto -18px -110px;padding:12px 18px 22px;background:var(--panel);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.rvPe .btn{flex:1;justify-content:center;padding:13px}
+.rvMsg{font-size:13px;margin:0}.rvMsg.err{color:var(--err)}
+.mural{display:grid;gap:12px}
+.muralK{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.muralK div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}.muralK b{display:block;font-size:22px;color:var(--ink)}.muralK span{font-size:12px;color:var(--muted)}
+@media (max-width:600px){.muralK{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mItem{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:8px}
+.mItem .tp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.mItem .tp b{color:#1F3FA0}.mTag{padding:3px 9px;border-radius:99px;background:#EAF0FF;color:#1F3FA0;font-weight:700;font-size:12px}
+.mTag.ofi{background:#E6F6EE;color:#0B6B3E}.mTag.sin{background:#FFF6E0;color:#7A5A00}.mTag.int{background:#F3F6FC;color:#55627D}
+.mItem h3{margin:0;font-size:16px;color:var(--ink)}.mItem p{margin:0;font-size:14px;line-height:1.5;color:var(--ink);white-space:pre-line}
+.mFotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px}
+.mFotos button{border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#D7DEEC;cursor:zoom-in}
+.mFotos img{width:100%;height:100%;object-fit:cover;display:block}
+.mInt{border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.mInt b{color:var(--ink)}
+.mAcoes{display:flex;flex-wrap:wrap;gap:8px}
+.mZoom{position:fixed;inset:0;z-index:1400;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:12px}.mZoom img{max-width:100%;max-height:90vh;border-radius:8px}
+</style>
 </head>
 <body>
 <div class="lgn ent" id="lgn" hidden role="dialog" aria-modal="true" aria-labelledby="lgnT">
@@ -1510,7 +1564,7 @@ body.vendoComo{padding-top:40px}
           <select id="opUf" aria-label="Estado"></select><select id="opTp" aria-label="Tipo"><option value="">Todas as fontes</option><option value="oficial">Fontes oficiais</option><option value="Transferegov">Programas Transferegov</option><option value="Diário">Diários municipais</option><option value="Notícia">Notícias</option><option value="Calendário">Calendário</option><option value="Curadoria">Curadorias por e-mail</option></select>
           <select id="opCli" aria-label="Cliente"></select><select id="opAr" aria-label="Área"><option value="">Todas as áreas</option></select></div></div>
       <div class="opK" id="opK"></div>
-      <div class="opTabs" role="tablist" id="opTabs"><button role="tab" data-tab="ab">Abertas</button><button role="tab" data-tab="pz">Prazos</button><button role="tab" data-tab="pv">Previstas</button><button role="tab" data-tab="cl">Por cliente</button></div>
+      <div class="opTabs" role="tablist" id="opTabs"><button role="tab" data-tab="ab">Abertas</button><button role="tab" data-tab="mp">Mapa</button><button role="tab" data-tab="pz">Prazos</button><button role="tab" data-tab="pv">Previstas</button><button role="tab" data-tab="cl">Por cliente</button></div>
       <div class="opAreas" id="opAreas"></div>
       <div id="opRes"><p class="sub">Carregando oportunidades…</p></div>
     </section>
@@ -2659,6 +2713,7 @@ let CONTATO="";
 function aparelho(){const u=navigator.userAgent;const so=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Outro";
   const nv=/Edg\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"navegador";return so+" · "+nv}
 function contaExtras(){
+  try{rvFab()}catch(e){}
   const vc=!!(EU&&EU.verComo); document.body.classList.toggle("vendoComo",vc); $("vcBar").hidden=!vc;
   if(vc) $("vcTxt").textContent=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}) · só leitura`;
   const wm=$("wm"); if(EU&&(EU.perfil!=="admin"||vc)){ const tx=`${EU.nome||""} · ${EU.email} · ${new Date().toLocaleDateString("pt-BR")}`.replace(/[<&>"']/g,"");
@@ -2746,11 +2801,106 @@ function mostraTermos(obrig){
     M.classList.remove("err"); M.textContent="Registrando…"; try{ await postAcesso({acao:"aceitarTermos",t:tok()}); if(EU) EU.termosOk=true; $("termos").hidden=true; if(TERMOS_RES){TERMOS_RES();TERMOS_RES=null} }catch(err){M.textContent=err.message;M.classList.add("err")} };
 }
 function pedeTermos(){ return new Promise(r=>{TERMOS_RES=r; mostraTermos(true)}) }
+// ======== v16.13 · Registrar visita e Mural do cliente ========
+const RV_TIPOS=["Visita","Ofício entregue","Reunião","Ligação","Evento","Pendência"];
+let RV={fotos:[],tipo:"Visita",rec:null};
+function rvPode(){return !!(EU&&EU.perfil&&EU.perfil!=="cliente"&&!EU.verComo)}
+function rvFab(){let b=$("rvFab"); if(!b){b=document.createElement("button");b.id="rvFab";b.type="button";b.className="rvFab";
+  b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar visita`;
+  b.addEventListener("click",()=>abreRv());document.body.appendChild(b)} b.hidden=!rvPode()}
+function rvRasc(){try{return JSON.parse(store.get("otm-rv")||"null")}catch(e){return null}}
+function rvGuarda(){const f=$("rvForm");if(!f)return;store.set("otm-rv",JSON.stringify({clienteId:$("rvCli").value,tipo:RV.tipo,data:$("rvData").value,resumo:$("rvTxt").value,parlamentar:$("rvParl").value,atendidoPor:$("rvAtend").value,dialogo:$("rvDial").value,contatos:$("rvCont").value,proximo:$("rvProx").value,prazo:$("rvPrazo").value,anexo:$("rvAnexo").value,sinal:$("rvSin").checked,sinalValor:$("rvSinV").value,clienteVe:$("rvVe").checked,t:Date.now()}))}
+function abreRv(cliId){
+  if(!rvPode()) return; const R=rvRasc(), cl=getCli()||[], _d=new Date(), hoje=`${_d.getFullYear()}-${String(_d.getMonth()+1).padStart(2,"0")}-${String(_d.getDate()).padStart(2,"0")}`;
+  let W=$("rv"); if(!W){W=document.createElement("div");W.id="rv";W.className="rv";W.setAttribute("role","dialog");W.setAttribute("aria-modal","true");W.setAttribute("aria-labelledby","rvT");document.body.appendChild(W)}
+  const v=R||{}; RV={fotos:[],tipo:v.tipo||"Visita",rec:null};
+  const cid=cliId||v.clienteId||(cl[0]&&cl[0].id)||"";
+  W.innerHTML=`<form class="rvP" id="rvForm" novalidate>
+   <div class="rvTop"><div><h2 id="rvT">Registrar visita</h2><p>${R?"Rascunho de "+new Date(R.t).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+" recuperado":"Leva 1 minuto. Fica no mural do cliente na hora."}</p></div><button class="rvX" type="button" data-rvfecha aria-label="Fechar">✕</button></div>
+   <label class="rvF">Cliente<select id="rvCli">${cl.map(c=>`<option value="${esc(c.id)}" ${String(c.id)===String(cid)?"selected":""}>${esc(c.nome)}${c.cidade?` (${esc(c.cidade)}/${esc(String(c.uf||"").toUpperCase())})`:""}</option>`).join("")}</select></label>
+   <div class="rvTipos" role="group" aria-label="Tipo">${RV_TIPOS.map(t=>`<button type="button" data-rvtipo="${t}" aria-pressed="${t===RV.tipo}">${t}</button>`).join("")}</div>
+   <button type="button" class="rvVoz" id="rvVoz"><span class="mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b id="rvVozT">Toque e conte como foi</b><span id="rvVozS">Ou cole o texto da reunião abaixo. O painel preenche o que conseguir.</span></span></button>
+   <label class="rvF">O que aconteceu<textarea id="rvTxt" placeholder="Ex.: Reunião com a chefe de gabinete do Dep. Fulano. Entregamos o ofício da UTI; pediram o plano de trabalho. Próximo passo: enviar o plano até sexta.">${esc(v.resumo||"")}</textarea></label>
+   <p class="rvAuto" id="rvAuto" hidden></p>
+   <div class="rvDuo"><label class="rvF">Parlamentar<input id="rvParl" list="rvParlL" value="${esc(v.parlamentar||"")}" autocomplete="off"></label><label class="rvF">Data<input type="date" id="rvData" value="${esc(v.data||hoje)}"></label></div>
+   <datalist id="rvParlL"></datalist>
+   <label class="rvF">Atendido por<input id="rvAtend" value="${esc(v.atendidoPor||"")}" placeholder="Ex.: chefe de gabinete, assessor de orçamento"></label>
+   <div class="rvDuo"><label class="rvF">Próximo passo<input id="rvProx" value="${esc(v.proximo||"")}"></label><label class="rvF">Prazo<input type="date" id="rvPrazo" value="${esc(v.prazo||"")}"></label></div>
+   <label class="rvF">Fotos da visita ou do ofício<input type="file" id="rvFotoIn" accept="image/*" multiple></label><div class="rvFotos" id="rvFotos"></div>
+   <details><summary style="font-size:13px;font-weight:700;color:var(--brand);cursor:pointer">Mais detalhes (diálogo, contatos, link do ofício)</summary>
+     <div style="display:grid;gap:10px;margin-top:10px"><label class="rvF">Diálogo e notas internas (o cliente não vê)<textarea id="rvDial">${esc(v.dialogo||"")}</textarea></label>
+     <label class="rvF">Contatos (nome, cargo, telefone, e-mail)<textarea id="rvCont" style="min-height:70px">${esc(v.contatos||"")}</textarea></label>
+     <label class="rvF">Link do ofício ou documento<input id="rvAnexo" value="${esc(v.anexo||"")}" inputmode="url"></label></div></details>
+   <div class="rvSinal"><label><input type="checkbox" id="rvSin" ${v.sinal?"checked":""}> Teve sinalização de recurso</label><input id="rvSinV" placeholder="Valor ou o que foi sinalizado" value="${esc(v.sinalValor||"")}" style="font:inherit;padding:9px 10px;border-radius:10px;border:1px solid #F0C766"><span>Vai para a aprovação do administrador antes de aparecer para o cliente. Sinalização não é recurso captado.</span></div>
+   <label class="rvChk"><input type="checkbox" id="rvVe" ${v.clienteVe===false?"":"checked"}> O cliente vê este registro no mural (sem diálogo nem contatos)</label>
+   <div class="rvPe"><button class="btn ghost" type="button" data-rvrasc style="flex:0 0 auto">Salvar rascunho</button><button class="btn" type="submit" id="rvGo">Enviar para o mural</button></div>
+   <p class="rvMsg" id="rvMsg" role="status"></p></form>`;
+  W.hidden=false; setTimeout(()=>$("rvTxt").focus(),60);
+  const dl=$("rvParlL"); try{ api({acao:"parlamentares"}).then(j=>{const L=(j&&(j.lista||j.itens||j))||[];if(Array.isArray(L))dl.innerHTML=L.slice(0,700).map(p=>`<option value="${esc(p.nome||p.autor||p)}">`).join("")}).catch(()=>{}) }catch(e){}
+  $("rvTxt").addEventListener("input",()=>{rvAuto();rvGuarda()}); W.querySelectorAll("input,select,textarea").forEach(x=>x.addEventListener("change",rvGuarda));
+  $("rvFotoIn").addEventListener("change",async e=>{ const fs=[...e.target.files].slice(0,6-RV.fotos.length); for(const f of fs){ try{RV.fotos.push(await rvFoto(f))}catch(err){} } e.target.value=""; $("rvFotos").innerHTML=RV.fotos.map(f=>`<img src="${f.thumb}" alt="">`).join("") });
+  $("rvForm").addEventListener("submit",rvEnvia);
+}
+function rvAuto(){ const t=$("rvTxt").value, fe=[];
+  const mp=t.match(/\b(?:Dep(?:utad[oa])?\.?|Sen(?:ador[a]?)?\.?)\s+((?:[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú'-]+)(?:\s+(?:d[aeo]s?\s+)?[A-ZÁÉÍÓÚÂÊÔÃÕÇ][\wÀ-ú'-]+){0,3})/);
+  if(mp&&!$("rvParl").value){$("rvParl").value=mp[1];fe.push("parlamentar")}
+  if(/of[íi]cio/i.test(t)&&/entreg|protocol|deix/i.test(t)&&RV.tipo==="Visita"){RV.tipo="Ofício entregue";document.querySelectorAll("[data-rvtipo]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.rvtipo===RV.tipo)));fe.push("tipo")}
+  const mv=t.match(/R\$\s?[\d.,]+(?:\s*(?:mil|milh(?:ão|ões|oes)))?/i); if(mv&&/sinaliz|vai (mandar|destinar|indicar)|compromet/i.test(t)&&!$("rvSinV").value){$("rvSin").checked=true;$("rvSinV").value=mv[0];fe.push("sinalização")}
+  const mpx=t.match(/pr[óo]ximo passo[:\s-]+([^.\n]{4,140})/i); if(mpx&&!$("rvProx").value){$("rvProx").value=mpx[1].trim();fe.push("próximo passo")}
+  const A=$("rvAuto"); if(fe.length){A.hidden=false;A.textContent="Preenchi a partir do texto: "+fe.join(", ")+". Confira antes de enviar."} }
+function rvFoto(file){ return new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ const enc=(mx,q)=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",q)};
+    let th=enc(640,.62); for(const [m,q] of [[560,.55],[480,.5],[400,.45]]) if(th.length>46000) th=enc(m,q);
+    URL.revokeObjectURL(u); ok({thumb:th,full:enc(1600,.8)}) }; im.onerror=no; im.src=u }) }
+async function rvEnvia(e){ e.preventDefault(); const M=$("rvMsg"),go=$("rvGo"); M.classList.remove("err");
+  const lanc={clienteId:$("rvCli").value,tipo:RV.tipo,data:$("rvData").value,resumo:$("rvTxt").value.trim(),parlamentar:$("rvParl").value.trim(),atendidoPor:$("rvAtend").value.trim(),dialogo:$("rvDial").value.trim(),contatos:$("rvCont").value.trim(),proximo:$("rvProx").value.trim(),prazo:$("rvPrazo").value,anexo:$("rvAnexo").value.trim(),sinal:$("rvSin").checked,sinalValor:$("rvSinV").value.trim(),clienteVe:$("rvVe").checked};
+  if(!lanc.clienteId){M.textContent="Escolha o cliente.";M.classList.add("err");return} if(lanc.resumo.length<3){M.textContent="Conte em poucas palavras o que aconteceu.";M.classList.add("err");return}
+  go.disabled=true; M.textContent=RV.fotos.length?`Enviando ${RV.fotos.length} foto(s)…`:"Enviando…";
+  try{ await postPlanilha({acao:"lancSalvar",lanc,fotos:RV.fotos}); try{localStorage.removeItem("otm-rv")}catch(x){} $("rv").hidden=true; aviso("Registrado no mural de "+(($("rvCli").selectedOptions[0]||{}).textContent||"cliente")+".");
+    if(PTL&&PTL.d&&!$("ptl").hidden&&String(PTL.d.cliente.id)===String(lanc.clienteId)){PTL.tab="mural";abrePortal(lanc.clienteId,PTL.admin).then(()=>{PTL.tab="mural";renderPortal()})} }
+  catch(err){ M.textContent=err.message+" O rascunho continua guardado neste aparelho."; M.classList.add("err") }
+  finally{ go.disabled=false } }
+function rvVoz(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition, b=$("rvVoz");
+  if(!SR){ $("rvVozS").textContent="Este navegador não grava aqui: use o microfone do teclado do celular para ditar no campo abaixo."; $("rvTxt").focus(); return }
+  if(RV.rec){ RV.rec.stop(); return }
+  const r=new SR(); r.lang="pt-BR"; r.continuous=true; r.interimResults=false; RV.rec=r; b.classList.add("on"); $("rvVozT").textContent="Ouvindo… toque para parar";
+  r.onresult=ev=>{ let s=""; for(let i=ev.resultIndex;i<ev.results.length;i++) if(ev.results[i].isFinal) s+=ev.results[i][0].transcript; if(s){const T=$("rvTxt");T.value=(T.value?T.value.replace(/\s*$/," "):"")+s.trim()+". ";rvAuto();rvGuarda()} };
+  r.onend=()=>{ RV.rec=null; b.classList.remove("on"); $("rvVozT").textContent="Toque e conte como foi" }; r.onerror=()=>{ try{r.stop()}catch(e){} }; r.start() }
+document.addEventListener("click",e=>{
+  if(e.target.closest("[data-rvfecha]")||e.target===$("rv")){ if(RV.rec) RV.rec.stop(); rvGuarda(); $("rv").hidden=true; return }
+  const tp=e.target.closest("[data-rvtipo]"); if(tp){ RV.tipo=tp.dataset.rvtipo; document.querySelectorAll("[data-rvtipo]").forEach(b=>b.setAttribute("aria-pressed",String(b===tp))); rvGuarda(); return }
+  if(e.target.closest("#rvVoz")){ rvVoz(); return }
+  if(e.target.closest("[data-rvrasc]")){ rvGuarda(); $("rvMsg").textContent="Rascunho guardado neste aparelho."; return }
+  if(e.target.closest("[data-muralnovo]")){ abreRv(PTL&&PTL.d?PTL.d.cliente.id:null); return }
+  const z=e.target.closest("[data-mzoom]"); if(z){ const d=document.createElement("div"); d.className="mZoom"; d.innerHTML=`<img src="${z.querySelector("img").src}" alt="">`; d.addEventListener("click",()=>d.remove()); document.body.appendChild(d); return }
+  const a=e.target.closest("[data-lancop]"); if(a){ const op=a.dataset.lancop, id=a.dataset.id;
+    if(op==="apagar"&&!confirm("Apagar este registro do mural?")) return;
+    postPlanilha(op==="apagar"?{acao:"lancApagar",id}:{acao:"lancSinal",id,status:op}).then(()=>{ aviso(op==="apagar"?"Registro apagado.":op==="aprovada"?"Sinalização aprovada: já aparece no portal do cliente.":"Sinalização recusada."); abrePortal(PTL.d.cliente.id,PTL.admin).then(()=>{PTL.tab="mural";renderPortal()}) }).catch(err=>alert(err.message)); }
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("rv")&&!$("rv").hidden){ rvGuarda(); $("rv").hidden=true } });
+// Mural (aba do Portal do Cliente)
+const FOTO_MEMO={};
+function muralHtml(d){
+  const L=d.mural||[], eq=PTL.admin, n=t=>L.filter(x=>x.tipo===t).length;
+  const sin=L.filter(x=>x.sinal), pend=sin.filter(x=>x.sinal.status==="pendente").length, fotos=L.reduce((a,x)=>a+x.fotos.length,0);
+  let h=`<div class="mural"><section class="ptlCard"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h2>Mural</h2><p class="sub" style="margin:0">${eq?"Tudo o que a equipe lançou para este cliente. O cliente vê só o que está marcado como visível, sem diálogo nem contatos.":"O que a equipe da Otimistas fez pela instituição: visitas, ofícios entregues e registros."}</p></div>${eq&&rvPode()?`<button class="btn" type="button" data-muralnovo>+ Registrar visita</button>`:""}</div>
+    <div class="muralK" style="margin-top:12px"><div><b>${n("Visita")+n("Reunião")}</b><span>visitas e reuniões</span></div><div><b>${n("Ofício entregue")}</b><span>ofícios entregues</span></div><div><b>${sin.filter(x=>x.sinal.status==="aprovada").length}</b><span>sinalizações${eq&&pend?` · ${pend} para aprovar`:""}</span></div><div><b>${fotos}</b><span>fotos</span></div></div></section>`;
+  if(!L.length) return h+`<p class="ptlVazio">${eq?"Nenhum registro ainda. Use “Registrar visita” logo depois de sair do gabinete.":"Os registros da equipe aparecem aqui."}</p></div>`;
+  h+=L.map(x=>`<article class="mItem"><div class="tp"><span class="mTag ${x.tipo==="Ofício entregue"?"ofi":""}">${esc(x.tipo)}</span><b>${esc(x.data)}</b>${eq&&x.autor?`<span>· por ${esc(x.autor)}</span>`:""}${eq&&!x.clienteVe?`<span class="mTag int">só equipe</span>`:""}${x.sinal?`<span class="mTag sin">Sinalização${x.sinal.valor&&eq?`: ${esc(x.sinal.valor)}`:""}${eq?` · ${esc(x.sinal.status)}`:""}</span>`:""}</div>
+    ${x.parlamentar?`<h3>${esc(x.parlamentar)}${x.atendidoPor&&eq?` <small style="font-weight:500;color:var(--muted)">· ${esc(x.atendidoPor)}</small>`:""}</h3>`:""}
+    <p>${esc(x.resumo)}</p>
+    ${x.fotos.length?`<div class="mFotos">${x.fotos.map(f=>`<button type="button" data-mzoom aria-label="Ampliar foto"><img data-foto="${esc(f)}" alt="Foto do registro" ${FOTO_MEMO[f]?`src="${FOTO_MEMO[f]}"`:""}></button>`).join("")}</div>`:""}
+    ${x.proximo?`<p style="font-size:13px"><b>Próximo passo:</b> ${esc(x.proximo)}${x.prazo?` · até ${esc(x.prazo)}`:""}</p>`:""}
+    ${eq&&(x.dialogo||x.contatos||x.anexo)?`<div class="mInt">${x.dialogo?`<div><b>Diálogo e notas:</b> ${esc(x.dialogo)}</div>`:""}${x.contatos?`<div><b>Contatos:</b> ${esc(x.contatos)}</div>`:""}${x.anexo?`<div><b>Documento:</b> <a href="${esc(x.anexo)}" target="_blank" rel="noopener">abrir</a></div>`:""}</div>`:""}
+    ${eq&&(x.podeAprovar||x.podeApagar)?`<div class="mAcoes">${x.podeAprovar?`<button class="btn sm" type="button" data-lancop="aprovada" data-id="${esc(x.id)}">Aprovar sinalização</button><button class="btn ghost sm" type="button" data-lancop="recusada" data-id="${esc(x.id)}">Recusar</button>`:""}${x.podeApagar?`<button class="btn ghost sm danger" type="button" data-lancop="apagar" data-id="${esc(x.id)}">Apagar</button>`:""}</div>`:""}
+  </article>`).join("");
+  return h+`</div>`;
+}
+async function muralFotos(){ const imgs=[...document.querySelectorAll("img[data-foto]:not([src])")]; for(const im of imgs){ const id=im.dataset.foto; try{ if(!FOTO_MEMO[id]){ const j=await api({acao:"foto",id}); if(j&&j.thumb) FOTO_MEMO[id]=j.thumb } if(FOTO_MEMO[id]) im.src=FOTO_MEMO[id] }catch(e){} } }
 // ======== Portal do Cliente (v14.7: abas, gráficos clicáveis e Explorar) ========
 // Cliente logado abre aqui. Administrador e equipe abrem pelo cartão do cliente ("Portal do cliente") para conferir antes de convidar.
 const PTL_EXPL={"Relacionamento":"Contato aberto com o gabinete","Solicitação formalizada":"Ofício com o pedido enviado ao parlamentar","Sinalização":"Parlamentar sinalizou apoio (ainda não é recurso)","Empenhado":"Recurso reservado no orçamento para a instituição","Pago":"Recurso pago à instituição"};
 const PTL_COR=["var(--out)","var(--brand2)","var(--gold)","var(--brand)","var(--win)"];
-const PTL_TABS=[["vg","Visão geral","Resumo"],["parl","Parlamentares","Gabinetes"],["rec","Recursos","Recursos"],["op","Oportunidades","Editais"],["exp","Explorar","Explorar"]];
+const PTL_TABS=[["vg","Visão geral","Resumo"],["mural","Mural","Mural"],["parl","Parlamentares","Gabinetes"],["rec","Recursos","Recursos"],["op","Oportunidades","Editais"],["exp","Explorar","Explorar"]];
 const PTL_EXP=[
   ["Emendas parlamentares","Quem pode apoiar e quando",[["rg","🎯","Quem pode apoiar","Parlamentares que mais mandam emenda para a sua cidade e a sua área"],["cal","📆","Calendário de emendas","Prazos de indicação, cadastro de propostas e impedimentos técnicos"],["dos","🧾","Raio-X do parlamentar","Todas as emendas de um parlamentar: áreas, cidades e instituições"],["pj","📁","Projetos aprovados","Projetos que já receberam emenda no TransfereGov, para se inspirar"]]],
   ["Editais e chamamentos","Para OSCs no Brasil todo",[["op:ab","📣","Abertas agora","Editais, chamamentos e programas abertos a entidades sem fins lucrativos"],["op:pv","📅","Previstas","O que costuma abrir nos próximos meses"],["fin","🏢","Financiadores privados","Institutos, fundações e empresas: sites, editais e como captar"],["rou","🎭","Lei Rouanet","Compare o seu projeto com os aprovados e veja quem incentiva"]]],
@@ -2848,12 +2998,13 @@ function renderPortal(){
         return `<a class="ptlOp" href="${esc(o.link)}" target="_blank" rel="noopener"><span class="pz ${cls}">${n==null?esc(o.situacao):n<0?"encerrado":n===0?"fecha hoje":`faltam ${n} dia${n===1?"":"s"}`}</span><b>${esc(o.titulo)}</b><span>${esc([o.area,o.uf==="BR"?"Nacional":o.uf,o.prazo?"prazo "+o.prazo:"",o.fonte].filter(Boolean).join(" · "))}</span></a>`}).join("")}</div>`:`<p class="ptlVazio">Nenhuma oportunidade compatível aberta agora.</p>`}
       <button type="button" class="btn ghost" data-ptlexp="op:ab" style="margin-top:12px">Ver todas as oportunidades do Brasil ›</button></section>`;
   }
+  if(tab==="mural") h+=muralHtml(d);
   if(tab==="exp"){
     h+=`<section class="ptlExpH"><h2>Explorar</h2><p>Os mesmos dados públicos que a Otimistas usa para planejar a captação. Toque para abrir; o botão <b>Meu portal</b> traz você de volta.</p></section>`;
     h+=PTL_EXP.map(([g,sub,its])=>`<section class="ptlExpG"><h3>${esc(g)}<span>${esc(sub)}</span></h3><div class="ptlExpT">${its.map(([v,ic,t,ds])=>`<button type="button" data-ptlexp="${v}"><span class="ic" aria-hidden="true">${ic}</span><b>${esc(t)}</b><span>${esc(ds)}</span><i aria-hidden="true">›</i></button>`).join("")}</div></section>`).join("");
   }
   h+=`</div><footer class="ptlRodape">Atualizado em ${esc(d.atualizado.hoje)}${d.atualizado.emendas?` · emendas do Portal da Transparência até ${esc(d.atualizado.emendas)}`:""}. Dúvidas: fale com a Otimistas Consultoria.</footer></div>`;
-  P.innerHTML=h;
+  P.innerHTML=h; if(tab==="mural") muralFotos();
   const tb=P.querySelector(".ptlTabs"); if(tb){ P.scrollTop=Math.min(st0,tb.offsetTop); const on=tb.querySelector('[aria-selected="true"]'); if(on&&on.scrollIntoView) on.scrollIntoView({block:"nearest",inline:"nearest"}) }
 }
 function ptlTab(t){ PTL.tab=t; if(!PTL.admin) store.set("otm-ptltab",t); renderPortal() }
@@ -4461,6 +4612,7 @@ function renderOp(){
         return `<h3 class="iniH" style="color:${c}!important">${t} · ${l.length}</h3><div class="pzL">${l.map(o=>{const x=diasAte(o.prazo),sv=serve(o);return `<a class="pzI" href="${esc(o.link)}" target="_blank" rel="noopener" style="--cor:${OP_COR[o.area]||OP_COR.Outras}"><span class="d"><b>${esc(o.prazo.slice(0,5))}</b><small>${x===0?"hoje":x===1?"amanhã":x+" dias"}</small></span><span class="t">${esc(o.titulo)}<small>${OP_IC[o.area]||""} ${esc(o.area)} · ${esc(lugarOp(o))}${sv.length?` · <b>serve para ${esc(sv.map(c=>c.nome).slice(0,2).join(", "))}${sv.length>2?" +"+(sv.length-2):""}</b>`:""}</small></span></a>`}).join("")}</div>`}).join("")+
       `<p class="sub" style="margin-top:12px">Só entram aqui as oportunidades com prazo identificado. As "anunciadas" sem prazo ficam na aba Abertas.</p>`
       :`<p class="empty">Nenhuma oportunidade com prazo identificado com esses filtros.</p>`;return}
+  if(st.op.tab==="mp"){ opMapa(ab.filter(o=>!st.op.area||o.area===st.op.area),serve); return }
   if(st.op.tab==="cl"){
     if(!cl.length){$("opRes").innerHTML=`<p class="empty">Cadastre os clientes (Ajustes › Clientes) para ver o que serve para cada um.</p>`;return}
     renderOpCli(cl,ab,pv);return}
@@ -4480,6 +4632,38 @@ document.addEventListener("click",e=>{
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{cp.textContent="Copiado ✓";setTimeout(()=>cp.textContent="Copiar resumo",1500)}).catch(()=>prompt("Copie:",txt));return}
 });
 
+// ======== v16.13 · Mapa do Brasil dos editais (Editais › Mapa) ========
+async function malhaBR(){
+  if(st.malhaBR) return st.malhaBR;
+  const g=await fetch("https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&intrarregiao=UF&qualidade=minima").then(r=>{if(!r.ok)throw 0;return r.json()});
+  const cod2uf={}; Object.entries(IBGE_UF).forEach(([u,c])=>cod2uf[String(c)]=u.toUpperCase());
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; const rings=geom=>geom.type==="Polygon"?geom.coordinates:geom.type==="MultiPolygon"?geom.coordinates.flat():[];
+  g.features.forEach(f=>rings(f.geometry).forEach(r=>r.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)})));
+  const kx=Math.cos((y0+y1)/2*Math.PI/180), W=600, sc=W/((x1-x0)*kx), H=(y1-y0)*sc;
+  const feats=g.features.map(f=>{let cx=0,cy=0,n=0; const d=rings(f.geometry).map(r=>"M"+r.map(([x,y])=>{const px=(x-x0)*kx*sc,py=(y1-y)*sc;cx+=px;cy+=py;n++;return `${px.toFixed(1)} ${py.toFixed(1)}`}).join("L")+"Z").join("");
+    return {uf:cod2uf[String(f.properties.codarea)]||"",d,cx:cx/n,cy:cy/n}});
+  return st.malhaBR={W,H,feats};
+}
+async function opMapa(ab,serve){
+  const R=$("opRes"); R.innerHTML=`<p class="sub">Carregando o mapa do IBGE…</p>`;
+  let M; try{M=await malhaBR()}catch(e){R.innerHTML=`<p class="empty">Não consegui carregar o mapa do IBGE agora. Tente de novo em instantes.</p>`;return}
+  if(st.op.tab!=="mp") return;
+  const cont={}; ab.forEach(o=>{if(o.uf&&o.uf.length===2&&o.uf!=="BR"&&o.uf!=="ND")cont[o.uf]=(cont[o.uf]||0)+1});
+  const nac=ab.filter(o=>o.uf==="BR"), max=Math.max(1,...Object.values(cont)), cliUF=new Set((getCli()||[]).map(c=>String(c.uf||"").toUpperCase()));
+  const cor=n=>!n?"#E7ECF5":["#C9D7FF","#9DB6FF","#6E91F5","#3F68DE","#1F3FA0"][Math.min(4,Math.floor(n/max*4.999))];
+  const sel=st.op.mpUf||"";
+  const svg=`<svg viewBox="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa do Brasil com o número de editais abertos por estado" style="width:100%;max-height:520px">${M.feats.map(f=>`<path d="${f.d}" fill="${cor(cont[f.uf]||0)}" stroke="${f.uf===sel?"#E3262E":"#fff"}" stroke-width="${f.uf===sel?2.2:.8}" data-opmuf="${f.uf}" tabindex="0" role="button" aria-label="${f.uf}: ${cont[f.uf]||0} editais" style="cursor:pointer"><title>${f.uf}: ${cont[f.uf]||0} edital(is)</title></path>`).join("")}
+    ${M.feats.map(f=>`<text x="${f.cx.toFixed(0)}" y="${f.cy.toFixed(0)}" text-anchor="middle" font-size="11" font-weight="700" fill="${(cont[f.uf]||0)/max>.5?"#fff":"#0F1E45"}" pointer-events="none">${f.uf}${cont[f.uf]?" "+cont[f.uf]:""}</text>${cliUF.has(f.uf)?`<circle cx="${(f.cx+16).toFixed(0)}" cy="${(f.cy-10).toFixed(0)}" r="4" fill="#E3262E" pointer-events="none"/>`:""}`).join("")}</svg>`;
+  const lista=sel?ab.filter(o=>o.uf===sel):[];
+  R.innerHTML=`<div class="opMapa" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start">
+    <div class="card" style="padding:14px">${svg}<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-top:6px"><span>Cor = editais abertos ou anunciados no estado</span><span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#E3262E"></i> estado com cliente da carteira</span></div></div>
+    <div style="display:grid;gap:10px"><div class="card" style="padding:14px"><b style="font-size:15px">${nac.length} edital(is) nacionais</b><p class="sub" style="margin:4px 0 0">Valem para OSCs de qualquer estado. ${nac.length?`<button class="lgnLk" type="button" data-opmuf="BR" style="padding:0">Ver os nacionais</button>`:""}</p></div>
+    ${sel?`<div class="card" style="padding:14px"><b style="font-size:15px">${sel==="BR"?"Nacionais":sel}: ${(sel==="BR"?nac:lista).length} edital(is)</b><p class="sub" style="margin:4px 0 0">Toque em outro estado para trocar.</p></div><div class="opL">${(sel==="BR"?nac:lista).slice(0,40).map(o=>cardOp(o,serve(o))).join("")||`<p class="empty">Nenhum edital aberto neste estado com esses filtros.</p>`}</div>`
+      :`<p class="sub">Toque num estado para ver os editais dele.</p>`}</div></div>`;
+  if(window.matchMedia("(max-width:760px)").matches){const m=R.querySelector(".opMapa");if(m)m.style.gridTemplateColumns="1fr"}
+}
+document.addEventListener("click",e=>{ const u=e.target.closest("[data-opmuf]"); if(u){ st.op.mpUf=st.op.mpUf===u.dataset.opmuf?"":u.dataset.opmuf; renderOp() } });
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const u=e.target.closest&&e.target.closest("path[data-opmuf]"); if(u){ st.op.mpUf=u.dataset.opmuf; renderOp() } } });
 // ======== BANCO DE PROJETOS ========
 function pjCard(x){return `<div class="pj"><div class="m">${esc(x.ano)} · ${esc(tc(x.mun))}/${esc(x.uf)} · ${esc(x.sit||"")}</div>
   <div class="o">${esc(x.objeto)}</div>
@@ -4776,7 +4960,7 @@ document.addEventListener("click",e=>{
 });
 
 // ======== LEI ROUANET: incentivadores e comparador de projeto ========
-st.rou={d:null,tab:"cmp",q:"",tipo:"",cmp:null,lim:100,carregando:false};
+st.rou={d:null,tab:"vit",q:"",tipo:"",cmp:null,lim:100,carregando:false};
 async function abreRou(forca){
   const B=$("rouBody"); if(!B) return;
   if(!st.rou.d||forca){ if(!st.rou.d) B.innerHTML=`<p class="sub">Carregando a base da Rouanet…</p>`;
@@ -4802,8 +4986,9 @@ function rouCmpHtml(r){
 function renderRou(){
   const B=$("rouBody"),d=st.rou.d; if(!B||!d) return;
   if(d.vazio||(!d.nInc&&!d.nProj)){B.innerHTML=`<div class="calVazio"><b>A base da Rouanet ainda não foi importada.</b><p>${EU&&EU.perfil==="admin"&&!CLI_MODO?"Suba no Google Drive os arquivos baixados do SALICNet (os nomes começam com <code>grid_</code>, por exemplo grid_Incentivadores.xlsx) e, no Apps Script, rode <code>importarSalic</code>. Dá para importar mais arquivos depois: o motor junta tudo.":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
-  const T=[["cmp","Comparar meu projeto"],["inc","Quem incentiva"],["como","Como captar"]];
+  const T=[["vit","Vitrine de projetos"],["cmp","Comparar meu projeto"],["inc","Quem incentiva"],["como","Como captar"]];
   let h=`<div class="opTabs" role="tablist">${T.map(([id,t])=>`<button role="tab" type="button" data-routab="${id}" aria-selected="${st.rou.tab===id}">${t}</button>`).join("")}</div>`;
+  if(st.rou.tab==="vit"){ B.innerHTML=h+`<div id="rouVit"></div>`; rouVitrine(false); return }
   if(st.rou.tab==="cmp"){
     h+=`<p class="sub" style="margin:4px 0 10px">Cole o resumo do seu projeto como iria no SALIC. O painel acha os projetos mais parecidos entre os ${d.nProj.toLocaleString("pt-BR")} da base${d.arquivos&&d.arquivos.length?` (${esc(d.arquivos.filter(a=>!/Incentivador/i.test(a)).join(", "))})`:""} e mostra o que eles trazem que o seu não traz.</p>
       <div class="rouForm"><label>Resumo do projeto<textarea id="rouTxt" rows="7" placeholder="Ex.: Oficinas gratuitas de teatro para 120 jovens de escolas públicas da zona leste de São Paulo, em 6 meses, com apresentação final aberta ao público e intérprete de Libras.">${esc(st.rou.txt||"")}</textarea></label>
@@ -4831,6 +5016,27 @@ function renderRou(){
   B.innerHTML=h;
   const qi=$("rouQ"); if(qi) qi.addEventListener("input",()=>{st.rou.q=qi.value;st.rou.lim=100;clearTimeout(st.rou.tq);st.rou.tq=setTimeout(()=>{renderRou();const n=$("rouQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)});
 }
+// v16.13: vitrine de projetos da Rouanet, no estilo Prosas, com a identidade da Otimistas
+const ROU_COR={"Artes Cênicas":"#E3262E","Música":"#1F3FA0","Artes Visuais":"#B07800","Audiovisual":"#7A3FC7","Patrimônio Cultural":"#0B6B3E","Humanidades":"#2F7BFF","Museus e Memória":"#8A5A2B"};
+async function rouVitrine(mais){
+  const V=$("rouVit"); if(!V) return; const d=st.rou.d, f=st.rou.vf=st.rou.vf||{q:"",area:"",uf:"",seg:"",pag:0,itens:[]};
+  if(!mais){ f.pag=0; f.itens=[] }
+  const filtros=()=>`<div class="finF" style="display:grid;gap:10px"><input id="rvQ" type="search" placeholder="Buscar por tema, produto ou Pronac (ex.: oficinas de teatro, orquestra jovem)" value="${esc(f.q)}" aria-label="Buscar projetos">
+    <div class="ptlChips" style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" data-rvarea="" aria-pressed="${!f.area}">Todas as áreas</button>${(d.areas||[]).map(([a,n])=>`<button type="button" data-rvarea="${esc(a)}" aria-pressed="${f.area===a}">${esc(a)} <small>${n}</small></button>`).join("")}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="rvF" style="min-width:120px">UF<select id="rvUf"><option value="">Todas</option>${Object.values(UFS).map(u=>`<option ${f.uf===u?"selected":""}>${u}</option>`).join("")}</select></label>
+    <label class="rvF" style="flex:1;min-width:200px">Segmento<select id="rvSeg"><option value="">Todos</option>${(f.segs||[]).map(([sg,n])=>`<option value="${esc(sg)}" ${f.seg===sg?"selected":""}>${esc(sg)} (${n})</option>`).join("")}</select></label></div></div>`;
+  if(!mais) V.innerHTML=filtros()+`<p class="sub" id="rvTot">Buscando…</p><div class="rouVitG" id="rvG"></div>`;
+  let j; try{ j=await api({acao:"rouanetProjetos",q:f.q,area:f.area,uf:f.uf,seg:f.seg,pag:String(f.pag)}) }catch(e){ $("rvTot").textContent="Não consegui buscar: "+e.message+(/inválida/.test(e.message)?" (o motor precisa da v17.8)":""); return }
+  if(!mais&&JSON.stringify(f.segs||[])!==JSON.stringify(j.segmentos||[])){ f.segs=j.segmentos||[]; const s2=$("rvSeg"); if(s2) s2.innerHTML=`<option value="">Todos</option>`+f.segs.map(([sg,n])=>`<option value="${esc(sg)}" ${f.seg===sg?"selected":""}>${esc(sg)} (${n})</option>`).join("") }
+  f.itens=f.itens.concat(j.itens||[]); f.total=j.total;
+  $("rvTot").textContent=`${(j.total||0).toLocaleString("pt-BR")} projeto${j.total===1?"":"s"} na base${d.importado?` (SALICNet, importado em ${d.importado})`:""}. Toque num projeto para abrir no VerSalic.`;
+  $("rvG").innerHTML=f.itens.map(p=>{const c=ROU_COR[p.area]||"#55627D";return `<a class="rouCard" href="${esc(p.link)}" target="_blank" rel="noopener" style="--c:${c}"><span class="tp"><span class="ar">${esc(p.area||"Cultura")}</span><span class="pr">Pronac ${esc(p.pronac)}</span></span><b>${esc(p.segmento||p.produto)}</b><span class="mt">${esc([p.produto,p.uf].filter(Boolean).join(" · "))}</span><p>${esc(p.resumo)}</p><span class="vs">Ver no VerSalic ↗</span></a>`}).join("")||`<p class="empty">Nenhum projeto com esses filtros.</p>`;
+  const old=$("rvMais"); if(old) old.remove(); if(f.itens.length<f.total){ const b=document.createElement("button"); b.type="button"; b.className="opMais"; b.id="rvMais"; b.textContent=`Mostrar mais (${(f.total-f.itens.length).toLocaleString("pt-BR")})`; b.style.marginTop="12px"; V.appendChild(b) }
+  const qi=$("rvQ"); if(qi&&!qi.dataset.ok){ qi.dataset.ok=1; qi.addEventListener("input",()=>{f.q=qi.value;clearTimeout(st.rou.tv);st.rou.tv=setTimeout(()=>rouVitrine(false).then(()=>{const n=$("rvQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}}),400)});
+    $("rvUf").addEventListener("change",e=>{f.uf=e.target.value;rouVitrine(false)}); $("rvSeg").addEventListener("change",e=>{f.seg=e.target.value;rouVitrine(false)}) }
+}
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-rvarea]"); if(a){ const f=st.rou.vf; f.area=a.dataset.rvarea; f.seg=""; f.segs=null; rouVitrine(false); return }
+  if(e.target.closest("#rvMais")){ st.rou.vf.pag++; rouVitrine(true) } });
 async function rouComparar(){
   const txt=$("rouTxt").value.trim(); st.rou.txt=txt; st.rou.area=$("rouArea").value; st.rou.uf=$("rouUf").value;
   if(txt.length<80){$("rouMsg").textContent="Cole o resumo completo (pelo menos umas 3 ou 4 frases).";return}
