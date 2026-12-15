@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Apuração 2026 · Otimistas</title>
+<title>Painel de Captação · Otimistas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("otm-theme")||"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
@@ -2976,7 +2976,7 @@ function renderPortal(){
     h+=`<section class="ptlCard"><div class="ptlChips"><button type="button" data-ptlf="0" aria-pressed="${!PTL.filtro&&!PTL.min}">Todos (${total})</button>${d.etapas.map((e,i)=>cont[i]?`<button type="button" data-ptlf="${i+1}" aria-pressed="${PTL.filtro===i+1}"><i style="background:${PTL_COR[i]}"></i>${esc(e)} (${cont[i]})</button>`:"").join("")}
       ${PTL.min?`<button type="button" data-ptlf="0" aria-pressed="true" class="x">Chegaram a ${esc(d.etapas[PTL.min-1])} ✕</button>`:""}</div>
       ${lista.length?`<ul class="ptlLista">${lista.map(p=>`<li class="ptlP e${p.nivel}"><div class="av" ${p.foto?`style="background-image:url('${esc(https_(p.foto))}')"`:""}>${p.foto?"":esc(ptlIni(p.nome))}</div>
-        <div class="cp"><div class="t"><div><div class="nm">${esc(p.nome)}</div><div class="mt">${esc([p.cargo,[p.partido,p.uf].filter(Boolean).join("/")].filter(Boolean).join(" · "))}${p.ultima?`${p.cargo||p.partido?" · ":""}última interação ${esc(p.ultima)}`:""}</div></div><span class="ptlEt">${esc(p.etapa)}</span></div>
+        <div class="cp"><div class="t"><div><div class="nm">${esc(p.nome)}</div><div class="mt">${esc([p.cargo,[p.partido,p.uf].filter(Boolean).join("/")].filter(Boolean).join(" · "))}${p.ultima?`${p.cargo||p.partido?" · ":""}última interação em ${esc(p.ultima)}`:""}</div></div><span class="ptlEt">${esc(p.etapa)}</span></div>
         <div class="ptlPassos" aria-label="Etapa ${p.nivel} de 5">${d.etapas.map((e,i)=>`<i class="${i<p.nivel?"on":""}" style="${i<p.nivel?`background:${PTL_COR[p.nivel-1]}`:""}" title="${esc(e)}"></i>`).join("")}</div>
         ${p.detalhe?`<div class="dt">${esc(p.detalhe)}</div>`:""}${p.emp||p.pago?`<div class="dt">Empenhado ${ptlDin(p.emp)}${p.pago?` · pago ${ptlDin(p.pago)}`:""}</div>`:""}
         <button type="button" class="ptlLk" data-ptldos="${esc(p.nome)}" data-foto="${esc(p.foto||"")}" data-uf="${esc(p.uf||"")}" data-cargo="${/sen/i.test(p.cargo||"")?"S":p.cargo?"D":""}">Ver as emendas de ${esc(p.nome.split(" ")[0])} ›</button></div></li>`).join("")}</ul>`:`<p class="ptlVazio">Nenhum parlamentar nesta etapa ainda.</p>`}</section>`;
