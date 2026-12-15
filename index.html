@@ -1283,11 +1283,69 @@ body.modoCli [data-envios]{display:none!important}
 .tgP{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}.tgPI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:13px}
 .tgPI b.v{white-space:nowrap;text-align:right}.fnsC{margin-top:6px;font-size:12.5px;color:var(--muted);background:var(--tint);border-radius:10px;padding:5px 9px;display:inline-block}.fnsC b{color:var(--win)}.fnsC b.am,.fnsRes b.am{color:var(--sup)}.fnsC span{font-size:11.5px}.fnsRes{display:flex;flex-direction:column;gap:3px;background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--win);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px}.fnsRes.inst{border-left-color:var(--brand)}.fnsRes small{color:var(--muted);font-size:11.5px}.fnsRes ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}.estCt{display:block;margin-top:2px}.estCt a{color:var(--brand);text-decoration:none;margin-right:6px}.estUfG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.estUfI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;font-size:13px}.estUfI small{color:var(--muted)}.estUfI a{color:var(--brand);text-decoration:none;word-break:break-all}.tgPI .w{grid-column:1/-1}.tgPS{display:flex;gap:5px;flex-wrap:wrap}.tgPI .o{grid-column:1/-1;color:var(--muted);font-size:12px}
 </style>
+<style id="v1612">
+/* v16.12 · entrada nova, Minha conta, termos, ver como, marca-d'água */
+.lgnCard{width:100%;max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.lgnCard .lgnBox{max-width:none;border:0;border-radius:0;box-shadow:none;padding:34px 34px 26px}
+.lgnCard .lgnBox::before{display:none}
+.lgnArte{position:relative;background:#1F3FA0;color:#fff;padding:34px 30px;display:flex;flex-direction:column;justify-content:space-between;min-height:520px;overflow:hidden}
+.lgnArte svg.onda{position:absolute;left:-1px;top:0;height:100%;width:70px}
+.lgnArte .onda path{fill:var(--panel)}
+.lgnArte .ondaA{animation:onda 7s ease-in-out infinite alternate;transform-origin:left center}
+.lgnArte .ondaB{opacity:.35;animation:onda 9s ease-in-out infinite alternate-reverse;transform-origin:left center}
+@keyframes onda{from{transform:translateX(0) scaleX(1)}to{transform:translateX(6px) scaleX(1.35)}}
+.lgnArte .bolha{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5B86FF,#2E5BE0 60%,#1F3FA0);animation:flutua 8s ease-in-out infinite alternate}
+.lgnArte .b1{width:230px;height:230px;right:-40px;bottom:-50px}.lgnArte .b2{width:90px;height:90px;right:170px;bottom:30px;animation-duration:6s}.lgnArte .b3{width:46px;height:46px;right:60px;top:150px;background:#E3262E;opacity:.9;animation-duration:5s}
+@keyframes flutua{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.lgnArte h2{position:relative;margin:0;font-size:40px;line-height:1.05;letter-spacing:-.03em;font-weight:800;padding-left:40px}
+.lgnArte p{position:relative;margin:10px 0 0;font-size:15px;color:#C9D6FF;padding-left:40px;max-width:300px}
+.lgnArte .lgnLogo{position:relative;padding-left:40px;font-weight:800;font-size:15px;letter-spacing:.02em}
+.lgnTer{display:flex!important;grid-template-columns:none!important;gap:8px!important;align-items:flex-start;font-weight:500!important;font-size:13px!important;line-height:1.45}
+.lgnTer input{width:20px!important;height:20px;flex-shrink:0;margin:1px 0 0}
+.lgnTer button{font:inherit;font-weight:700;background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;cursor:pointer}
+.lgn:not(.cad) .lgnTer.lgnCad{display:none!important}
+.lgn.prev .lgnPrevAv{display:block}.lgnPrevAv{display:none;margin:0;font-size:12px;font-weight:700;color:#7A5A00;background:#FFF6E0;border-radius:8px;padding:8px 10px}
+@media (max-width:760px){.lgnCard{grid-template-columns:1fr}.lgnArte{min-height:0;order:-1;padding:22px 20px}.lgnArte svg.onda{display:none}.lgnArte h2{font-size:26px;padding-left:0}.lgnArte p,.lgnArte .lgnLogo{padding-left:0}.lgnArte .b1{width:120px;height:120px;bottom:-40px}.lgnArte .b2,.lgnArte .b3{display:none}.lgnCard .lgnBox{padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){.lgnArte .ondaA,.lgnArte .ondaB,.lgnArte .bolha{animation:none}}
+#eu.euBtn{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px}
+#eu .euAv{width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.conta{position:fixed;inset:0;z-index:1200;display:flex;justify-content:flex-end;background:rgba(10,16,36,.45)}
+.conta[hidden]{display:none}
+.contaP{width:100%;max-width:420px;height:100%;background:var(--bg);overflow:auto;padding:20px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+.contaTop{display:flex;align-items:center;gap:12px}.contaTop .euAv{width:52px;height:52px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800;flex-shrink:0}
+.contaTop b{display:block;font-size:18px;color:var(--ink)}.contaTop span{display:block;font-size:13px;color:var(--muted)}
+.contaX{margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);font-size:18px;cursor:pointer;color:var(--ink);flex-shrink:0}
+.contaS{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+.contaS h3{margin:0;font-size:14px;color:var(--ink)}.contaS p{margin:0;font-size:13px;color:var(--muted);line-height:1.45}
+.contaS label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.contaS input{font:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.contaS ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;color:var(--ink)}
+.contaS li span{color:var(--muted)}
+.contaBt{display:flex;flex-wrap:wrap;gap:8px}
+.contaS.perigo{border-color:#F3B4B7}.contaS.perigo h3{color:var(--err)}
+.contaMsg{font-size:13px;margin:0;min-height:1em}.contaMsg.err{color:var(--err)}
+.termos{position:fixed;inset:0;z-index:1300;background:rgba(10,16,36,.6);display:grid;place-items:center;padding:14px}
+.termos[hidden]{display:none}
+.termosBox{width:100%;max-width:720px;max-height:92vh;background:var(--panel);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}
+.termosBox header{padding:18px 20px 10px;border-bottom:1px solid var(--line)}.termosBox header h2{margin:0;font-size:20px;color:var(--ink)}.termosBox header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.termosTx{overflow:auto;padding:16px 20px;font-size:14px;line-height:1.6;color:var(--ink)}.termosTx h3{font-size:15px;margin:18px 0 6px}.termosTx p,.termosTx li{margin:0 0 8px}
+.termosBox footer{padding:14px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.vcBar{position:fixed;left:0;right:0;top:0;z-index:1250;background:#E3262E;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.vcBar[hidden]{display:none}.vcBar button{font:inherit;font-weight:800;border:0;border-radius:99px;padding:6px 14px;background:#fff;color:#E3262E;cursor:pointer}
+body.vendoComo{padding-top:40px}
+.wm{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.07;background-repeat:repeat}
+.wm[hidden]{display:none}
+@media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.usrX{display:block;font-size:12px;color:var(--muted)}
+</style>
+
 </head>
 <body>
 <div class="lgn ent" id="lgn" hidden role="dialog" aria-modal="true" aria-labelledby="lgnT">
+ <div class="lgnCard">
  <form class="lgnBox" id="lgnForm" novalidate>
   <div class="lgnK">Otimistas · Painel de Captação</div>
+  <p class="lgnPrevAv">Prévia da tela de entrada: nada é enviado daqui.</p>
   <h1 id="lgnT">Entrar</h1>
   <div class="lgnTabs"><button type="button" data-lgn="entrar" aria-pressed="true">Entrar</button><button type="button" data-lgn="cad" aria-pressed="false">Criar acesso</button></div>
   <label class="lgnCad">Nome<input id="lgNome" autocomplete="name"></label>
@@ -1296,13 +1354,29 @@ body.modoCli [data-envios]{display:none!important}
   <label class="lgnSen"><span id="lgSenL">Senha</span><input id="lgSenha" type="password" autocomplete="current-password"></label>
   <label class="lgnS2">Repita a senha<input id="lgSenha2" type="password" autocomplete="new-password"></label>
   <label class="lgnCad">Código de convite<input id="lgConv" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+  <label class="lgnCad lgnTer"><input type="checkbox" id="lgTermos"><span>Li e aceito os <button type="button" data-vertermos>Termos de Uso e a Política de Privacidade</button>.</span></label>
   <button class="btn" id="lgGo" type="submit">Entrar</button>
   <p class="lgnMsg" id="lgMsg" role="status" aria-live="polite"></p>
   <button class="lgnLk" id="lgEsq" type="button">Esqueci a senha</button>
   <button class="lgnLk" id="lgVolta" type="button">Voltar para Entrar</button>
   <button class="lgnX" id="lgFecha" type="button" hidden>Agora não</button>
  </form>
+ <div class="lgnArte" aria-hidden="true">
+  <svg class="onda" viewBox="0 0 70 600" preserveAspectRatio="none"><path class="ondaB" d="M0 0H40C60 90 20 170 44 260C66 345 18 430 42 520C52 560 46 585 40 600H0Z"></path><path class="ondaA" d="M0 0H26C46 100 8 180 30 270C50 350 6 440 30 530C38 565 30 590 26 600H0Z"></path></svg>
+  <span class="bolha b1"></span><span class="bolha b2"></span><span class="bolha b3"></span>
+  <div class="lgnLogo">OTIMISTAS</div>
+  <div><h2>Olá,<br>bom te ver.</h2><p>Emendas, editais e relacionamento com o Congresso num lugar só.</p></div>
+  <div></div>
+ </div>
+ </div>
 </div>
+<div class="vcBar" id="vcBar" hidden role="status"><span id="vcTxt"></span><button type="button" id="vcVolta">Voltar para minha conta</button></div>
+<div class="wm" id="wm" hidden aria-hidden="true"></div>
+<div class="conta" id="conta" hidden role="dialog" aria-modal="true" aria-labelledby="contaNome"><div class="contaP" id="contaP"></div></div>
+<div class="termos" id="termos" hidden role="dialog" aria-modal="true" aria-labelledby="termosT"><div class="termosBox">
+ <header><h2 id="termosT">Termos de Uso e Política de Privacidade</h2><p>Versão T1 · dezembro de 2026</p></header>
+ <div class="termosTx" id="termosTx" tabindex="0"></div>
+ <footer id="termosPe"></footer></div></div>
 <div class="ptl" id="ptl" hidden aria-label="Portal do Cliente"></div>
 <nav class="tabbar" aria-label="Topo"><button class="sbBtn" id="sbBtn" aria-controls="sb" aria-expanded="false"><span class="hb3" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button><b class="tbT" id="tbT">Régua de potencial</b><button class="tbPortal" data-meuportal type="button">‹ Meu portal</button><div class="ldg" id="prog" hidden role="status" aria-live="polite"><div class="progTxt"><span id="progTxt"></span><b id="progPct"></b></div><div class="progBar"><i id="progI"></i></div></div></nav>
 <aside class="sb" id="sb" aria-label="Menu">
@@ -2503,7 +2577,7 @@ const tok=()=>store.get("otm-tok")||"";
 const primeiroNome=()=>EU&&EU.nome?String(EU.nome).trim().split(/\s+/)[0]:"Phelipe";
 async function postAcesso(body){const r=await fetch(apiBase(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
   const j=await r.json(); if(j.erro) throw new Error(j.erro==="ação inválida"?"O motor está desatualizado. Atualize o código do Apps Script (v14.7).":j.erro); return j}
-async function perguntaEu(){const u=apiBase(); const r=await fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams({acao:"eu",t:tok()})); return r.json()}
+async function perguntaEu(){const u=apiBase(); const r=await fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams({acao:"eu",t:tok()})); const j=await r.json(); if(j&&j.contato) CONTATO=j.contato; return j}
 // Na abertura: com sessão guardada, segue na hora e confere em segundo plano; sem sessão, pergunta ao motor se o login é obrigatório.
 async function iniciaSessao(){
   if(!apiBase()) return;
@@ -2512,7 +2586,7 @@ async function iniciaSessao(){
   if(rl){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
     let em=""; try{em=decodeURIComponent(rl[2]||"")}catch(e){}
     $("lgEmail").value=em; $("lgCod").value=rl[1].toUpperCase(); await pedeLogin(true,null,"nova"); return }
-  if(tok()){ perguntaEu().then(r=>{ if(r&&r.email){const antes=store.get("otm-perfil"); EU=r; store.set("otm-perfil",r.perfil||""); if((r.perfil==="cliente")!==(antes==="cliente")){location.reload();return} mostraUsuario();if(typeof VIEW!=="undefined"&&VIEW==="ini")renderInicio()} else if(r&&r.anonimo){store.set("otm-tok","");EU=null;mostraUsuario();if(r.obrigatorio)sessaoCaiu()} }).catch(()=>{}); return }
+  if(tok()){ perguntaEu().then(r=>{ if(r&&r.email){const antes=store.get("otm-perfil"); EU=r; store.set("otm-perfil",r.perfil||""); if((r.perfil==="cliente")!==(antes==="cliente")){location.reload();return} mostraUsuario(); if(r.termosOk===false&&!r.verComo) pedeTermos();if(typeof VIEW!=="undefined"&&VIEW==="ini")renderInicio()} else if(r&&r.anonimo){store.set("otm-tok","");EU=null;mostraUsuario();if(r.obrigatorio)sessaoCaiu()} }).catch(()=>{}); return }
   let r=null; try{r=await perguntaEu()}catch(e){return}
   if(r&&r.obrigatorio) await pedeLogin(true);
 }
@@ -2540,9 +2614,10 @@ function lgnModo(m){
 function mostraUsuario(){
   document.body.classList.toggle("ehAdmin",!!(EU&&EU.perfil==="admin"));
   const b=$("eu"); if(!b) return;
-  if(EU){b.hidden=false;b.textContent=primeiroNome()+" · sair";b.title=`${EU.nome} · ${EU.perfilNome||EU.perfil}${EU.restrito?" · clientes limitados":""}`}
-  else if(apiBase()){b.hidden=false;b.textContent="Entrar";b.title="Entrar com e-mail e senha"}
+  if(EU){b.hidden=false;b.classList.add("euBtn");b.innerHTML=`<span class="euAv" aria-hidden="true">${esc(iniciais(EU.nome||EU.email))}</span>${esc(primeiroNome())} ▾`;b.title="Minha conta";b.setAttribute("aria-label","Minha conta: "+(EU.nome||EU.email))}
+  else if(apiBase()){b.hidden=false;b.classList.remove("euBtn");b.textContent="Entrar";b.title="Entrar com e-mail e senha"}
   else b.hidden=true;
+  contaExtras();
 }
 document.addEventListener("click",e=>{
   const tb=e.target.closest("[data-lgn]"); if(tb){lgnModo(tb.dataset.lgn);return}
@@ -2550,7 +2625,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#lgVolta")){lgnModo("entrar");return}
   if(e.target.closest("#lgFecha")){$("lgn").hidden=true;lgnEspera=null;return}
   if(e.target.closest("#eu")){
-    if(EU){ if(!confirm(`Sair do painel (${EU.nome})?`)) return; postAcesso({acao:"sair",t:tok()}).catch(()=>{}).then(()=>{store.set("otm-tok","");store.set("otm-perfil","");location.reload()}) }
+    if(EU){ abreConta(); }
     else pedeLogin(false).then(()=>location.reload());
   }
 });
@@ -2560,6 +2635,8 @@ $("lgnForm").addEventListener("submit",async e=>{
   const erro=t=>{M.textContent=t;M.classList.add("err")}; M.classList.remove("err");
   if(!email) return erro("Preencha o e-mail.");
   if(m!=="esq"&&!senha) return erro(m==="nova"?"Crie a senha nova.":"Preencha e-mail e senha.");
+  if($("lgn").classList.contains("prev")) return erro("Prévia: aqui nada é enviado. Feche a prévia para voltar ao painel.");
+  if(m==="cad"&&!$("lgTermos").checked) return erro("Para criar o acesso, aceite os Termos de Uso e a Política de Privacidade.");
   if(m==="cad"){ if($("lgNome").value.trim().length<3) return erro("Informe seu nome."); if(senha.length<8) return erro("A senha precisa ter pelo menos 8 caracteres.");
     if(senha!==$("lgSenha2").value) return erro("As duas senhas não são iguais."); if(!$("lgConv").value.trim()) return erro("Informe o código de convite."); }
   if(m==="nova"){ if($("lgCod").value.trim().length<6) return erro("Digite o código que chegou no seu e-mail."); if(senha.length<8) return erro("A senha precisa ter pelo menos 8 caracteres.");
@@ -2570,13 +2647,105 @@ $("lgnForm").addEventListener("submit",async e=>{
       lgnModo("entrar"); $("lgSenha").value=""; $("lgSenha2").value=""; M.textContent=j.msg||"Cadastro recebido."; }
     else if(m==="esq"){ const j=await postAcesso({acao:"esqueci",email}); lgnModo("nova"); M.textContent=j.msg||"Confira seu e-mail."; setTimeout(()=>$("lgCod").focus(),50) }
     else { if(m==="nova") await postAcesso({acao:"redefinirSenha",email,codigo:$("lgCod").value.trim(),senha});
-      const j=await postAcesso({acao:"entrar",email,senha}); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); EU=j;
+      const j=await postAcesso({acao:"entrar",email,senha,aparelho:aparelho()}); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); EU=j;
       $("lgSenha").value=""; $("lgSenha2").value=""; $("lgCod").value=""; if(m==="nova") lgnModo("entrar");
-      $("lgn").hidden=true; mostraUsuario(); const w=lgnEspera; lgnEspera=null; if(w) w.res(j); else location.reload(); }
+      $("lgn").hidden=true; mostraUsuario(); if(j.termosOk===false) await pedeTermos(); const w=lgnEspera; lgnEspera=null; if(w) w.res(j); else location.reload(); }
   }catch(err){erro(err.message||"Não consegui falar com o motor. Tente de novo.")}
   finally{go.disabled=false}
 });
 
+// ======== v16.12 · Minha conta, termos, ver como, marca-d'água, prévia da entrada ========
+let CONTATO="";
+function aparelho(){const u=navigator.userAgent;const so=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Outro";
+  const nv=/Edg\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"navegador";return so+" · "+nv}
+function contaExtras(){
+  const vc=!!(EU&&EU.verComo); document.body.classList.toggle("vendoComo",vc); $("vcBar").hidden=!vc;
+  if(vc) $("vcTxt").textContent=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}) · só leitura`;
+  const wm=$("wm"); if(EU&&(EU.perfil!=="admin"||vc)){ const tx=`${EU.nome||""} · ${EU.email} · ${new Date().toLocaleDateString("pt-BR")}`.replace(/[<&>"']/g,"");
+    const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='420' height='220'><text x='10' y='120' transform='rotate(-22 210 110)' font-family='Arial' font-size='15' fill='%230F1E45'>${encodeURIComponent(tx)}</text></svg>`;
+    wm.style.backgroundImage=`url("data:image/svg+xml;utf8,${svg}")`; wm.hidden=false } else wm.hidden=true;
+}
+async function voltaMinhaConta(){ const adm=store.get("otm-tok-adm"); try{await postAcesso({acao:"voltarConta",t:tok()})}catch(e){}
+  try{localStorage.removeItem("otm-tok-adm")}catch(e){} apiCacheLimpa(); store.set("otm-tok",adm||""); store.set("otm-perfil",adm?"admin":""); location.href=location.pathname }
+$("vcVolta").addEventListener("click",voltaMinhaConta);
+async function verComo(email,nome){
+  if(!confirm(`Abrir o painel como ${nome} vê?\n\nFica 1 hora, só leitura, e fica registrado. Para voltar, use "Voltar para minha conta" na faixa vermelha do topo.`)) return;
+  try{ const j=await postPlanilha({acao:"verComo",email}); store.set("otm-tok-adm",tok()); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); apiCacheLimpa(); location.href=location.pathname }
+  catch(e){ alert(e.message) }
+}
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-vercomo]"); if(b) verComo(b.dataset.vercomo,b.dataset.unm||b.dataset.vercomo) });
+// Minha conta (botão com as iniciais, canto direito do topo)
+let CONTA=null;
+function fechaConta(){ $("conta").hidden=true; const b=$("eu"); if(b) b.focus() }
+async function abreConta(){
+  const C=$("conta"), P=$("contaP"); C.hidden=false;
+  const topo=(d)=>`<div class="contaTop"><span class="euAv" aria-hidden="true">${esc(iniciais((d&&d.nome)||EU.nome||EU.email))}</span><div><b id="contaNome">${esc((d&&d.nome)||EU.nome||"")}</b><span>${esc(EU.email)}</span><span>${esc((d&&d.perfilNome)||EU.perfilNome||EU.perfil)}</span></div><button class="contaX" type="button" data-contafecha aria-label="Fechar Minha conta">✕</button></div>`;
+  P.innerHTML=topo()+`<p class="sub">Carregando sua conta…</p>`; P.querySelector("[data-contafecha]").focus();
+  try{ CONTA=await api({acao:"minhaConta"}); if(CONTA&&CONTA.contato) CONTATO=CONTA.contato }catch(e){ P.innerHTML=topo()+`<div class="contaS"><p>Não consegui abrir sua conta: ${esc(e.message)}${/inválida/.test(e.message)?" (o motor precisa da v17.7)":""}</p><div class="contaBt"><button class="btn ghost sm" data-contasair>Sair deste aparelho</button></div></div>`; return }
+  const d=CONTA, vc=!!d.verComo;
+  P.innerHTML=topo(d)+
+   (vc?`<div class="contaS"><h3>Modo "ver como"</h3><p>Você está vendo a conta de ${esc(d.nome)} como ela vê. Nada pode ser alterado daqui.</p><div class="contaBt"><button class="btn sm" data-contavolta>Voltar para minha conta</button></div></div>`:"")+
+   `<div class="contaS"><h3>Sua conta</h3><ul><li><span>Desde</span> ${esc(d.criado||"—")}</li><li><span>Último acesso</span> ${esc(d.ultimo||"—")}</li>${d.clientesProprios!=null?`<li><span>Clientes cadastrados por você</span> ${d.clientesProprios}</li>`:""}</ul></div>`+
+   (vc?"":`<div class="contaS"><h3>Segurança</h3>
+     <form id="fSenha" class="contaS" style="padding:0;border:0"><label>Senha atual<input type="password" id="cSenA" autocomplete="current-password"></label><label>Senha nova (mínimo 8)<input type="password" id="cSenN" autocomplete="new-password"></label><label>Repita a senha nova<input type="password" id="cSenN2" autocomplete="new-password"></label>
+     <div class="contaBt"><button class="btn sm" type="submit">Trocar senha</button></div><p class="contaMsg" id="cSenMsg" role="status"></p></form>
+     <p><b>Aparelhos conectados (${(d.sessoes||[]).length})</b></p><ul>${(d.sessoes||[]).map(x=>`<li>${esc(x.aparelho)} <span>desde ${esc(x.desde)}</span></li>`).join("")||"<li><span>Nenhum</span></li>"}</ul>
+     <div class="contaBt"><button class="btn ghost sm" data-contasair>Sair deste aparelho</button><button class="btn ghost sm" data-contatodos>Sair de todos os aparelhos</button></div></div>
+   <div class="contaS"><h3>Privacidade e seus dados</h3><p>${d.termos?`Você aceitou os termos (${esc(d.termos)}).`:"Termos ainda não aceitos."} <button class="lgnLk" type="button" data-vertermos style="padding:0">Ler os termos e a política</button></p>
+     <p>Pela LGPD, você pode baixar uma cópia dos seus dados ou excluir sua conta.${d.contato?` Dúvidas sobre privacidade: ${esc(d.contato)}.`:""}</p>
+     <div class="contaBt"><button class="btn ghost sm" data-contadados>Baixar meus dados</button></div></div>`)+
+   (EU.perfil==="admin"&&!vc?`<div class="contaS"><h3>Administração</h3><p>Veja como a tela de entrada aparece para quem chega, ou abra Acessos para ver o painel como outra pessoa.</p><div class="contaBt"><button class="btn ghost sm" data-prevlogin>Ver a tela de entrada</button><button class="btn ghost sm" data-contaacessos>Abrir Acessos</button></div></div>`:"")+
+   (vc?"":`<div class="contaS perigo"><h3>Excluir minha conta</h3><p>Apaga seu acesso${d.clientesProprios?` e os ${d.clientesProprios} cliente(s) que você cadastrou`:""}. O registro de uso fica anônimo. Não dá para desfazer.</p>
+     <label>Senha atual<input type="password" id="cExcS" autocomplete="current-password"></label><label>Escreva EXCLUIR para confirmar<input id="cExcC" autocomplete="off"></label>
+     <div class="contaBt"><button class="btn sm danger" data-contaexcluir>Excluir minha conta</button></div><p class="contaMsg" id="cExcMsg" role="status"></p></div>`);
+  const f=$("fSenha"); if(f) f.addEventListener("submit",async ev=>{ev.preventDefault(); const M=$("cSenMsg"); M.classList.remove("err");
+    const a=$("cSenA").value,n=$("cSenN").value; if(n.length<8){M.textContent="A senha nova precisa ter pelo menos 8 caracteres.";M.classList.add("err");return} if(n!==$("cSenN2").value){M.textContent="As duas senhas novas não são iguais.";M.classList.add("err");return}
+    M.textContent="Salvando…"; try{ const j=await postAcesso({acao:"contaSenha",t:tok(),senha:a,nova:n,aparelho:aparelho()}); store.set("otm-tok",j.t); M.textContent="Senha trocada. Os outros aparelhos foram desconectados e você recebeu um e-mail de aviso."; f.reset() }catch(err){M.textContent=err.message;M.classList.add("err")} });
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!$("conta").hidden) fechaConta() });
+document.addEventListener("click",async e=>{
+  if(e.target===$("conta")||e.target.closest("[data-contafecha]")){fechaConta();return}
+  if(e.target.closest("[data-contavolta]")){voltaMinhaConta();return}
+  if(e.target.closest("[data-contasair]")){ postAcesso({acao:"sair",t:tok()}).catch(()=>{}).then(()=>{store.set("otm-tok","");store.set("otm-perfil","");apiCacheLimpa();location.reload()}); return }
+  if(e.target.closest("[data-contatodos]")){ if(!confirm("Sair de todos os aparelhos, inclusive este?")) return; try{await postAcesso({acao:"contaSairTodos",t:tok()})}catch(err){} store.set("otm-tok","");store.set("otm-perfil","");apiCacheLimpa();location.reload(); return }
+  if(e.target.closest("[data-contadados]")){ try{ const j=await api({acao:"meusDados"}); const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:"application/json"})); a.download="meus-dados-painel-otimistas.json"; document.body.appendChild(a); a.click(); a.remove(); aviso("Cópia dos seus dados baixada.") }catch(err){alert(err.message)} return }
+  if(e.target.closest("[data-contaacessos]")){ fechaConta(); const b=document.querySelector('[data-view="usr"]'); if(b) b.click(); return }
+  if(e.target.closest("[data-prevlogin]")){ fechaConta(); const L=$("lgn"); L.classList.add("prev"); L.hidden=false; lgnModo("entrar"); $("lgFecha").hidden=false; $("lgFecha").textContent="Fechar prévia"; return }
+  if(e.target.closest("#lgFecha")&&$("lgn").classList.contains("prev")){ $("lgn").classList.remove("prev"); $("lgFecha").textContent="Agora não" }
+  if(e.target.closest("[data-contaexcluir]")){ const M=$("cExcMsg"); M.classList.remove("err");
+    if($("cExcC").value.trim().toUpperCase()!=="EXCLUIR"){M.textContent="Escreva EXCLUIR para confirmar.";M.classList.add("err");return}
+    if(!confirm("Excluir sua conta agora? Não dá para desfazer.")) return;
+    try{ await postAcesso({acao:"contaExcluir",t:tok(),senha:$("cExcS").value}); store.set("otm-tok","");store.set("otm-perfil","");apiCacheLimpa(); alert("Sua conta foi excluída."); location.reload() }catch(err){M.textContent=err.message;M.classList.add("err")} return }
+  if(e.target.closest("[data-vertermos]")){ e.preventDefault(); mostraTermos(false); return }
+});
+// Termos de uso e política de privacidade (versão T1; mudar o texto = mudar TERMOS_VER_ no motor para pedir novo aceite)
+function termosHtml(){ const ct=CONTATO?esc(CONTATO):"o e-mail de contato da Otimistas Consultoria";
+ return `<p>Estes termos valem para o Painel de Captação da Otimistas Consultoria (o "painel"), mantido por Otimistas Relações Institucionais e Governamentais Ltda., Brasília/DF ("Otimistas"). Ao criar ou usar um acesso, você concorda com eles.</p>
+<h3>1. O que é o painel</h3><p>Uma ferramenta de apoio à captação de recursos: reúne dados públicos (emendas parlamentares, editais, agenda do Congresso, resultados eleitorais e outros) e as informações que você e a equipe cadastram sobre as instituições acompanhadas.</p>
+<h3>2. Seu acesso</h3><ul><li>O acesso é pessoal e intransferível. Não compartilhe sua senha nem use a conta de outra pessoa.</li><li>Cada acesso é aprovado pela Otimistas, que pode suspender ou encerrar um acesso que descumpra estes termos.</li><li>Você é responsável pelas informações que cadastra e declara ter autorização das instituições cujos dados inclui.</li></ul>
+<h3>3. O que não é permitido</h3><ul><li>Copiar, extrair em massa, revender ou republicar o conteúdo, os relatórios ou o próprio sistema.</li><li>Usar robôs, scripts ou qualquer meio automático para consultar o painel.</li><li>Tentar burlar o login, os limites de uso ou ver dados de outros usuários.</li></ul><p>As telas levam uma marca com seu nome e e-mail, e as consultas ficam registradas para proteger o sistema e os dados dos clientes.</p>
+<h3>4. Sobre as informações</h3><p>Os dados vêm de fontes públicas e da curadoria da Otimistas e podem conter atrasos ou erros. O painel apoia a decisão, mas não garante recurso: sinalização de parlamentar não é recurso captado, e todo edital deve ser conferido na fonte oficial antes de qualquer inscrição.</p>
+<h3>5. Mudanças</h3><p>Estes termos podem ser atualizados. Quando isso acontecer, o painel pedirá um novo aceite.</p>
+<h3>Política de Privacidade</h3>
+<h3>6. Quem cuida dos seus dados</h3><p>A Otimistas é a controladora dos dados pessoais tratados no painel, nos termos da Lei 13.709/2018 (LGPD).</p>
+<h3>7. Quais dados tratamos e para quê</h3><ul><li><b>Cadastro</b>: nome, e-mail e perfil de acesso, para identificar você e liberar o painel.</li><li><b>Senha</b>: guardada apenas como resumo criptográfico; ninguém, nem a Otimistas, consegue vê-la.</li><li><b>Uso e segurança</b>: data do último acesso, aparelhos conectados e quantas consultas foram feitas por hora, para proteger o sistema, evitar cópia e investigar abuso.</li><li><b>Conteúdo que você cadastra</b>: instituições, contatos e registros de atividade, para prestar o serviço.</li></ul>
+<h3>8. Bases legais</h3><p>Execução do contrato ou dos procedimentos preliminares de acesso, legítimo interesse (segurança e prevenção a fraudes) e cumprimento de obrigação legal, conforme o caso.</p>
+<h3>9. Com quem compartilhamos</h3><p>Não vendemos dados. Usamos prestadores de infraestrutura que guardam ou entregam o painel (Google, GitHub e Cloudflare), sob as regras deles de segurança e privacidade.</p>
+<h3>10. Por quanto tempo</h3><p>Enquanto o acesso estiver ativo. O registro de uso é mantido por até 12 meses. Ao excluir sua conta, o acesso e os clientes que você cadastrou são apagados e o registro de uso fica anônimo, salvo o que a lei obrigue a guardar.</p>
+<h3>11. Seus direitos</h3><p>Você pode confirmar quais dados temos, acessá-los, corrigi-los, pedir a exclusão e revogar o consentimento. Em <b>Minha conta</b> você baixa uma cópia dos seus dados e exclui sua conta sozinho. Para os demais pedidos, use o contato abaixo.</p>
+<h3>12. Contato</h3><p>Pedidos sobre privacidade: ${ct}.</p>` }
+let TERMOS_RES=null;
+function mostraTermos(obrig){
+  $("termosTx").innerHTML=termosHtml(); const F=$("termosPe");
+  F.innerHTML=obrig?`<label class="lgnTer" style="display:flex"><input type="checkbox" id="tAceite"><span>Li e aceito os Termos de Uso e a Política de Privacidade.</span></label><p class="contaMsg" id="tMsg" role="status"></p><div class="contaBt"><button class="btn" type="button" id="tOk">Aceitar e continuar</button><button class="btn ghost" type="button" id="tSair">Sair</button></div>`
+    :`<div class="contaBt"><button class="btn" type="button" id="tFecha">Fechar</button></div>`;
+  $("termos").hidden=false; $("termosTx").scrollTop=0; setTimeout(()=>($("tAceite")||$("tFecha")).focus(),40);
+  if(!obrig){ $("tFecha").onclick=()=>{$("termos").hidden=true}; return }
+  $("tSair").onclick=()=>{ postAcesso({acao:"sair",t:tok()}).catch(()=>{}).then(()=>{store.set("otm-tok","");store.set("otm-perfil","");location.reload()}) };
+  $("tOk").onclick=async()=>{ const M=$("tMsg"); if(!$("tAceite").checked){M.textContent="Marque a caixa para aceitar.";M.classList.add("err");return}
+    M.classList.remove("err"); M.textContent="Registrando…"; try{ await postAcesso({acao:"aceitarTermos",t:tok()}); if(EU) EU.termosOk=true; $("termos").hidden=true; if(TERMOS_RES){TERMOS_RES();TERMOS_RES=null} }catch(err){M.textContent=err.message;M.classList.add("err")} };
+}
+function pedeTermos(){ return new Promise(r=>{TERMOS_RES=r; mostraTermos(true)}) }
 // ======== Portal do Cliente (v14.7: abas, gráficos clicáveis e Explorar) ========
 // Cliente logado abre aqui. Administrador e equipe abrem pelo cartão do cliente ("Portal do cliente") para conferir antes de convidar.
 const PTL_EXPL={"Relacionamento":"Contato aberto com o gabinete","Solicitação formalizada":"Ofício com o pedido enviado ao parlamentar","Sinalização":"Parlamentar sinalizou apoio (ainda não é recurso)","Empenhado":"Recurso reservado no orçamento para a instituição","Pago":"Recurso pago à instituição"};
@@ -2744,8 +2913,8 @@ function desenhaUsr(){
   const perfOpts=(sel,cli)=>Object.entries(D.perfis||{}).filter(([k])=>k!=="cliente"||cli).map(([k,v])=>`<option value="${k}" ${k===sel?"selected":""}>${esc(v)}</option>`).join("");
   const linha=u=>{ const acts=u.voce?`<span class="pill">você</span>`:u.status==="pendente"
       ?`<select class="usrSel" data-uperf="${esc(u.email)}" aria-label="Perfil">${perfOpts(u.perfil&&u.perfil!=="cliente"?u.perfil:"equipe",u.perfil==="cliente")}</select><button class="btn sm" data-uop="aprovar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Aprovar</button><button class="btn ghost sm" data-uop="recusar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Recusar</button>`
-      :`${u.status==="ativo"&&u.perfil!=="cliente"?`<select class="usrSel" data-uperf="${esc(u.email)}" data-uatual="${esc(u.perfil)}" aria-label="Perfil de ${esc(u.nome)}">${perfOpts(u.perfil,false)}</select>`:""}${u.status==="ativo"?`<button class="btn ghost sm" data-uop="bloquear" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Bloquear</button>`:`<button class="btn ghost sm" data-uop="reativar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Reativar</button>`}`;
-    return `<li><span class="usrAv">${esc(ptlIni(u.nome||u.email))}</span><div><b>${esc(u.nome||u.email)}</b><span>${esc(u.email)} · ${esc(u.perfilNome)} · <em class="usrSt ${esc(u.status)}">${esc(USR_ST[u.status]||u.status)}</em>${u.clientes?` · ${esc(u.clientes)}`:""}</span><span>${u.ultimo?`último acesso ${esc(u.ultimo)}`:"ainda não entrou"}${u.criado?` · desde ${esc(u.criado)}`:""}</span></div>
+      :`${u.status==="ativo"?`<button class="btn sm" data-vercomo="${esc(u.email)}" data-unm="${esc(u.nome)}">Ver como</button>`:""}${u.status==="ativo"&&u.perfil!=="cliente"?`<select class="usrSel" data-uperf="${esc(u.email)}" data-uatual="${esc(u.perfil)}" aria-label="Perfil de ${esc(u.nome)}">${perfOpts(u.perfil,false)}</select>`:""}${u.status==="ativo"?`<button class="btn ghost sm" data-uop="bloquear" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Bloquear</button>`:`<button class="btn ghost sm" data-uop="reativar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Reativar</button>`}`;
+    return `<li><span class="usrAv">${esc(ptlIni(u.nome||u.email))}</span><div><b>${esc(u.nome||u.email)}</b><span>${esc(u.email)} · ${esc(u.perfilNome)} · <em class="usrSt ${esc(u.status)}">${esc(USR_ST[u.status]||u.status)}</em>${u.clientes?` · ${esc(u.clientes)}`:""}</span><span>${u.ultimo?`último acesso ${esc(u.ultimo)}`:"ainda não entrou"}${u.criado?` · desde ${esc(u.criado)}`:""}</span>${u.sessoes!=null&&u.status==="ativo"?`<span class="usrX">${u.sessoes?`${u.sessoes} aparelho${u.sessoes>1?"s":""} conectado${u.sessoes>1?"s":""}${u.aparelhos&&u.aparelhos.length?` (${esc(u.aparelhos.join(", "))})`:""}`:"nenhum aparelho conectado"}${u.sessoes>=4?" · muitos aparelhos: pode ser login compartilhado":""} · ${u.termos?`termos aceitos (${esc(u.termos)})`:"termos ainda não aceitos"}</span>`:""}</div>
       <span class="usrB">${acts}${u.voce?"":`<button class="btn ghost sm danger" data-uop="excluir" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}" aria-label="Excluir ${esc(u.nome)} da base">Excluir</button>`}</span></li>`};
   const grp=(tit,sub,arr)=>arr.length?`<h3 class="usrH">${tit} <small>${arr.length}</small></h3>${sub?`<p class="sub" style="margin:0 0 6px">${sub}</p>`:""}<ul class="usrL">${arr.map(linha).join("")}</ul>`:"";
   const pend=L.filter(u=>u.status==="pendente"), eq=L.filter(u=>u.status==="ativo"&&u.perfil!=="cliente"), cl=L.filter(u=>u.status==="ativo"&&u.perfil==="cliente"), fora=L.filter(u=>!/^(ativo|pendente)$/.test(u.status));
