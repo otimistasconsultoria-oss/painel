@@ -92,8 +92,8 @@ def main():
     with cf.ThreadPoolExecutor(6) as ex:
         for a, linhas in ex.map(por_autor, autores):
             for sub, c in linhas:
-                m = re.match(r'(.*?)\s*-\s*([^/]+?)\s*/\s*([A-Z]{2})$', sub)
-                aut[a['codAutor']] = [m.group(1), m.group(2), m.group(3)] if m else [sub or a['nomAbrevAutor'], '', '']
+                m = re.match(r'(.*?)\s+-\s+(S/PARTIDO|[^/]+?)\s*/\s*([A-Z]{2})$', sub)
+                aut[a['codAutor']] = [m.group(1), '' if m.group(2) == 'S/PARTIDO' else m.group(2), '' if m.group(3) == 'NA' else m.group(3)] if m else [sub or a['nomAbrevAutor'], '', '']
                 tit = c.get('Título/Subtítulo', '')
                 partes = [p.strip() for p in tit.split(' - ')]
                 funcional = partes[0] if partes and RX_FUNC.match(partes[0]) else ''

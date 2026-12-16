@@ -1338,6 +1338,22 @@ body.vendoComo{padding-top:40px}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .usrX{display:block;font-size:12px;color:var(--muted)}
 </style>
+<style id="v1615">
+/* v16.15 · Emendas ao Orçamento 2027 */
+.plF{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plF label{min-width:0;display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px;flex:1 1 150px}
+.plF select,.plF input{min-width:0;max-width:100%;width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.plK{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 12px}.plK div{background:var(--soft,#EEF3FF);border-radius:12px;padding:10px 12px}.plK b{display:block;font-size:20px}.plK span{font-size:12px;color:var(--mut)}
+.plA{display:flex;flex-direction:column;gap:8px}.plA details{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--panel)}
+.plA summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none}.plA summary::-webkit-details-marker{display:none}
+.plA summary .n{flex:1;min-width:0}.plA summary .n b{display:block}.plA summary .n small{color:var(--mut)}.plA summary .v{font-weight:800;white-space:nowrap}
+.plE{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.plE li{border-top:1px solid var(--line);padding-top:6px;font-size:13px}
+.plE li .t{display:flex;justify-content:space-between;gap:8px}.plE li small{color:var(--mut)}
+.plAviso{font-size:12px;color:var(--mut);margin:4px 0 0}
+.linkBtn{font:inherit;font-weight:700;color:var(--brand);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.plBar{display:flex;flex-direction:column;gap:4px;margin:6px 0 10px}.plBar button{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;font:inherit;font-size:13px;background:none;border:0;padding:2px 0;cursor:pointer;color:var(--ink);text-align:left}
+.plBar i{display:block;height:10px;border-radius:6px;background:var(--brand)}.plBar button[aria-pressed="true"] span{font-weight:800}
+@media(max-width:560px){.plBar button{grid-template-columns:110px 1fr 74px}}
+</style>
 <style id="v1614">
 /* v16.14 · Acesso de demonstração e proteção de tela */
 .demoBar{position:fixed;left:0;right:0;top:0;z-index:1240;background:#0F1E45;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;text-align:center}
@@ -1456,6 +1472,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <div class="sbGrp"><p class="sbG">Emendas parlamentares</p>
     <button data-view="rg">Quem pode mandar emenda<small>Régua por cidade e área do cliente</small></button>
     <button data-view="dos">Raio-X do parlamentar<small>Todas as emendas de um nome</small></button>
+    <button data-view="pl">Emendas ao Orçamento 2027<small>O que cada parlamentar pediu, por área, ministério e cidade</small></button>
     <button data-view="cal">Calendário de emendas<small>Prazos de indicação e impedimentos</small></button>
     <button data-view="pj">Projetos que já receberam emenda<small>Modelos aprovados no TransfereGov</small></button></div>
   <div class="sbGrp sbCong"><p class="sbG">Congresso</p>
@@ -1588,6 +1605,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <section class="card" id="rouCard" data-vw="rou" style="margin-bottom:14px"><div id="rouBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="semCard" data-vw="sem" style="margin-bottom:14px"><div id="semBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="qqCard" data-vw="qq" style="margin-bottom:14px"><div id="qqBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="plCard" data-vw="pl" style="margin-bottom:14px"><div id="plBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="tgCard" data-vw="tg" style="margin-bottom:14px"><div id="tgBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="estCard" data-vw="est" style="margin-bottom:14px"><div id="estBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
@@ -3788,6 +3806,56 @@ function zoomFoto(src,nm){
   z.innerHTML=`<figure>${src?`<img src="${esc(src)}" alt="Foto de ${esc(nm)}">`:`<div class="zIni">${esc(iniciais(nm))}</div>`}<figcaption>${esc(nm)}</figcaption></figure>`; z.hidden=false;
 }
 
+// ======== v16.15 · Emendas ao Orçamento 2027 (emendas apresentadas ao projeto de lei, pesquisa da Câmara) ========
+const PL_AREA={"10":"Saúde","13":"Cultura","27":"Esporte","08":"Assistência social","12":"Educação","28":"Transferência especial (Pix)","14":"Direitos da cidadania","15":"Urbanismo","06":"Segurança pública","20":"Agricultura","23":"Comércio e turismo","18":"Meio ambiente","26":"Transporte","17":"Saneamento","16":"Habitação","05":"Defesa","19":"Ciência e tecnologia","04":"Administração","11":"Trabalho","22":"Indústria","24":"Comunicações","25":"Energia","07":"Relações exteriores","09":"Previdência","03":"Essencial à justiça","02":"Judiciária","01":"Legislativa","21":"Organização agrária"};
+const PL_RP={"6":"individual","7":"de bancada","8":"de comissão","2":"geral (RP 2)","3":"PAC (RP 3)"};
+st.pl={d:null,carregando:false,erro:"",f:{area:"",orgao:"",uf:"",q:"",autor:""},lim:20};
+const plArea=e=>PL_AREA[e[2]]||"Outras áreas";
+const plAut=(j,c)=>{const a=(j.autores[c]||[c,"",""]).slice();const m=String(a[0]).match(/^(.*?)\s+-\s+(S\/PARTIDO|[^\/]+?)\s*\/\s*([A-Z]{2})$/);if(m){a[0]=m[1];a[1]=m[2]==="S/PARTIDO"?"":m[2];a[2]=m[3]==="NA"?"":m[3]}
+  a[0]=a[0].replace(/^Com\. /,"Comissão de ").replace(/^Comissão de de /,"Comissão de ");return a};
+const plUf=e=>{const m=String(e[5]||"").match(/ - ([A-Z]{2})$/)||String(e[5]||"").match(/^([A-Z]{2})$/);if(m)return m[1];const x=Object.entries(UFS).find(([,n])=>new RegExp("Estado d[eoa] "+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$","i").test(String(e[5]||"")));return x?x[0].toUpperCase():(/nacional/i.test(e[5])?"BR":"")};
+async function plCarrega(){ if(st.pl.d) return st.pl.d; if(st.pl.p) return st.pl.p;
+  st.pl.p=dfJson("emendas-ploa-2027.json").then(j=>{ j.emendas.forEach(e=>{e.A=plArea(e);e.U=plUf(e);e.N=nrm(e[4]+" "+e[5])}); st.pl.d=j; return j }).finally(()=>{st.pl.p=null}); return st.pl.p }
+function plAutor(j,nome){ const k=kk(nome); if(!k) return null; const L=Object.entries(j.autores);
+  let a=L.find(([c])=>kk(plAut(j,c)[0])===k); if(!a) a=L.find(([c])=>{const x=kk(plAut(j,c)[0]);return x.length>5&&(k.startsWith(x)||x.startsWith(k))}); return a?a[0]:null }
+async function rxPl(R){ const B=$("rxPl"); if(!B) return;
+  let j; try{ j=await plCarrega() }catch(e){ B.innerHTML=`<p class="sub">${e.message==="semdados"?"A base do Orçamento 2027 ainda está sendo gerada.":"Não consegui ler agora."}</p>`; return }
+  if(!st.rx||st.rx!==R) return; const cod=plAutor(j,R.nm)||plAutor(j,R.nome);
+  if(!cod){ B.innerHTML=`<p class="sub">Nenhuma emenda deste nome entre as apresentadas ao Orçamento 2027 (o nome na Câmara pode ser diferente; veja em Emendas ao Orçamento 2027).</p>`; return }
+  const E=j.emendas.filter(e=>e[1]===cod), tot=E.reduce((a,e)=>a+e[10],0), g={}; E.forEach(e=>{g[e.A]=(g[e.A]||0)+e[10]});
+  const ar=Object.entries(g).sort((a,b)=>b[1]-a[1]), mx=ar.length?ar[0][1]:1;
+  B.innerHTML=`<div class="k3"><div><b>${fmtR(tot)}</b><span>pedido em ${E.length} emenda${E.length===1?"":"s"}</span></div><div><b>${esc(ar[0]?ar[0][0]:"—")}</b><span>maior área</span></div><div><b>${E.filter(e=>e[2]==="28").length}</b><span>transferências especiais (Pix)</span></div></div>
+    <div class="plBar">${ar.slice(0,8).map(([k,v])=>`<button type="button" data-plgo="${esc(cod)}" data-plarea="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${fmtR(v)}</b></button>`).join("")}</div>
+    <ul class="plE">${E.slice().sort((a,b)=>b[10]-a[10]).slice(0,8).map(plLi).join("")}</ul>
+    <p class="plAviso">Apresentada é o pedido do parlamentar no projeto do Orçamento 2027: ainda pode ser cortada ou mudada até a lei ser aprovada. Não é recurso garantido. <button type="button" class="linkBtn" data-plgo="${esc(cod)}">Ver todas</button></p>` }
+const plLi=e=>`<li><div class="t"><span>${esc(e[4]||"—")}</span><b>${fmtR(e[10])}</b></div><small>${esc([e.A,(st.pl.d&&st.pl.d.orgaos[e[11]])||"",e[5],"emenda "+(PL_RP[e[8]]||"RP "+e[8]),"nº "+e[0]].filter(Boolean).join(" · "))}</small></li>`;
+async function abrePl(){ const B=$("plBody"); if(!B) return; if(!st.pl.d) B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div>`;
+  try{ await plCarrega(); st.pl.erro="" }catch(e){ st.pl.erro=e.message } renderPl() }
+function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
+  if(!j){ B.innerHTML=`<p class="empty">${P.erro==="semdados"?"A base do Orçamento 2027 ainda está sendo gerada. Volte em alguns minutos.":"Não consegui ler a base agora. Tente de novo em instantes."}</p>`; return }
+  const f=P.f, q=nrm(f.q.trim()), E=j.emendas.filter(e=>(!f.area||e.A===f.area)&&(!f.orgao||e[11]===f.orgao)&&(!f.uf||e.U===f.uf)&&(!f.autor||e[1]===f.autor)&&(!q||e.N.includes(q)));
+  const tot=E.reduce((a,e)=>a+e[10],0), porA={}; E.forEach(e=>{(porA[e[1]]=porA[e[1]]||[]).push(e)});
+  const aut=Object.entries(porA).map(([c,L])=>[c,L,L.reduce((a,e)=>a+e[10],0)]).sort((a,b)=>b[2]-a[2]);
+  const areas=[...new Set(j.emendas.map(e=>e.A))].sort((a,b)=>a.localeCompare(b,"pt")), orgs=Object.entries(j.orgaos).sort((a,b)=>a[1].localeCompare(b[1],"pt"));
+  const ufs=Object.entries(UFS).sort((a,b)=>a[1].localeCompare(b[1],"pt")), opt=(v,t,sel)=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`;
+  const ger=String(j.gerado||"").slice(0,10).split("-").reverse().join("/");
+  B.innerHTML=`<p class="sub" style="margin:0">Fonte: pesquisa de emendas da Câmara dos Deputados, etapa “emendas apresentadas”. Atualizada em ${esc(ger)}. Apresentada é pedido: pode ser cortada ou mudada até a lei ser aprovada e <b>não é recurso garantido</b>.</p>
+    <div class="plF"><label>Área<select data-plf="area">${opt("","Todas")}${areas.map(a=>opt(a,a,f.area)).join("")}</select></label>
+      <label>Ministério ou órgão<select data-plf="orgao">${opt("","Todos")}${orgs.map(([c,n])=>opt(c,n,f.orgao)).join("")}</select></label>
+      <label>Estado de destino<select data-plf="uf">${opt("","Todos")}${opt("BR","Nacional",f.uf)}${ufs.map(([k,n])=>opt(k.toUpperCase(),n,f.uf)).join("")}</select></label>
+      <label>Cidade, instituição ou ação<input data-plf="q" value="${esc(f.q)}" placeholder="Ex.: Santa Casa, Coromandel, hospital"></label></div>
+    ${f.autor?`<p class="sub">Só ${esc(plAut(j,f.autor)[0])} · <button type="button" class="linkBtn" data-plautor="">ver todos</button></p>`:""}
+    <div class="plK"><div><b>${E.length.toLocaleString("pt-BR")}</b><span>emendas</span></div><div><b>${fmtR(tot)}</b><span>pedido no total</span></div><div><b>${aut.length}</b><span>autores (parlamentares, bancadas, comissões)</span></div></div>
+    <div class="plA">${aut.slice(0,P.lim).map(([c,L,v])=>{const a=plAut(j,c);return `<details ${aut.length===1?"open":""}><summary><span class="n"><b>${esc(a[0])}</b><small>${esc([[a[1],a[2]].filter(Boolean).join("/"),L.length+" emenda"+(L.length===1?"":"s")].filter(Boolean).join(" · "))}</small></span><span class="v">${fmtR(v)}</span></summary>
+      <ul class="plE">${L.slice().sort((x,y)=>y[10]-x[10]).slice(0,30).map(plLi).join("")}${L.length>30?`<li><small>e mais ${L.length-30}. Use os filtros para afinar.</small></li>`:""}</ul>
+      <p class="plAviso"><button type="button" class="linkBtn" data-dos="${esc(a[0])}" data-dosnm="${esc(a[0])}" data-dosuf="${esc(a[2])}">Abrir o Raio-X</button></p></details>`}).join("")}</div>
+    ${aut.length>P.lim?`<button type="button" class="btn ghost sm" data-plmais style="margin-top:10px">Mostrar mais ${Math.min(20,aut.length-P.lim)} de ${aut.length-P.lim}</button>`:""}${!aut.length?`<p class="empty">Nada com esses filtros.</p>`:""}` }
+document.addEventListener("change",e=>{const s=e.target.closest("select[data-plf]");if(!s)return;st.pl.f[s.dataset.plf]=s.value;st.pl.lim=20;renderPl()});
+document.addEventListener("input",e=>{const s=e.target.closest("input[data-plf]");if(!s)return;clearTimeout(st.pl.t);st.pl.t=setTimeout(()=>{st.pl.f.q=s.value;st.pl.lim=20;renderPl();const n=document.querySelector('input[data-plf="q"]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},350)});
+document.addEventListener("click",e=>{ if(e.target.closest("[data-plmais]")){st.pl.lim+=20;renderPl();return}
+  const a=e.target.closest("[data-plautor]"); if(a){st.pl.f.autor=a.dataset.plautor;renderPl();return}
+  const g=e.target.closest("[data-plgo]"); if(g){ st.pl.f={area:g.dataset.plarea||"",orgao:"",uf:"",q:"",autor:g.dataset.plgo}; st.pl.lim=20; try{const d=$("dlg");if(d&&d.open)d.close()}catch(x){} irPara("pl"); return } });
+
 // ===== RAIO-X DE EMENDAS: abre de qualquer nome e vai descendo (área → estado → cidade → emenda → quem recebeu)
 st.rx=null;
 async function abreRaioX(nome,foto,nm,meta){ store.set("otm-ultparl",nome); foto=https_(foto||fotoPorNome(nome)||fotoPorNome(nm));
@@ -3816,6 +3884,7 @@ function renderRx(){
   box.innerHTML=`<div class="pf"><div class="top2"><button class="zoomPh" data-zoom="${esc(R.foto||"")}" data-zoomnm="${esc(R.nm)}" aria-label="Ampliar foto"><span class="ph">${esc(iniciais(R.nm))}${R.foto?`<img alt="" src="${esc(R.foto)}" onerror="fotoErr(this)">`:""}</span></button>
       <div><h3 id="dlgNome">${esc(R.nm)}</h3><p class="sub" style="margin:2px 0 0">Emendas federais desde 2023${R.autor&&kk(R.autor)!==kk(R.nm)?` · no Portal como “${esc(R.autor)}”`:""}</p></div></div>
     ${crumbs}
+    <h4>Pedidos ao Orçamento 2027</h4><div id="rxPl"><p class="sub">Buscando…</p></div>
     ${!R.itens.length?`<p class="empty">Nenhuma emenda encontrada para esse nome desde 2023. Se for novo na Câmara, é esperado; se não, o nome no Portal pode ser diferente.</p>`:`
     <div class="k3"><div><b>${fmtR(tot)}</b><span>empenhado</span></div><div><b>${fmtR(pago)}</b><span>pago (${tot?Math.round(pago/tot*100):0}%)</span></div><div><b>${its.length}</b><span>emendas · ${esc(anos.join(", "))}</span></div></div>
     <p class="sub" style="margin:6px 0 0">Toque em qualquer barra para descer um nível. O caminho acima volta para onde você estava.</p>
@@ -3824,6 +3893,7 @@ function renderRx(){
     ${bar("uf",8)}${bar("loc",10)}${bar("ano",6)}${bar("sub",6)}${lista}
     ${typeof blocoRel==="function"&&!CLI_MODO?`<h4>Relacionamento Otimistas</h4>${blocoRel(R.nm)}`:""}
     <h4>Votação em 2026</h4><div id="rxVotos"><p class="sub">Buscando…</p></div>`}</div>`;
+  try{rxPl(R)}catch(e){}
   if(R.itens.length){ const ufm=(R.path.find(f=>f.t==="uf")||{}).v||ufPrincipal(its); if(ufm&&UFS[ufm.toLowerCase()]) mapaEmendas("rxMapa",ufm.toLowerCase(),its.filter(x=>(x.uf||"")===ufm)); else $("rxMapa").innerHTML=`<p class="sub">Sem cidades identificadas para o mapa.</p>`;
     rxVotos(R); }
 }
@@ -4038,6 +4108,7 @@ const VIEWS={ini:["capt","Início",""],
   qq:["capt","Quem é quem","Presidentes da Câmara e do Senado, Mesas, líderes, comando das comissões e da CMO, coordenadores das frentes das áreas dos clientes. Com foto, telefone, e-mail e gabinete."],
   cal:["capt","Calendário de emendas","Prazos oficiais do ano: indicação de beneficiários, cadastro de propostas, impedimentos técnicos, ajustes e empenho. O motor confere todo dia e avisa por e-mail quando muda."],
   op:["capt","Editais e chamamentos","Editais, chamamentos e programas que OSCs podem disputar, por estado e área. Busca diária em ministérios, diários oficiais, notícias e curadorias."],
+  pl:["capt","Emendas ao Orçamento 2027","Emendas que deputados, senadores, bancadas e comissões apresentaram ao projeto do Orçamento de 2027. É o pedido do parlamentar: ainda pode ser cortado ou mudado até a lei ser aprovada, e não é recurso garantido."],
   tg:["capt","Programas do TransfereGov","Programas federais com janela aberta para proposta voluntária, emenda ou beneficiário específico, com quem pode pleitear, prazo e as propostas que outras instituições já enviaram. Atualizado todo dia a partir dos dados abertos do TransfereGov."],
   fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: mapeados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. Atualizado toda semana."],
   rou:["capt","Lei Rouanet","Quem mais incentiva pela Rouanet desde 1992 e um comparador: cole o resumo do seu projeto e veja os parecidos da base do SALIC, o que eles trazem e o que ajustar."],
@@ -4080,10 +4151,10 @@ function irPara(v,semRolar){
   document.querySelectorAll("#sb [data-view]").forEach(b=>b.setAttribute("aria-current",b.dataset.view===v?"page":"false"));
   if(typeof abreGrpSb==="function") abreGrpSb(v);
   $("tbT").textContent=VIEWS[v][1]; const tt=document.querySelector(".ttl"); if(tt) tt.textContent=VIEWS[v][1]; if($("vHint")) $("vHint").textContent=(CLI_MODO&&HINT_CLI[v])||VIEWS[v][2]||"";
-  if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
+  if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",pl:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
   if(VIEWS[v][0]==="dados"&&!st.apOk&&v!=="vt"){st.apOk=true;load()}
   if(v==="dos"&&!rkFeito){rkFeito=true;carregaRank()}       // apuração só carrega quando for usada
-  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
+  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="pl") abrePl(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
   if(v==="hs"&&$("hsCard").hidden){$("vEmpty").hidden=false;$("vEmpty").textContent="Ainda não há registros dos Cadernos Parlamentares para esta instituição. Escolha um cliente na Régua de potencial."}else $("vEmpty").hidden=true;
   fechaSb(); if(!semRolar) window.scrollTo({top:0});
 }
@@ -5091,7 +5162,7 @@ document.addEventListener("click",e=>{
 
 
 // ================= v16.6: menu em grupos que abrem e fecham, com busca =================
-const SB_CHAVES={rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
+const SB_CHAVES={pl:"orçamento 2027 ploa loa emendas apresentadas ministério cultura minc esporte assistência saúde pedido",rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
   sem:"agenda congresso câmara senado comissão reunião audiência semana visita",qq:"quem é quem presidente líder comissão cmo contato telefone",gab:"gabinete gabinetes contato telefone e-mail email suplente titular deputado senador assessor sala anexo mandato",op:"edital editais chamamento chamada pública oportunidade",fin:"financiador instituto fundação empresa privado gife",rou:"rouanet cultura incentivo salic",
   ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste",tg:"transferegov programa programas convênio convenio proposta voluntária termo de fomento colaboração siconv discricionária",est:"estadual estaduais deputado deputada assembleia alesp almg ales base eleitoral cidade cliente distrital",saude:"saúde motor rotina atualizando parado erro lento demora tempo gatilho"};
 function montaMenuSb(){
