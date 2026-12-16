@@ -1363,6 +1363,11 @@ body.vendoComo{padding-top:40px}
 .plNota{font-size:12px;color:var(--mut);margin:6px 0 0}
 .plGrp{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:var(--panel)}.plGrp summary{display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap}.plGrp summary i{width:10px;height:10px;border-radius:50%}.plGrp summary span{margin-left:auto;font-size:13px;color:var(--mut)}
 .plRodape{margin:0}
+.plCabe{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel)}
+.pcR{padding:8px 0;border-top:1px solid var(--line)}.pcT b{display:block;font-size:14px}.pcT small{font-size:12px;color:var(--mut)}
+.pcN{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:4px 0}.pcX{color:#E3262E;font-weight:800}.pcOk{color:#1E9E6A;font-weight:800}
+.pcB{height:8px;border-radius:6px;background:#F7C5C7;overflow:hidden}.pcB i{display:block;height:100%;background:var(--brand)}
+.plCota{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:var(--soft,#EEF3FF)}.plCota b{display:block}.plCota small{color:var(--mut);font-size:13px}
 .plChips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}.plChips button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:6px 12px;cursor:pointer}.plChips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 </style>
 <style id="v1617">
@@ -3883,6 +3888,19 @@ function plVai(c,trocaAba){ const cur=st.pl.c||{}; const novo=Object.assign({},t
   if(!trocaAba) st.pl.hist.push(cur); st.pl.c=novo; st.pl.lim=15; renderPl(); const B=$("plCard"); if(B&&!trocaAba) try{B.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){} }
 function plVolta(){ st.pl.c=st.pl.hist.pop()||{}; st.pl.lim=15; renderPl() }
 function plGeral(){ st.pl.hist=[]; st.pl.c={}; st.pl.lim=15; renderPl() }
+// v16.19: espaço oficial para emendas em 2027 (relatório preliminar aprovado na CMO; Raio-X do Orçamento da CONOF/Câmara; Agência Câmara). Atualizar quando sair o relatório final.
+const PL_TETO={ind:28.58e9,banc:16.27e9,com:12.7e9,dep:43.2e6,sen:79.4e6,uf:602.7e6,fonte:"relatório preliminar do Orçamento 2027 aprovado na Comissão Mista de Orçamento (dez/2026)"};
+const plTipoAut=(j,k)=>{const n=plAut(j,k)[0];return /^Bancada/i.test(n)?"banc":/^(Comiss|Com\.)/i.test(n)?"com":/^(Relat|Mesa)/i.test(n)?"out":"ind"};
+const fmtBi=v=>v>=1e9?"R$ "+(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" bi":fmtR(v);
+function plCabe(j){ const p={ind:0,banc:0,com:0}; j.emendas.forEach(e=>{const t=plTipoAut(j,e[1]); if(p[t]!=null)p[t]+=e[10]});
+  const L=[["Individuais (deputados e senadores)","ind",`R$ 43,2 mi por deputado · R$ 79,4 mi por senador · metade para a saúde`],["Bancadas estaduais","banc",`R$ 602,7 mi por estado e DF`],["Comissões","com",`não é obrigatória; o espaço sai de cortes no Orçamento`]];
+  const tot=PL_TETO.ind+PL_TETO.banc+PL_TETO.com;
+  return `<section class="plSec plCabe"><h4>Quanto cabe e quanto foi pedido</h4>
+    <p class="plNota" style="margin:0 0 8px">Espaço para emendas em 2027: <b>${fmtBi(tot)}</b>. Pedido nas emendas apresentadas: <b>${fmtBi(p.ind+p.banc+p.com)}</b>. O que passar do espaço será cortado pelos relatores.</p>
+    ${L.map(([t,k,obs])=>{const r=p[k]/PL_TETO[k];return `<div class="pcR"><div class="pcT"><b>${t}</b><small>${obs}</small></div>
+      <div class="pcN"><span>Espaço <b>${fmtBi(PL_TETO[k])}</b></span><span>Pedido <b>${fmtBi(p[k])}</b></span><span class="${r>1.05?"pcX":"pcOk"}">${r>1.05?(r>=2?Math.round(r)+"× o espaço":"+"+Math.round((r-1)*100)+"% acima"):"dentro do espaço"}</span></div>
+      <div class="pcB"><i style="width:${Math.min(100,100/Math.max(1,r)).toFixed(1)}%"></i></div></div>`}).join("")}
+    <p class="plNota">Fonte do espaço: ${PL_TETO.fonte}. Valores podem mudar no relatório final. A barra azul é a parte do pedido que cabe no espaço.</p></section>` }
 const plColetivo=(j,k)=>/^(Comiss|Com\.|Bancada|Relat|Mesa)/i.test(plAut(j,k)[0]);
 const plFiltra=(j,c)=>j.emendas.filter(e=>(!c.area||e.A===c.area)&&(!c.autor||e[1]===c.autor)&&(!c.uf||e.U===c.uf)&&(!c.cid||plCid(e)===c.cid));
 const plSoma=(E,fk)=>{const g={};E.forEach(e=>{const k=fk(e);if(k==null)return;const x=g[k]||(g[k]={v:0,n:0,E:[]});x.v+=e[10];x.n++;x.E.push(e)});return Object.entries(g).sort((a,b)=>b[1].v-a[1].v)};
@@ -3922,6 +3940,8 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
   if(!E.length){ B.innerHTML=html+`<p class="empty">Nada aqui. <button type="button" class="linkBtn" data-plgeral>Voltar à visão geral</button></p>`; return }
   if(aut){ // ---- visão do parlamentar ----
     const tAll=plFiltra(j,{autor:c.autor}).reduce((a,e)=>a+e[10],0), A=plSoma(c.area?plFiltra(j,{autor:c.autor}):E,e=>e.A);
+    if(plTipoAut(j,c.autor)==="ind"){ const iv=plFiltra(j,{autor:c.autor}).reduce((a,e)=>a+e[10],0), sen=iv>PL_TETO.dep*1.02, tt=sen?PL_TETO.sen:PL_TETO.dep;
+      html+=`<section class="plSec plCota"><div><b>Cota individual 2027</b><small>${fmtR(iv)} indicados de ${fmtR(tt)} (${sen?"teto de senador":"teto de deputado"})</small></div><div class="pcB"><i style="width:${Math.min(100,iv/tt*100).toFixed(1)}%"></i></div></section>` }
     html+=`<section class="plSec"><h4>Para quais áreas ele pediu</h4><div class="plDon">${plRosca(A,c.area?tAll:tot)}
       ${plBarras(A,{cor:plCorArea,ico:a=>`<i class="pqDot" style="background:${plCorArea(a)}"></i>`,sub:(a,x)=>`${x.n} emenda${x.n===1?"":"s"} · ${Math.round(x.v/(c.area?tAll:tot)*100)}% do total dele`,attr:a=>`data-plir='${esc(JSON.stringify({autor:c.autor,area:c.area===a?"":a}))}' ${c.area===a?'aria-pressed="true"':""}`})}</div>
       ${c.area?`<p class="plNota">${esc(c.area)}: <b>${fmtR(tot)}</b> de ${fmtR(tAll)} que ele pediu no total. Toque de novo na área para ver tudo.</p>`:`<p class="plNota">Toque numa área para ver só as emendas dela.</p>`}</section>
@@ -3933,6 +3953,7 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
   // ---- visões gerais (todas, área, estado, cidade) ----
   const abas=[]; if(!c.area) abas.push(["area","Por área"]); abas.push(["parl","Parlamentares"]); if(!c.cid) abas.push(["mapa","Mapa"]); if(!c.cid) abas.push(["dest","Destinos"]);
   const tab=abas.some(a=>a[0]===c.tab)?c.tab:abas[0][0];
+  if(!c.area&&!c.uf&&!c.cid) html+=plCabe(j);
   html+=`<div class="plAbas" role="tablist">${abas.map(([k,t])=>`<button type="button" role="tab" aria-selected="${k===tab}" data-plaba="${k}">${t}</button>`).join("")}</div>`;
   if(tab==="area") html+=`<section class="plSec">${plBarras(plSoma(E,e=>e.A),{lim:Math.max(8,lim-7),cor:plCorArea,ico:a=>`<i class="pqDot" style="background:${plCorArea(a)}"></i>`,sub:(a,x)=>`${x.n} emendas · ${new Set(x.E.map(e=>e[1])).size} autores`,attr:a=>`data-plir='${esc(JSON.stringify(Object.assign({},c,{area:a,tab:"parl"})))}'`})}<p class="plNota">Toque numa área para ver quem pediu e para onde.</p></section>`;
   if(tab==="parl"){ const col=P.col==="c", L0=plSoma(E,e=>e[1]), L=L0.filter(([k])=>plColetivo(j,k)===col), nC=L0.length-L0.filter(([k])=>plColetivo(j,k)).length;
