@@ -214,15 +214,15 @@
   "usados": {}
  },
  "programas": {
-  "linhas_lidas": 1261050,
-  "abertos_ou_previstos": 196,
-  "abertos_a_osc": 65
+  "linhas_lidas": 1260999,
+  "abertos_ou_previstos": 215,
+  "abertos_a_osc": 79
  },
  "programa_proposta": {
-  "propostas_ligadas_a_programas_abertos": 26013
+  "propostas_ligadas_a_programas_abertos": 28076
  },
  "proposta": {
-  "propostas_encontradas": 26013
+  "propostas_encontradas": 28076
  },
- "gerado": "2026-12-16T04:21Z"
+ "gerado": "2026-12-16T19:28Z"
 }
