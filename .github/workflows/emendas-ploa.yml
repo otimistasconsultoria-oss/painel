@@ -3,6 +3,11 @@ name: Emendas ao PLOA
 # Roda à mão (Actions > Emendas ao PLOA > Run workflow), todo dia às 7h40 de Brasília e quando o script muda.
 on:
   workflow_dispatch:
+    inputs:
+      diag:
+        description: "Só diagnóstico (1)"
+        required: false
+        default: ""
   push:
     paths:
       - 'scripts/emendas_ploa.py'
@@ -24,6 +29,8 @@ jobs:
           python-version: '3.12'
       - name: Ler as emendas na Câmara e gerar o arquivo
         run: python scripts/emendas_ploa.py
+        env:
+          DIAG: ${{ github.event.inputs.diag }}
       - name: Gravar no repositório (só se mudou)
         run: |
           git config user.name "painel-otimistas-bot"

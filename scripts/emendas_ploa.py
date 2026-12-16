@@ -76,6 +76,14 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     autores, orgaos = lista('autores'), lista('orgaos')
     print('autores: %d · órgãos: %d' % (len(autores), len(orgaos)), file=sys.stderr)
+    if os.environ.get('DIAG'):
+        q = dict(codPL=COD_PL, ano=ANO, numMomento=MOMENTO, agruparPor='nomeAutor', pagina=1, autor=autores[0]['codAutor'])
+        h = pega(BASE + 'emendas-loa__resultado?' + urllib.parse.urlencode(q))
+        print('DIAG len', len(h), 'g-table', h.count('g-table'), 'subhead', h.count('subhead'), 'data-th', h.count('data-th'))
+        for t in ('<table', 'g-table__row', 'subhead', 'Exibindo', 'resultado'):
+            i = h.find(t); print('DIAG', t, i, repr(h[max(0, i - 80):i + 500]) if i >= 0 else '')
+        print('DIAG inicio', repr(h[:1500]))
+        return
     emendas, aut = {}, {}
     def por_autor(a):
         return a, todas({'autor': a['codAutor']})
