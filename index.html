@@ -1338,6 +1338,14 @@ body.vendoComo{padding-top:40px}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .usrX{display:block;font-size:12px;color:var(--muted)}
 </style>
+<style id="v1617">
+/* v16.17 · mapa das emendas ao Orçamento 2027 */
+.plMap{margin:4px 0 14px}.plMapW{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel)}
+.plMapL{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:6px}.plMapL i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.plMapL i.q{background:#4A6BDB;border-radius:2px}.plMapL i.c{background:rgba(227,38,46,.6);border-radius:50%}
+.plMapK{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.plMapK div{background:var(--soft,#EEF3FF);border-radius:10px;padding:8px 10px}.plMapK b{display:block}.plMapK span{font-size:12px;color:var(--mut)}
+.plTop{margin-top:10px;font-size:13px}.plTop summary{cursor:pointer;font-weight:700}.plTop ol{margin:6px 0 0;padding-left:20px;columns:2;column-gap:20px}@media(max-width:560px){.plTop ol{columns:1}}
+</style>
 <style id="v1615">
 /* v16.15 · Emendas ao Orçamento 2027 */
 .plF{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.plF label{min-width:0;display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px;flex:1 1 150px}
@@ -3818,7 +3826,9 @@ st.pl={d:null,carregando:false,erro:"",f:{area:"",orgao:"",uf:"",q:"",autor:""},
 const plArea=e=>PL_AREA[e[2]]||"Outras áreas";
 const plAut=(j,c)=>{const a=(j.autores[c]||[c,"",""]).slice();const m=String(a[0]).match(/^(.*?)\s+-\s+(S\/PARTIDO|[^\/]+?)\s*\/\s*([A-Z]{2})$/);if(m){a[0]=m[1];a[1]=m[2]==="S/PARTIDO"?"":m[2];a[2]=m[3]==="NA"?"":m[3]}
   a[0]=a[0].replace(/^Com\. /,"Comissão de ").replace(/^Comissão de de /,"Comissão de ");return a};
-const plUf=e=>{const m=String(e[5]||"").match(/ - ([A-Z]{2})$/)||String(e[5]||"").match(/^([A-Z]{2})$/);if(m)return m[1];const x=Object.entries(UFS).find(([,n])=>new RegExp("Estado d[eoa] "+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"$","i").test(String(e[5]||"")));return x?x[0].toUpperCase():(/nacional/i.test(e[5])?"BR":"")};
+const PL_UFN={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ceará",DF:"Distrito Federal",ES:"Espírito Santo",GO:"Goiás",MA:"Maranhão",MT:"Mato Grosso",MS:"Mato Grosso do Sul",MG:"Minas Gerais",PA:"Pará",PB:"Paraíba",PR:"Paraná",PE:"Pernambuco",PI:"Piauí",RJ:"Rio de Janeiro",RN:"Rio Grande do Norte",RS:"Rio Grande do Sul",RO:"Rondônia",RR:"Roraima",SC:"Santa Catarina",SP:"São Paulo",SE:"Sergipe",TO:"Tocantins"};
+const plUf=e=>{const L=String(e[5]||"");if(/Distrito Federal/i.test(L))return "DF";const m=L.match(/ - ([A-Z]{2})$/)||L.match(/^([A-Z]{2})$/);if(m)return m[1];
+  const t=nrm(L);const x=Object.entries(PL_UFN).sort((a,b)=>b[1].length-a[1].length).find(([,n])=>t.endsWith("ESTADO DE "+nrm(n))||t.endsWith("ESTADO DO "+nrm(n))||t.endsWith("ESTADO DA "+nrm(n)));return x?x[0]:(/nacional/i.test(L)?"BR":"")};
 async function plCarrega(){ if(st.pl.d) return st.pl.d; if(st.pl.p) return st.pl.p;
   st.pl.p=dfJson("emendas-ploa-2027.json").then(j=>{ j.emendas.forEach(e=>{e.A=plArea(e);e.U=plUf(e);e.N=nrm(e[4]+" "+e[5])}); st.pl.d=j; return j }).finally(()=>{st.pl.p=null}); return st.pl.p }
 function plAutor(j,nome){ const k=kk(nome); if(!k) return null; const L=Object.entries(j.autores);
@@ -3831,8 +3841,10 @@ async function rxPl(R){ const B=$("rxPl"); if(!B) return;
   const ar=Object.entries(g).sort((a,b)=>b[1]-a[1]), mx=ar.length?ar[0][1]:1;
   B.innerHTML=`<div class="k3"><div><b>${fmtR(tot)}</b><span>pedido em ${E.length} emenda${E.length===1?"":"s"}</span></div><div><b>${esc(ar[0]?ar[0][0]:"—")}</b><span>maior área</span></div><div><b>${E.filter(e=>e[2]==="28").length}</b><span>transferências especiais (Pix)</span></div></div>
     <div class="plBar">${ar.slice(0,8).map(([k,v])=>`<button type="button" data-plgo="${esc(cod)}" data-plarea="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${fmtR(v)}</b></button>`).join("")}</div>
+    <div id="rxPlMap"><p class="sub">Carregando o mapa…</p></div>
     <ul class="plE">${E.slice().sort((a,b)=>b[10]-a[10]).slice(0,8).map(plLi).join("")}</ul>
-    <p class="plAviso">Apresentada é o pedido do parlamentar no projeto do Orçamento 2027: ainda pode ser cortada ou mudada até a lei ser aprovada. Não é recurso garantido. <button type="button" class="linkBtn" data-plgo="${esc(cod)}">Ver todas</button></p>` }
+    <p class="plAviso">Apresentada é o pedido do parlamentar no projeto do Orçamento 2027: ainda pode ser cortada ou mudada até a lei ser aprovada. Não é recurso garantido. <button type="button" class="linkBtn" data-plgo="${esc(cod)}">Ver todas</button></p>`;
+  try{ const h=await plMapaHtml(E,{alto:300,raio:11,top:8,semSigla:true}); const M2=$("rxPlMap"); if(M2&&st.rx===R) M2.innerHTML=h }catch(e){ const M2=$("rxPlMap"); if(M2) M2.innerHTML="" } }
 const plLi=e=>`<li><div class="t"><span>${esc(e[4]||"—")}</span><b>${fmtR(e[10])}</b></div><small>${esc([e.A,(st.pl.d&&st.pl.d.orgaos[e[11]])||"",e[5],"emenda "+(PL_RP[e[8]]||"RP "+e[8]),"nº "+e[0]].filter(Boolean).join(" · "))}</small></li>`;
 async function abrePl(){ const B=$("plBody"); if(!B) return; if(!st.pl.d) B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div>`;
   try{ await plCarrega(); st.pl.erro="" }catch(e){ st.pl.erro=e.message } renderPl() }
@@ -3842,7 +3854,7 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
   const tot=E.reduce((a,e)=>a+e[10],0), porA={}; E.forEach(e=>{(porA[e[1]]=porA[e[1]]||[]).push(e)});
   const aut=Object.entries(porA).map(([c,L])=>[c,L,L.reduce((a,e)=>a+e[10],0)]).sort((a,b)=>b[2]-a[2]);
   const areas=[...new Set(j.emendas.map(e=>e.A))].sort((a,b)=>a.localeCompare(b,"pt")), orgs=Object.entries(j.orgaos).sort((a,b)=>a[1].localeCompare(b[1],"pt"));
-  const ufs=Object.entries(UFS).sort((a,b)=>a[1].localeCompare(b[1],"pt")), opt=(v,t,sel)=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`;
+  const ufs=Object.entries(PL_UFN).sort((a,b)=>a[1].localeCompare(b[1],"pt")), opt=(v,t,sel)=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(t)}</option>`;
   const ger=String(j.gerado||"").slice(0,10).split("-").reverse().join("/");
   B.innerHTML=`<p class="sub" style="margin:0">Fonte: pesquisa de emendas da Câmara dos Deputados, etapa “emendas apresentadas”. Atualizada em ${esc(ger)}. Apresentada é pedido: pode ser cortada ou mudada até a lei ser aprovada e <b>não é recurso garantido</b>.</p>
     <div class="plF"><label>Área<select data-plf="area">${opt("","Todas")}${areas.map(a=>opt(a,a,f.area)).join("")}</select></label>
@@ -3851,10 +3863,32 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
       <label>Cidade, instituição ou ação<input data-plf="q" value="${esc(f.q)}" placeholder="Ex.: Santa Casa, Coromandel, hospital"></label></div>
     ${f.autor?`<p class="sub">Só ${esc(plAut(j,f.autor)[0])} · <button type="button" class="linkBtn" data-plautor="">ver todos</button></p>`:""}
     <div class="plK"><div><b>${E.length.toLocaleString("pt-BR")}</b><span>emendas</span></div><div><b>${fmtR(tot)}</b><span>pedido no total</span></div><div><b>${aut.length}</b><span>autores (parlamentares, bancadas, comissões)</span></div></div>
+    <div class="plMap" id="plMap" data-n="${E.length}"><p class="sub">Carregando o mapa…</p></div>
     <div class="plA">${aut.slice(0,P.lim).map(([c,L,v])=>{const a=plAut(j,c);return `<details ${aut.length===1?"open":""}><summary><span class="n"><b>${esc(a[0])}</b><small>${esc([[a[1],a[2]].filter(Boolean).join("/"),L.length+" emenda"+(L.length===1?"":"s")].filter(Boolean).join(" · "))}</small></span><span class="v">${fmtR(v)}</span></summary>
       <ul class="plE">${L.slice().sort((x,y)=>y[10]-x[10]).slice(0,30).map(plLi).join("")}${L.length>30?`<li><small>e mais ${L.length-30}. Use os filtros para afinar.</small></li>`:""}</ul>
       <p class="plAviso"><button type="button" class="linkBtn" data-dos="${esc(a[0])}" data-dosnm="${esc(a[0])}" data-dosuf="${esc(a[2])}">Abrir o Raio-X</button></p></details>`}).join("")}</div>
-    ${aut.length>P.lim?`<button type="button" class="btn ghost sm" data-plmais style="margin-top:10px">Mostrar mais ${Math.min(20,aut.length-P.lim)} de ${aut.length-P.lim}</button>`:""}${!aut.length?`<p class="empty">Nada com esses filtros.</p>`:""}` }
+    ${(setTimeout(()=>plMapaDesenha(E),0),"")}${aut.length>P.lim?`<button type="button" class="btn ghost sm" data-plmais style="margin-top:10px">Mostrar mais ${Math.min(20,aut.length-P.lim)} de ${aut.length-P.lim}</button>`:""}${!aut.length?`<p class="empty">Nada com esses filtros.</p>`:""}` }
+// v16.17: mapa das emendas apresentadas (cor do estado = valor pedido para o estado e suas cidades; ponto = cidade)
+const plCid=e=>{const m=String(e[5]||"").match(/^.*[Mm]unic[ií]pio de (.+?) - ([A-Z]{2})$/);return m?m[1]+"|"+m[2]:""};
+async function plMapaHtml(E,o){ o=o||{}; const j=st.pl.d, M=await malhaBR(), uf={}, cid={}; let nac=0,nn=0,sem=0;
+  E.forEach(e=>{ const u=e.U; if(u==="BR"){nac+=e[10];nn++} else if(u) uf[u]=(uf[u]||0)+e[10]; else sem+=e[10];
+    const c=plCid(e); if(c&&j.coords&&j.coords[c]){const x=cid[c]||(cid[c]={v:0,n:0,a:{}});x.v+=e[10];x.n++;x.a[e.A]=(x.a[e.A]||0)+e[10]} });
+  const mx=Math.max(1,...Object.values(uf)), mc=Math.max(1,...Object.values(cid).map(x=>x.v));
+  const cor=v=>!v?"#EEF1F7":["#D6E1FF","#A9BEFF","#7896F2","#4A6BDB","#1F3FA0"][Math.min(4,Math.floor(Math.sqrt(v/mx)*4.999))];
+  const sel=o.sel||"", pts=Object.entries(cid).sort((a,b)=>b[1].v-a[1].v);
+  const svg=`<svg viewBox="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa do Brasil com as emendas apresentadas ao Orçamento 2027" style="width:100%;max-height:${o.alto||480}px">
+    ${M.feats.map(f=>`<path d="${f.d}" fill="${cor(uf[f.uf]||0)}" stroke="${f.uf===sel?"#E3262E":"#fff"}" stroke-width="${f.uf===sel?2.4:1}" ${o.clic?`data-plmuf="${f.uf}" style="cursor:pointer"`:""}><title>${f.uf}: ${fmtR(uf[f.uf]||0)} pedido para o estado e suas cidades</title></path>`).join("")}
+    ${M.feats.map(f=>uf[f.uf]&&!o.semSigla?`<text x="${f.cx.toFixed(0)}" y="${f.cy.toFixed(0)}" text-anchor="middle" font-size="10" font-weight="700" fill="${Math.sqrt((uf[f.uf]||0)/mx)>.6?"#fff":"#0F1E45"}" pointer-events="none">${f.uf}</text>`:"").join("")}
+    ${pts.slice().reverse().map(([c,x])=>{const [la,lo]=j.coords[c],[px,py]=M.proj(lo,la),r=2.2+Math.sqrt(x.v/mc)*(o.raio||13),[nm,u]=c.split("|"),ar=Object.entries(x.a).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+" "+fmtR(v)).join(", ");
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(227,38,46,.55)" stroke="#fff" stroke-width=".8" ${o.clic?`data-plmcid="${esc(nm)}" style="cursor:pointer"`:""}><title>${esc(nm)}/${u}: ${fmtR(x.v)} em ${x.n} emenda${x.n===1?"":"s"} (${esc(ar)})</title></circle>`}).join("")}</svg>`;
+  const tot=Object.values(uf).reduce((a,b)=>a+b,0);
+  return `<div class="plMapW">${svg}<div class="plMapL"><span><i class="q"></i>Cor do estado: valor pedido para o estado e as cidades dele</span><span><i class="c"></i>Ponto: cidade citada na emenda (tamanho = valor)</span></div>
+    <div class="plMapK"><div><b>${fmtR(tot)}</b><span>com destino em estado ou cidade</span></div><div><b>${pts.length}</b><span>cidades citadas</span></div>${nn?`<div><b>${fmtR(nac)}</b><span>nacional, sem local (${nn})</span></div>`:""}${sem?`<div><b>${fmtR(sem)}</b><span>região ou exterior</span></div>`:""}</div>
+    ${pts.length?`<details class="plTop"><summary>Cidades com mais valor pedido</summary><ol>${pts.slice(0,o.top||12).map(([c,x])=>{const [nm,u]=c.split("|");return `<li>${o.clic?`<button type="button" class="linkBtn" data-plmcid="${esc(nm)}">${esc(nm)}/${u}</button>`:`${esc(nm)}/${u}`} · <b>${fmtR(x.v)}</b> <small>(${x.n})</small></li>`}).join("")}</ol></details>`:""}</div>` }
+async function plMapaDesenha(E){ const B=$("plMap"); if(!B) return; const n=B.dataset.n;
+  try{ const h=await plMapaHtml(E,{sel:st.pl.f.uf,clic:true}); const B2=$("plMap"); if(B2&&B2.dataset.n===n) B2.innerHTML=h }catch(e){ const B2=$("plMap"); if(B2) B2.innerHTML=`<p class="sub">Não consegui carregar o mapa do IBGE agora. A lista abaixo continua valendo.</p>` } }
+document.addEventListener("click",e=>{ const u=e.target.closest("[data-plmuf]"); if(u){ st.pl.f.uf=st.pl.f.uf===u.dataset.plmuf?"":u.dataset.plmuf; st.pl.lim=20; renderPl(); return }
+  const c=e.target.closest("[data-plmcid]"); if(c){ st.pl.f.q=c.dataset.plmcid; st.pl.lim=20; renderPl(); return } });
 document.addEventListener("change",e=>{const s=e.target.closest("select[data-plf]");if(!s)return;st.pl.f[s.dataset.plf]=s.value;st.pl.lim=20;renderPl()});
 document.addEventListener("input",e=>{const s=e.target.closest("input[data-plf]");if(!s)return;clearTimeout(st.pl.t);st.pl.t=setTimeout(()=>{st.pl.f.q=s.value;st.pl.lim=20;renderPl();const n=document.querySelector('input[data-plf="q"]');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},350)});
 document.addEventListener("click",e=>{ if(e.target.closest("[data-plmais]")){st.pl.lim+=20;renderPl();return}
@@ -4755,7 +4789,7 @@ async function malhaBR(){
   const kx=Math.cos((y0+y1)/2*Math.PI/180), W=600, sc=W/((x1-x0)*kx), H=(y1-y0)*sc;
   const feats=g.features.map(f=>{let cx=0,cy=0,n=0; const d=rings(f.geometry).map(r=>"M"+r.map(([x,y])=>{const px=(x-x0)*kx*sc,py=(y1-y)*sc;cx+=px;cy+=py;n++;return `${px.toFixed(1)} ${py.toFixed(1)}`}).join("L")+"Z").join("");
     return {uf:cod2uf[String(f.properties.codarea)]||"",d,cx:cx/n,cy:cy/n}});
-  return st.malhaBR={W,H,feats};
+  return st.malhaBR={W,H,feats,proj:(lon,lat)=>[(lon-x0)*kx*sc,(y1-lat)*sc]};   // v16.17: projeção para pôr cidades no mapa
 }
 async function opMapa(ab,serve){
   const R=$("opRes"); R.innerHTML=`<p class="sub">Carregando o mapa do IBGE…</p>`;

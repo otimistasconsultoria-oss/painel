@@ -121,7 +121,30 @@ def main():
     sem = sum(1 for e in emendas.values() if not e[11])
     if sem:
         AVISOS.append('%d emendas sem órgão identificado.' % sem)
-    out = {'gerado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'ano': ANO, 'etapa': 'Emendas apresentadas',
+    coords = {}
+    try:   # posição das cidades para o mapa (lista pública de municípios com latitude e longitude, código IBGE)
+        import csv, io, unicodedata
+        nk = lambda t: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFKD', t.lower()).encode('ascii', 'ignore').decode())
+        raw = 'https://raw.githubusercontent.com/kelvins/municipios-brasileiros/main/csv/'
+        ufs = {r['codigo_uf']: r['uf'] for r in csv.DictReader(io.StringIO(pega(raw + 'estados.csv').lstrip('\ufeff')))}
+        pos = {}
+        for r in csv.DictReader(io.StringIO(pega(raw + 'municipios.csv').lstrip('\ufeff'))):
+            pos[nk(r['nome']) + '|' + ufs.get(r['codigo_uf'], '')] = [round(float(r['latitude']), 3), round(float(r['longitude']), 3)]
+        falta = set()
+        for e in emendas.values():
+            m = re.match(r'^.*[Mm]unic[ií]pio de (.+?) - ([A-Z]{2})$', e[5])
+            if not m:
+                continue
+            k = nk(m.group(1)) + '|' + m.group(2)
+            if k in pos:
+                coords[m.group(1) + '|' + m.group(2)] = pos[k]
+            else:
+                falta.add(m.group(1) + '/' + m.group(2))
+        if falta:
+            AVISOS.append('%d cidades sem posição no mapa: %s' % (len(falta), ', '.join(sorted(falta)[:15])))
+    except Exception as ex:  # noqa
+        AVISOS.append('Mapa: não consegui ler a lista de municípios (%s).' % ex)
+    out = {'coords': coords, 'gerado': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'ano': ANO, 'etapa': 'Emendas apresentadas',
            'fonte': 'Câmara dos Deputados · pesquisa de emendas à LOA', 'avisos': AVISOS,
            'campos': ['numero', 'autor', 'funcao', 'funcional', 'acao', 'localidade', 'gnd', 'modalidade', 'rp', 'fonte', 'valor', 'orgao'],
            'autores': aut, 'orgaos': {o['codOrgao']: o['nomOrgao'] for o in orgaos}, 'emendas': sorted(emendas.values(), key=lambda e: e[0])}
