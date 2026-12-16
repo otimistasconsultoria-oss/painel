@@ -1338,6 +1338,21 @@ body.vendoComo{padding-top:40px}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .usrX{display:block;font-size:12px;color:var(--muted)}
 </style>
+<style id="v1614">
+/* v16.14 · Acesso de demonstração e proteção de tela */
+.demoBar{position:fixed;left:0;right:0;top:0;z-index:1240;background:#0F1E45;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;text-align:center}
+.demoBar[hidden]{display:none}.demoBar b{color:#9CC0FF}
+body.ehDemo{padding-top:34px}
+body.ehDemo .sbGest,body.ehDemo [data-optab="cl"],body.ehDemo [data-view="est"],body.ehDemo [data-view="sem"],body.ehDemo [data-view="gab"],body.ehDemo #rvFab,body.ehDemo #iniCfg,body.ehDemo .soEquipe{display:none!important}
+body.protegido .wrap,body.protegido .sb,body.protegido .ptl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.protegido input,body.protegido textarea,body.protegido select,body.protegido [contenteditable]{-webkit-user-select:text;user-select:text}
+body.protegido img{-webkit-user-drag:none;pointer-events:auto}
+.veuProt{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;background:rgba(15,30,69,.55);color:#fff;font:600 16px/1.4 system-ui,sans-serif;text-align:center;padding:24px}
+body.veu .veuProt{display:flex}
+body.veu .wrap,body.veu .sb,body.veu .ptl,body.veu .modal{filter:blur(22px)}
+@media print{body.protegido *{visibility:hidden!important}body.protegido .veuProt{display:flex!important;visibility:visible!important;background:#fff;color:#0F1E45}}
+.usrX.dm{color:#55627D}.usrX.dm.venc{color:#E3262E;font-weight:700}
+</style>
 <style id="v1613">
 /* v16.13 · Registrar visita e Mural do cliente */
 .rouVitG{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:10px}
@@ -1424,6 +1439,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
  </div>
  </div>
 </div>
+<div class="demoBar" id="demoBar" hidden role="status"></div><div class="veuProt" id="veuProt" aria-hidden="true">Conteúdo protegido. Volte para esta janela para continuar.</div>
 <div class="vcBar" id="vcBar" hidden role="status"><span id="vcTxt"></span><button type="button" id="vcVolta">Voltar para minha conta</button></div>
 <div class="wm" id="wm" hidden aria-hidden="true"></div>
 <div class="conta" id="conta" hidden role="dialog" aria-modal="true" aria-labelledby="contaNome"><div class="contaP" id="contaP"></div></div>
@@ -1458,7 +1474,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <button data-view="vt">Votos por cidade<small>Onde cada candidato foi votado</small></button>
     <button data-view="pt">Partidos e bancadas<small>Quem fica e quem chega em 2027</small></button>
     <button data-view="est">Estaduais dos clientes<small>Deputados estaduais eleitos e mais votados nas cidades da carteira</small></button></div>
-  <div class="sbGrp"><p class="sbG">Gestão</p>
+  <div class="sbGrp sbGest"><p class="sbG">Gestão</p>
     <button data-view="cli">Clientes<small>Cadastro e portal de cada instituição</small></button>
     <button data-view="usr" class="soAdmin">Acessos<small>Quem entra no painel e no portal</small></button>
     <button data-view="con">Motor de dados<small>Cargas automáticas e conexão</small></button>
@@ -1474,7 +1490,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <div id="pCapt">
     <section id="iniCard" class="ini">
       <p class="iniData" id="iniData"></p>
-      <h1 class="iniOi" id="iniOi">Bom dia, Phelipe.</h1>
+      <h1 class="iniOi" id="iniOi">Olá.</h1>
       <p class="iniProx" id="iniProx" aria-live="polite"></p>
       <div class="iniNums" id="iniNums"></div>
       <div class="iniSemH"><h3 class="iniH">Esta semana</h3><div class="iniSemF" id="iniSemF" role="group" aria-label="Filtrar a semana"></div></div>
@@ -2628,7 +2644,7 @@ document.addEventListener("input",e=>{if(e.target.id==="notaTxt") store.set(e.ta
 // Cada pessoa entra com o próprio e-mail e senha. O motor confere a sessão em toda consulta (LOGIN_OBRIGATORIO = SIM na Config).
 let EU=null, lgnEspera=null;
 const tok=()=>store.get("otm-tok")||"";
-const primeiroNome=()=>EU&&EU.nome?String(EU.nome).trim().split(/\s+/)[0]:"Phelipe";
+const primeiroNome=()=>EU&&EU.nome?String(EU.nome).trim().split(/\s+/)[0]:"";   // v16.14: sem nome fixo para quem não entrou
 async function postAcesso(body){const r=await fetch(apiBase(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
   const j=await r.json(); if(j.erro) throw new Error(j.erro==="ação inválida"?"O motor está desatualizado. Atualize o código do Apps Script (v14.7).":j.erro); return j}
 async function perguntaEu(){const u=apiBase(); const r=await fetch(u+(u.includes("?")?"&":"?")+new URLSearchParams({acao:"eu",t:tok()})); const j=await r.json(); if(j&&j.contato) CONTATO=j.contato; return j}
@@ -2714,12 +2730,32 @@ function aparelho(){const u=navigator.userAgent;const so=/iPhone/.test(u)?"iPhon
   const nv=/Edg\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"navegador";return so+" · "+nv}
 function contaExtras(){
   try{rvFab()}catch(e){}
+  try{protecao()}catch(e){}
   const vc=!!(EU&&EU.verComo); document.body.classList.toggle("vendoComo",vc); $("vcBar").hidden=!vc;
   if(vc) $("vcTxt").textContent=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}) · só leitura`;
   const wm=$("wm"); if(EU&&(EU.perfil!=="admin"||vc)){ const tx=`${EU.nome||""} · ${EU.email} · ${new Date().toLocaleDateString("pt-BR")}`.replace(/[<&>"']/g,"");
     const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='420' height='220'><text x='10' y='120' transform='rotate(-22 210 110)' font-family='Arial' font-size='15' fill='%230F1E45'>${encodeURIComponent(tx)}</text></svg>`;
     wm.style.backgroundImage=`url("data:image/svg+xml;utf8,${svg}")`; wm.hidden=false } else wm.hidden=true;
 }
+// v16.14: acesso de demonstração (faixa com o prazo) e proteção de tela para quem não é da equipe
+function protecao(){
+  const dm=!!(EU&&EU.perfil==="demo"), prot=!!(EU&&(/^(demo|consulta|cliente)$/.test(EU.perfil)||EU.verComo));
+  document.body.classList.toggle("ehDemo",dm); document.body.classList.toggle("protegido",prot);
+  const b=$("demoBar"); if(b){ b.hidden=!dm||!!EU.verComo; if(dm){ const f=EU.expira?new Date(EU.expira):null;
+    b.innerHTML=`Acesso de demonstração · só dados públicos${f?` · termina em <b>${f.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} às ${f.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</b>`:""}`;
+    if(f&&!protecao.t){ const ms=f-Date.now(); if(ms>0&&ms<2147e6) protecao.t=setTimeout(()=>sessaoCaiu(),ms+3000) } } }
+}
+(function(){ const on=()=>document.body.classList.contains("protegido"), campo=t=>t&&t.closest&&t.closest("input,textarea,select,[contenteditable]");
+  const veu=v=>{ if(on()) document.body.classList.toggle("veu",v) };
+  window.addEventListener("blur",()=>veu(true)); window.addEventListener("focus",()=>veu(false));
+  document.addEventListener("visibilitychange",()=>veu(document.hidden));
+  ["copy","cut","contextmenu","dragstart","selectstart"].forEach(ev=>document.addEventListener(ev,e=>{ if(on()&&!campo(e.target)){ e.preventDefault(); if(ev==="copy"||ev==="cut") aviso("Copiar está desativado neste acesso.") } }));
+  document.addEventListener("keydown",e=>{ if(!on()) return; const k=String(e.key||"").toLowerCase();
+    const print=k==="printscreen"||(e.metaKey&&e.shiftKey&&/^[345s]$/.test(k))||(e.ctrlKey&&e.shiftKey&&k==="s");
+    if(print){ veu(true); setTimeout(()=>veu(false),1500); try{navigator.clipboard.writeText("Conteúdo protegido · Otimistas")}catch(x){} }
+    if((e.ctrlKey||e.metaKey)&&/^[psu]$/.test(k)&&!e.shiftKey){ e.preventDefault(); aviso("Imprimir e salvar a página estão desativados neste acesso.") } });
+  document.addEventListener("keyup",e=>{ if(on()&&String(e.key||"").toLowerCase()==="printscreen"){ try{navigator.clipboard.writeText("Conteúdo protegido · Otimistas")}catch(x){} } });
+})();
 async function voltaMinhaConta(){ const adm=store.get("otm-tok-adm"); try{await postAcesso({acao:"voltarConta",t:tok()})}catch(e){}
   try{localStorage.removeItem("otm-tok-adm")}catch(e){} apiCacheLimpa(); store.set("otm-tok",adm||""); store.set("otm-perfil",adm?"admin":""); location.href=location.pathname }
 $("vcVolta").addEventListener("click",voltaMinhaConta);
@@ -2804,7 +2840,7 @@ function pedeTermos(){ return new Promise(r=>{TERMOS_RES=r; mostraTermos(true)})
 // ======== v16.13 · Registrar visita e Mural do cliente ========
 const RV_TIPOS=["Visita","Ofício entregue","Reunião","Ligação","Evento","Pendência"];
 let RV={fotos:[],tipo:"Visita",rec:null};
-function rvPode(){return !!(EU&&EU.perfil&&EU.perfil!=="cliente"&&!EU.verComo&&!CLI_MODO)}
+function rvPode(){return !!(EU&&EU.perfil&&!/^(cliente|demo)$/.test(EU.perfil)&&!EU.verComo&&!CLI_MODO)}
 function rvFab(){let b=$("rvFab"); if(!b){b=document.createElement("button");b.id="rvFab";b.type="button";b.className="rvFab";
   b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Registrar visita`;
   b.addEventListener("click",()=>abreRv());document.body.appendChild(b)} b.hidden=!rvPode()}
@@ -3064,15 +3100,16 @@ function desenhaUsr(){
   const perfOpts=(sel,cli)=>Object.entries(D.perfis||{}).filter(([k])=>k!=="cliente"||cli).map(([k,v])=>`<option value="${k}" ${k===sel?"selected":""}>${esc(v)}</option>`).join("");
   const linha=u=>{ const acts=u.voce?`<span class="pill">você</span>`:u.status==="pendente"
       ?`<select class="usrSel" data-uperf="${esc(u.email)}" aria-label="Perfil">${perfOpts(u.perfil&&u.perfil!=="cliente"?u.perfil:"equipe",u.perfil==="cliente")}</select><button class="btn sm" data-uop="aprovar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Aprovar</button><button class="btn ghost sm" data-uop="recusar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Recusar</button>`
-      :`${u.status==="ativo"?`<button class="btn sm" data-vercomo="${esc(u.email)}" data-unm="${esc(u.nome)}">Ver como</button>`:""}${u.status==="ativo"&&u.perfil!=="cliente"?`<select class="usrSel" data-uperf="${esc(u.email)}" data-uatual="${esc(u.perfil)}" aria-label="Perfil de ${esc(u.nome)}">${perfOpts(u.perfil,false)}</select>`:""}${u.status==="ativo"?`<button class="btn ghost sm" data-uop="bloquear" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Bloquear</button>`:`<button class="btn ghost sm" data-uop="reativar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Reativar</button>`}`;
-    return `<li><span class="usrAv">${esc(ptlIni(u.nome||u.email))}</span><div><b>${esc(u.nome||u.email)}</b><span>${esc(u.email)} · ${esc(u.perfilNome)} · <em class="usrSt ${esc(u.status)}">${esc(USR_ST[u.status]||u.status)}</em>${u.clientes?` · ${esc(u.clientes)}`:""}</span><span>${u.ultimo?`último acesso ${esc(u.ultimo)}`:"ainda não entrou"}${u.criado?` · desde ${esc(u.criado)}`:""}</span>${u.sessoes!=null&&u.status==="ativo"?`<span class="usrX">${u.sessoes?`${u.sessoes} aparelho${u.sessoes>1?"s":""} conectado${u.sessoes>1?"s":""}${u.aparelhos&&u.aparelhos.length?` (${esc(u.aparelhos.join(", "))})`:""}`:"nenhum aparelho conectado"}${u.sessoes>=4?" · muitos aparelhos: pode ser login compartilhado":""} · ${u.termos?`termos aceitos (${esc(u.termos)})`:"termos ainda não aceitos"}</span>`:""}</div>
+      :`${u.status==="ativo"?`<button class="btn sm" data-vercomo="${esc(u.email)}" data-unm="${esc(u.nome)}">Ver como</button>`:""}${u.status==="ativo"&&u.perfil!=="cliente"?`<select class="usrSel" data-uperf="${esc(u.email)}" data-uatual="${esc(u.perfil)}" aria-label="Perfil de ${esc(u.nome)}">${perfOpts(u.perfil,false)}</select>`:""}${u.perfil==="demo"&&u.status==="ativo"?`<button class="btn ghost sm" data-uop="reativar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Novo prazo</button>`:""}${u.status==="ativo"?`<button class="btn ghost sm" data-uop="bloquear" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">${u.perfil==="demo"?"Encerrar agora":"Bloquear"}</button>`:`<button class="btn ghost sm" data-uop="reativar" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}">Reativar</button>`}`;
+    return `<li><span class="usrAv">${esc(ptlIni(u.nome||u.email))}</span><div><b>${esc(u.nome||u.email)}</b><span>${esc(u.email)} · ${esc(u.perfilNome)} · <em class="usrSt ${esc(u.status)}">${esc(USR_ST[u.status]||u.status)}</em>${u.clientes?` · ${esc(u.clientes)}`:""}</span><span>${u.ultimo?`último acesso ${esc(u.ultimo)}`:"ainda não entrou"}${u.criado?` · desde ${esc(u.criado)}`:""}</span>${u.perfil==="demo"&&u.status==="ativo"?`<span class="usrX dm${u.venceu?" venc":""}">${u.venceu?`demonstração encerrada${u.expira?` em ${esc(u.expira)}`:""}`:`demonstração até ${esc(u.expira||"—")}`}</span>`:""}${u.sessoes!=null&&u.status==="ativo"?`<span class="usrX">${u.sessoes?`${u.sessoes} aparelho${u.sessoes>1?"s":""} conectado${u.sessoes>1?"s":""}${u.aparelhos&&u.aparelhos.length?` (${esc(u.aparelhos.join(", "))})`:""}`:"nenhum aparelho conectado"}${u.sessoes>=4?" · muitos aparelhos: pode ser login compartilhado":""} · ${u.termos?`termos aceitos (${esc(u.termos)})`:"termos ainda não aceitos"}</span>`:""}</div>
       <span class="usrB">${acts}${u.voce?"":`<button class="btn ghost sm danger" data-uop="excluir" data-uem="${esc(u.email)}" data-unm="${esc(u.nome)}" aria-label="Excluir ${esc(u.nome)} da base">Excluir</button>`}</span></li>`};
   const grp=(tit,sub,arr)=>arr.length?`<h3 class="usrH">${tit} <small>${arr.length}</small></h3>${sub?`<p class="sub" style="margin:0 0 6px">${sub}</p>`:""}<ul class="usrL">${arr.map(linha).join("")}</ul>`:"";
-  const pend=L.filter(u=>u.status==="pendente"), eq=L.filter(u=>u.status==="ativo"&&u.perfil!=="cliente"), cl=L.filter(u=>u.status==="ativo"&&u.perfil==="cliente"), fora=L.filter(u=>!/^(ativo|pendente)$/.test(u.status));
+  const pend=L.filter(u=>u.status==="pendente"), eq=L.filter(u=>u.status==="ativo"&&u.perfil!=="cliente"&&u.perfil!=="demo"), dmo=L.filter(u=>u.status==="ativo"&&u.perfil==="demo"),
+    adm=eq.filter(u=>u.perfil==="admin"), eqp=eq.filter(u=>u.perfil==="equipe"), cons=eq.filter(u=>u.perfil!=="admin"&&u.perfil!=="equipe"), cl=L.filter(u=>u.status==="ativo"&&u.perfil==="cliente"), fora=L.filter(u=>!/^(ativo|pendente)$/.test(u.status));
   const cv=D.convites||[];
-  B.innerHTML=`<div class="usrK"><div><b>${eq.length}</b><span>equipe ativa</span></div><div><b>${cl.length}</b><span>clientes no portal</span></div><div class="${pend.length?"al":""}"><b>${pend.length}</b><span>aguardando aprovação</span></div><div><b>${cv.length}</b><span>convites não usados</span></div></div>`+
+  B.innerHTML=`<div class="usrK"><div><b>${eq.length}</b><span>equipe ativa</span></div><div><b>${dmo.length}</b><span>em demonstração</span></div><div><b>${cl.length}</b><span>clientes no portal</span></div><div class="${pend.length?"al":""}"><b>${pend.length}</b><span>aguardando aprovação</span></div><div><b>${cv.length}</b><span>convites não usados</span></div></div>`+
     (L.length?"":`<p class="empty">Nenhum acesso ainda.</p>`)+
-    grp("Aguardando aprovação","Escolha o perfil e aprove aqui mesmo, sem depender do e-mail.",pend)+grp("Equipe Otimistas","",eq)+grp("Clientes no portal","Cada um vê só o portal da própria instituição e os dados públicos.",cl)+grp("Bloqueados e recusados","Excluir apaga a pessoa da aba Usuários. Para voltar, ela precisa de convite novo.",fora)+
+    grp("Aguardando aprovação","Escolha o perfil e aprove aqui mesmo, sem depender do e-mail.",pend)+grp("Administradores","Veem e mudam tudo, inclusive os acessos.",adm)+grp("Equipe Otimistas","Consultam tudo da carteira, registram visitas e geram rascunhos.",eqp)+grp("Só consulta","Leem os dados públicos e cadastram os próprios clientes; não veem a carteira da Otimistas.",cons)+grp("Demonstrações","Só dados públicos, sem nenhum cliente, com prazo. \"Novo prazo\" renova; \"Encerrar agora\" derruba na hora.",dmo)+grp("Clientes no portal","Cada um vê só o portal da própria instituição e os dados públicos.",cl)+grp("Bloqueados e recusados","Excluir apaga a pessoa da aba Usuários. Para voltar, ela precisa de convite novo.",fora)+
     (cv.length?`<h3 class="usrH">Convites do portal não usados <small>${cv.length}</small></h3><ul class="usrL">${cv.map(c=>`<li><span class="usrAv">✉</span><div><b>${esc(c.cliente)}</b><span>código ${esc(c.codigo)}${c.criado?` · gerado em ${esc(c.criado)}`:""}</span></div><span class="usrB"><button class="btn ghost sm danger" data-ucancel="${esc(c.codigo)}">Cancelar convite</button></span></li>`).join("")}</ul>`:"")+
     `<p class="sub" style="margin-top:12px">Bloquear e excluir derrubam a sessão da pessoa na hora. Ninguém consegue bloquear, excluir ou mudar o próprio acesso.</p>`;
 }
@@ -3899,7 +3936,7 @@ $("dosCidPop").addEventListener("mousedown",e=>{const o=e.target.closest("[data-
 // ===== INÍCIO =====
 function renderInicio(){
   const S=st.status||{}, h=new Date().getHours();
-  $("iniOi").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+", "+primeiroNome()+".";
+  $("iniOi").textContent=(h<12?"Bom dia":h<18?"Boa tarde":"Boa noite")+(primeiroNome()?", "+primeiroNome():"")+".";
   const dt=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}); $("iniData").textContent=dt[0].toUpperCase()+dt.slice(1);
   const nCli=S.clientes||getCli().length, nCid=S.cidadesClientes||nCli;
   // situação do sistema (v16.6: recolhida e só para quem administra)

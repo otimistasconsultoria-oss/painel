@@ -38,9 +38,9 @@ def limpa(s):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', s or ''))).strip()
 
 
-RX_SUB = re.compile(r'<tr class="table__subhead">\s*<th[^>]*>(.*?)</th>', re.S)
-RX_ROW = re.compile(r'<tr class="g-table__row">(.*?)</tr>', re.S)
-RX_TD = re.compile(r'<td[^>]*data-th="([^"]+)"[^>]*>(.*?)</td>', re.S)
+RX_SUB = re.compile(r"<tr class=[\'\"]table__subhead[\'\"]>\s*<th[^>]*>(.*?)</th>", re.S)   # a Câmara usa aspas simples nos atributos
+RX_ROW = re.compile(r"<tr class=[\'\"]g-table__row[\'\"]>(.*?)</tr>", re.S)
+RX_TD = re.compile(r"<td[^>]*data-th=[\'\"]([^\'\"]+)[\'\"][^>]*>(.*?)</td>", re.S)
 RX_TOT = re.compile(r'Exibindo resultados de\s*(\d+)\s*a\s*(\d+)\s*de\s*(\d+)', re.S)
 
 
