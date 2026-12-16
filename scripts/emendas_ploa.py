@@ -41,6 +41,8 @@ def limpa(s):
 RX_SUB = re.compile(r"<tr class=[\'\"]table__subhead[\'\"]>\s*<th[^>]*>(.*?)</th>", re.S)   # a Câmara usa aspas simples nos atributos
 RX_ROW = re.compile(r"<tr class=[\'\"]g-table__row[\'\"]>(.*?)</tr>", re.S)
 RX_TD = re.compile(r"<td[^>]*data-th=[\'\"]([^\'\"]+)[\'\"][^>]*>(.*?)</td>", re.S)
+RX_FUNC = re.compile(r'^\d{2}\.\d{3}\.\d{4}\.\w{4}\.\w{4}$')
+RX_LOCAL = re.compile(r'^(N[oa]s? |Nacional|Exterior|Em )')
 RX_TOT = re.compile(r'Exibindo resultados de\s*(\d+)\s*a\s*(\d+)\s*de\s*(\d+)', re.S)
 
 
@@ -94,9 +96,10 @@ def main():
                 aut[a['codAutor']] = [m.group(1), m.group(2), m.group(3)] if m else [sub or a['nomAbrevAutor'], '', '']
                 tit = c.get('Título/Subtítulo', '')
                 partes = [p.strip() for p in tit.split(' - ')]
-                funcional = partes[0] if partes and re.match(r'^\d{2}\.\d{3}\.\d{4}\.\w{4}\.\w{4}$', partes[0]) else ''
-                acao = ' - '.join(partes[1:-1]) if len(partes) > 2 else (partes[1] if len(partes) > 1 else tit)
-                local = partes[-1] if len(partes) > 2 else ''
+                funcional = partes[0] if partes and RX_FUNC.match(partes[0]) else ''
+                resto = partes[1:] if funcional else partes
+                i = next((k for k, p in enumerate(resto) if k and RX_LOCAL.match(p)), len(resto))
+                acao, local = ' - '.join(resto[:i]), ' - '.join(resto[i:])
                 v = c.get('Valor', '0').replace('.', '').replace(',', '.')
                 try:
                     v = float(v)
@@ -111,6 +114,10 @@ def main():
             for _, c in linhas:
                 if c['Emenda'] in emendas:
                     emendas[c['Emenda']][11] = o['codOrgao']
+    POR_ORGAO = {'36000': '10', '42000': '13', '51000': '27', '55000': '08', '26000': '12', '28000': '28', '73000': '28'}
+    for e in emendas.values():
+        if not e[2] and e[11] in POR_ORGAO:
+            e[2] = POR_ORGAO[e[11]]
     sem = sum(1 for e in emendas.values() if not e[11])
     if sem:
         AVISOS.append('%d emendas sem órgão identificado.' % sem)
