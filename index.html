@@ -4959,7 +4959,7 @@ function renderOp(){
   if(st.op.tab==="cl"&&$("opCli")&&$("opCli").value){st.op.cli=$("opCli").value;store.set("otm-opcli",st.op.cli);$("opCli").value=""}const cl=getCli(),todos=agrupaOp(filtraOp());
   const serve=o=>cl.filter(c=>serveG(o,c));
   const ab=todos.filter(o=>o.situacao!=="Previsto"),pv=todos.filter(o=>o.situacao==="Previsto"),fecha=ab.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7}),pcli=ab.filter(o=>serve(o).length);
-  $("opSub").textContent=`${d.lista.filter(o=>!opVelha(o)).length.toLocaleString("pt-BR")} oportunidades abertas a OSCs e entidades sem fins lucrativos${d.ultima?` · atualizado em ${d.ultima}`:""}. Busca diária às 6h; resumo no seu e-mail às segundas, 8h.`;
+  $("opSub").textContent=`${agrupaOp(d.lista.filter(o=>!opVelha(o))).length.toLocaleString("pt-BR")} oportunidades abertas a OSCs e entidades sem fins lucrativos${d.ultima?` · atualizado em ${d.ultima}`:""}. Busca diária às 6h; resumo no seu e-mail às segundas, 8h.`;
   const T=Math.max(1,todos.length),k=[["ab","📣",ab.length,"Abertas e anunciadas","#2F7BFF",ab.length/T],["fe","⏳",fecha.length,"Fecham em 7 dias","#E3262E",fecha.length/Math.max(1,ab.length)],["pv","📅",pv.length,"Previstas","#B07800",pv.length/T],["cl","🎯",pcli.length,"Servem aos clientes","#00A35C",pcli.length/Math.max(1,ab.length)]];
   $("opK").innerHTML=k.map(([id,ic,n,l,cor,p])=>`<button data-opk="${id}" aria-pressed="${st.op.kpi===id}"><span class="ic">${ic}</span><span class="tx"><span class="n">${n.toLocaleString("pt-BR")}</span><span class="l" style="display:block">${l}</span></span>${anelOp(p,cor)}</button>`).join("");
   document.querySelectorAll("#opTabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===st.op.tab));
