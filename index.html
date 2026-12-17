@@ -687,6 +687,7 @@ body .chips button,body .chip{border-radius:999px!important}
 /* acesso (login) */
 .lgn{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .lgn[hidden]{display:none}
+.lgTs{min-height:0;display:flex;justify-content:center}.lgTs:empty{display:none}
 html.tranca body>:not(#lgn):not(#termos):not(script){visibility:hidden!important}
 .olhoW{position:relative;display:block}.olhoW input{padding-right:48px!important}
 .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;display:grid;place-items:center}
@@ -1554,6 +1555,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <label class="lgnS2">Repita a senha<span class="olhoW"><input id="lgSenha2" type="password" autocomplete="new-password"><button type="button" class="olho" data-olho="lgSenha2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
   <label class="lgnCad">Código de convite<input id="lgConv" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
   <label class="lgnCad lgnTer"><input type="checkbox" id="lgTermos"><span>Li e aceito os <button type="button" data-vertermos>Termos de Uso e a Política de Privacidade</button>.</span></label>
+  <div id="lgTs" class="lgTs" aria-label="Verificação contra robôs"></div>
   <button class="btn" id="lgGo" type="submit">Entrar</button>
   <p class="lgnMsg" id="lgMsg" role="status" aria-live="polite"></p>
   <button class="lgnLk" id="lgEsq" type="button">Esqueci a senha</button>
@@ -2805,6 +2807,7 @@ async function iniciaSessao(){
 function sessaoCaiu(){ if(lgnEspera&&!$("lgn").hidden) return;      // a tela de entrada já está aberta: depois do login o painel segue sozinho
   store.set("otm-tok",""); EU=null; mostraUsuario(); pedeLogin(true,"Sua sessão terminou. Entre de novo.").then(()=>location.reload()) }
 function pedeLogin(obrig,msg,modo){
+  tsCarrega();
   const L=$("lgn"); if(!L.hidden&&lgnEspera) return lgnEspera.p;
   L.hidden=false; lgnModo(modo||"entrar"); $("lgFecha").hidden=!!obrig; if(msg) $("lgMsg").textContent=msg;
   setTimeout(()=>(modo==="nova"&&$("lgEmail").value?$("lgCod"):$("lgEmail")).focus(),60);
@@ -2856,17 +2859,24 @@ $("lgnForm").addEventListener("submit",async e=>{
     if(senha!==$("lgSenha2").value) return erro("As duas senhas não são iguais."); }
   go.disabled=true; M.textContent={cad:"Enviando o cadastro…",esq:"Enviando o código…",nova:"Salvando a senha nova…"}[m]||"Entrando…";
   try{
-    if(m==="cad"){ const j=await postAcesso({acao:"cadastrar",nome:$("lgNome").value.trim(),email,senha,convite:$("lgConv").value.trim()});
+    if(m==="cad"){ const j=await postAcesso({acao:"cadastrar",nome:$("lgNome").value.trim(),email,senha,convite:$("lgConv").value.trim(),ts:tsToken()});
       lgnModo("entrar"); $("lgSenha").value=""; $("lgSenha2").value=""; M.textContent=j.msg||"Cadastro recebido."; }
-    else if(m==="esq"){ const j=await postAcesso({acao:"esqueci",email}); lgnModo("nova"); M.textContent=j.msg||"Confira seu e-mail."; setTimeout(()=>$("lgCod").focus(),50) }
+    else if(m==="esq"){ const j=await postAcesso({acao:"esqueci",email,ts:tsToken()}); lgnModo("nova"); M.textContent=j.msg||"Confira seu e-mail."; setTimeout(()=>$("lgCod").focus(),50) }
     else { if(m==="nova") await postAcesso({acao:"redefinirSenha",email,codigo:$("lgCod").value.trim(),senha});
-      const j=await postAcesso({acao:"entrar",email,senha,aparelho:aparelho()}); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); EU=j;
+      const j=await postAcesso({acao:"entrar",email,senha,aparelho:aparelho(),ts:tsToken()}); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); EU=j;
       $("lgSenha").value=""; $("lgSenha2").value=""; $("lgCod").value=""; if(m==="nova") lgnModo("entrar");
       $("lgn").hidden=true; mostraUsuario(); if(j.termosOk===false) await pedeTermos(); const w=lgnEspera; lgnEspera=null; if(w) w.res(j); else location.reload(); }
   }catch(err){erro(err.message||"Não consegui falar com o motor. Tente de novo.")}
-  finally{go.disabled=false}
+  finally{go.disabled=false; tsReinicia()}
 });
 
+
+// v16.30: verificação contra robôs (Cloudflare Turnstile) na entrada, no cadastro e no "esqueci a senha"
+const TS_SITE="0x4AAAAAAG0srUagAwQ6yeRe"; let TS_TOK="",TS_ID=null,TS_PEDIU=false;
+function tsCarrega(){ if(TS_PEDIU) return; TS_PEDIU=true; window.tsPronto=()=>{ try{ TS_ID=turnstile.render("#lgTs",{sitekey:TS_SITE,language:"pt-br",theme:"light",callback:t=>{TS_TOK=t},"expired-callback":()=>{TS_TOK=""},"error-callback":()=>{TS_TOK=""}}) }catch(e){} };
+  const sc=document.createElement("script"); sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsPronto"; sc.async=true; sc.defer=true; document.head.appendChild(sc) }
+function tsToken(){ return TS_TOK }
+function tsReinicia(){ TS_TOK=""; try{ if(window.turnstile&&TS_ID!=null) turnstile.reset(TS_ID) }catch(e){} }
 // ======== v16.12 · Minha conta, termos, ver como, marca-d'água, prévia da entrada ========
 let CONTATO="";
 function aparelho(){const u=navigator.userAgent;const so=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Outro";
