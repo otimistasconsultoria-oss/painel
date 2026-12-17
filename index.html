@@ -1402,9 +1402,10 @@ body.modoCli [data-envios]{display:none!important}
 .termosBox header{padding:18px 20px 10px;border-bottom:1px solid var(--line)}.termosBox header h2{margin:0;font-size:20px;color:var(--ink)}.termosBox header p{margin:4px 0 0;font-size:13px;color:var(--muted)}
 .termosTx{overflow:auto;padding:16px 20px;font-size:14px;line-height:1.6;color:var(--ink)}.termosTx h3{font-size:15px;margin:18px 0 6px}.termosTx p,.termosTx li{margin:0 0 8px}
 .termosBox footer{padding:14px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
-.vcBar{position:fixed;left:0;right:0;top:0;z-index:1250;background:#E3262E;color:#fff;font-size:14px;font-weight:700;padding:8px 14px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
-.vcBar[hidden]{display:none}.vcBar button{font:inherit;font-weight:800;border:0;border-radius:99px;padding:6px 14px;background:#fff;color:#E3262E;cursor:pointer}
-body.vendoComo{padding-top:40px}
+.vcBar{position:fixed;left:0;right:0;top:0;z-index:1250;background:#E3262E;color:#fff;font-size:13px;font-weight:700;line-height:1.2;padding:5px 8px 5px 12px;display:flex;gap:8px;align-items:center;justify-content:center}
+.vcBar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcBar[hidden]{display:none}.vcBar button{flex:none;font:inherit;font-size:12px;font-weight:800;border:0;border-radius:99px;padding:4px 10px;background:#fff;color:#E3262E;cursor:pointer}
+body.vendoComo{padding-top:var(--barTopo,30px)}
 .wm{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.07;background-repeat:repeat}
 .wm[hidden]{display:none}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -1488,7 +1489,7 @@ body.vendoComo{padding-top:40px}
 /* v16.14 · Acesso de demonstração e proteção de tela */
 .demoBar{position:fixed;left:0;right:0;top:0;z-index:1240;background:#0F1E45;color:#fff;font-size:13px;font-weight:600;padding:7px 14px;text-align:center}
 .demoBar[hidden]{display:none}.demoBar b{color:#9CC0FF}
-body.ehDemo{padding-top:34px}
+body.ehDemo{padding-top:var(--barTopo,34px)}
 body.ehDemo .sbGest,body.ehDemo [data-optab="cl"],body.ehDemo [data-view="est"],body.ehDemo [data-view="sem"],body.ehDemo [data-view="gab"],body.ehDemo #rvFab,body.ehDemo #iniCfg,body.ehDemo .soEquipe{display:none!important}
 body.protegido .wrap,body.protegido .sb,body.protegido .ptl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body.protegido input,body.protegido textarea,body.protegido select,body.protegido [contenteditable]{-webkit-user-select:text;user-select:text}
@@ -1589,7 +1590,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
  </div>
 </div>
 <div class="demoBar" id="demoBar" hidden role="status"></div><div class="veuProt" id="veuProt" aria-hidden="true">Conteúdo protegido. Volte para esta janela para continuar.</div>
-<div class="vcBar" id="vcBar" hidden role="status"><span id="vcTxt"></span><button type="button" id="vcVolta">Voltar para minha conta</button></div>
+<div class="vcBar" id="vcBar" hidden role="status"><span id="vcTxt"></span><button type="button" id="vcVolta" aria-label="Voltar para minha conta">Sair da visão</button></div>
 <div class="wm" id="wm" hidden aria-hidden="true"></div>
 <div class="conta" id="conta" hidden role="dialog" aria-modal="true" aria-labelledby="contaNome"><div class="contaP" id="contaP"></div></div>
 <div class="termos" id="termos" hidden role="dialog" aria-modal="true" aria-labelledby="termosT"><div class="termosBox">
@@ -2928,7 +2929,7 @@ function contaExtras(){
   try{rvFab()}catch(e){}
   try{protecao()}catch(e){}
   const vc=!!(EU&&EU.verComo); document.body.classList.toggle("vendoComo",vc); $("vcBar").hidden=!vc;
-  if(vc) $("vcTxt").textContent=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}) · só leitura`;
+  if(vc){ $("vcTxt").textContent=`Vendo como ${primeiroNome()} · ${EU.perfilNome||EU.perfil}`; $("vcTxt").title=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}), só leitura`; }
   const wm=$("wm"); if(EU&&(EU.perfil!=="admin"||vc)){ const tx=`${EU.nome||""} · ${EU.email} · ${new Date().toLocaleDateString("pt-BR")}`.replace(/[<&>"']/g,"");
     const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='420' height='220'><text x='10' y='120' transform='rotate(-22 210 110)' font-family='Arial' font-size='15' fill='%230F1E45'>${encodeURIComponent(tx)}</text></svg>`;
     wm.style.backgroundImage=`url("data:image/svg+xml;utf8,${svg}")`; wm.hidden=false } else wm.hidden=true;
@@ -2937,7 +2938,8 @@ function contaExtras(){
 function protecao(){
   const dm=!!(EU&&EU.perfil==="demo"), prot=!!(EU&&(/^(demo|consulta|cliente)$/.test(EU.perfil)||EU.verComo));
   document.body.classList.toggle("ehDemo",dm); document.body.classList.toggle("protegido",prot);
-  const b=$("demoBar"); if(b){ b.hidden=!dm; b.style.top=(EU.verComo&&$("vcBar")&&$("vcBar").offsetHeight)?$("vcBar").offsetHeight+"px":"0"; if(dm){ const f=EU.expira?new Date(EU.expira):null;
+  const b=$("demoBar"); if(b){ b.hidden=!dm; b.style.top=(EU.verComo&&$("vcBar")&&$("vcBar").offsetHeight)?$("vcBar").offsetHeight+"px":"0";
+    requestAnimationFrame(()=>{const h=(EU&&EU.verComo&&$("vcBar")?$("vcBar").offsetHeight:0)+(dm?b.offsetHeight:0);document.body.style.setProperty("--barTopo",h+"px")}); if(dm){ const f=EU.expira?new Date(EU.expira):null;
     b.innerHTML=`Acesso de demonstração · só dados públicos${f?` · termina em <b>${f.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} às ${f.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</b>`:""}`;
     if(f&&!protecao.t){ const ms=f-Date.now(); if(ms>0&&ms<2147e6) protecao.t=setTimeout(()=>sessaoCaiu(),ms+3000) } } }
 }
