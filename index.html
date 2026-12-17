@@ -687,6 +687,8 @@ body .chips button,body .chip{border-radius:999px!important}
 /* acesso (login) */
 .lgn{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .lgn[hidden]{display:none}
+.lgGoogle{display:grid;gap:10px;justify-items:center}.lgGoogle[hidden]{display:none}.lgn:not(.ent) .lgGoogle{display:none}
+.lgOu{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px;width:100%}.lgOu::before,.lgOu::after{content:"";flex:1;height:1px;background:var(--line)}
 .lgTs{min-height:0;display:flex;justify-content:center}.lgTs:empty{display:none}
 html.tranca body>:not(#lgn):not(#termos):not(script){visibility:hidden!important}
 .olhoW{position:relative;display:block}.olhoW input{padding-right:48px!important}
@@ -1565,6 +1567,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <label class="lgnS2">Repita a senha<span class="olhoW"><input id="lgSenha2" type="password" autocomplete="new-password"><button type="button" class="olho" data-olho="lgSenha2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
   <label class="lgnCad">Código de convite<input id="lgConv" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
   <label class="lgnCad lgnTer"><input type="checkbox" id="lgTermos"><span>Li e aceito os <button type="button" data-vertermos>Termos de Uso e a Política de Privacidade</button>.</span></label>
+  <div class="lgGoogle" id="lgGoogle" hidden><div id="lgGBtn"></div><span class="lgOu">ou entre com e-mail e senha</span></div>
   <div id="lgTs" class="lgTs" aria-label="Verificação contra robôs"></div>
   <button class="btn" id="lgGo" type="submit">Entrar</button>
   <p class="lgnMsg" id="lgMsg" role="status" aria-live="polite"></p>
@@ -2829,7 +2832,7 @@ async function iniciaSessao(){
 function sessaoCaiu(){ if(lgnEspera&&!$("lgn").hidden) return;      // a tela de entrada já está aberta: depois do login o painel segue sozinho
   store.set("otm-tok",""); EU=null; mostraUsuario(); pedeLogin(true,"Sua sessão terminou. Entre de novo.").then(()=>location.reload()) }
 function pedeLogin(obrig,msg,modo){
-  tsCarrega();
+  tsCarrega(); gCarrega();
   const L=$("lgn"); if(!L.hidden&&lgnEspera) return lgnEspera.p;
   L.hidden=false; lgnModo(modo||"entrar"); $("lgFecha").hidden=!!obrig; if(msg) $("lgMsg").textContent=msg;
   setTimeout(()=>(modo==="nova"&&$("lgEmail").value?$("lgCod"):$("lgEmail")).focus(),60);
@@ -2893,6 +2896,17 @@ $("lgnForm").addEventListener("submit",async e=>{
 });
 
 
+
+// v16.32: Entrar com Google (o Google confirma o e-mail; só entra quem tem acesso liberado em Acessos)
+const G_CLIENT=""; let G_PEDIU=false;
+function gCarrega(){ if(G_PEDIU||!G_CLIENT) return; G_PEDIU=true; const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.defer=true;
+  sc.onload=()=>{ try{ google.accounts.id.initialize({client_id:G_CLIENT,callback:gVolta,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:true});
+    const b=$("lgGBtn"); google.accounts.id.renderButton(b,{theme:"outline",size:"large",text:"signin_with",shape:"pill",locale:"pt-BR",width:Math.min(320,(b.parentElement.clientWidth||320))}); $("lgGoogle").hidden=false }catch(e){} };
+  document.head.appendChild(sc) }
+async function gVolta(resp){ const M=$("lgMsg"); M.textContent="Entrando com Google…";
+  try{ const j=await postAcesso({acao:"entrarGoogle",credencial:resp.credential,aparelho:aparelho()}); store.set("otm-tok",j.t); store.set("otm-perfil",j.perfil||""); EU=j;
+    $("lgn").hidden=true; mostraUsuario(); if(j.termosOk===false) await pedeTermos(); const w=lgnEspera; lgnEspera=null; if(w) w.res(j); else location.reload() }
+  catch(err){ M.textContent=err.message||"Não consegui entrar com Google agora." } }
 // v16.30: verificação contra robôs (Cloudflare Turnstile) na entrada, no cadastro e no "esqueci a senha"
 const TS_SITE="0x4AAAAAAG0srUagAwQ6yeRe"; let TS_TOK="",TS_ID=null,TS_PEDIU=false;
 function tsCarrega(){ if(TS_PEDIU) return; TS_PEDIU=true; window.tsPronto=()=>{ try{ TS_ID=turnstile.render("#lgTs",{sitekey:TS_SITE,language:"pt-br",theme:"light",callback:t=>{TS_TOK=t},"expired-callback":()=>{TS_TOK=""},"error-callback":()=>{TS_TOK=""}}) }catch(e){} };
