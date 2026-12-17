@@ -3807,7 +3807,8 @@ async function abrePerfil(autor,src){
       <button class="btn ghost" data-dos="${esc(o.autor)}" data-dosfoto="${esc(o.mand&&o.mand.foto||"")}" data-dosnm="${esc(nm)}" data-dosuf="${esc(o.mand&&o.mand.uf||"")}" data-doscargo="${esc(o.mand&&o.mand.cargo||"")}">Abrir dossiê completo</button></div>
     <div class="lnk">${o.mand&&o.mand.cargo==="D"?`<a href="https://www.camara.leg.br/deputados/${o.mand.id}" target="_blank" rel="noopener">Perfil e gabinete</a>`:""}${o.mand&&o.mand.cargo==="S"?`<a href="https://www25.senado.leg.br/web/senadores/senador/-/perfil/${o.mand.id}" target="_blank" rel="noopener">Perfil e gabinete</a>`:""}
       <a href="https://news.google.com/search?q=${encodeURIComponent('"'+nm+'"')}&hl=pt-BR&gl=BR&ceid=BR:pt-419" target="_blank" rel="noopener">Notícias</a>
-      <a href="https://portaldatransparencia.gov.br/emendas" target="_blank" rel="noopener">Transparência</a></div></div>`;
+      <a href="https://portaldatransparencia.gov.br/emendas/consulta?ordenarPor=valorEmpenhado&direcao=desc&de=2023&ate=${new Date().getFullYear()}" target="_blank" rel="noopener" data-trnome="${esc(nm)}" data-traut="${esc(o.autor)}">Emendas dele no Portal da Transparência</a></div></div>`;
+  setTimeout(trLinks,0);
   if(src==="rg"&&matchMedia("(min-width:980px)").matches) $("rgPerfil").innerHTML=html;
   else{st.dlgK=null;$("dlgIn").innerHTML=`<button class="x" id="dlgX" aria-label="Fechar">✕</button>`+html;const dl=$("dlg");if(!dl.open){if(dl.showModal)dl.showModal();else dl.setAttribute("open","")}}
   st.pf={autor,mun,itens:null}; if(typeof pjDoParl==="function") pjDoParl(nm,"pfPj");
@@ -5021,7 +5022,7 @@ function pjCard(x){return `<div class="pj"><div class="m">${esc(x.ano)} · ${esc
    <a href="${linkCartilha(x.orgao)}" target="_blank" rel="noopener" title="Busca a cartilha de emendas do ministério">Cartilha do ministério</a>
    ${x.email?`<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>`:""}${x.tel?`<a href="tel:${esc(String(x.tel).replace(/\D/g,""))}">${esc(x.tel)}</a>`:""}
    <a href="https://www.google.com/search?q=${encodeURIComponent(x.prop+" "+x.mun)}" target="_blank" rel="noopener">Pesquisar instituição</a>
-   ${x.id?`<a href="https://discricionarias.transferegov.sistema.gov.br/voluntarias/ConsultarProposta/PreenchaOsDadosDaConsultaDeProposta.do" target="_blank" rel="noopener" data-copia="${esc(x.id)}" title="Na tela do gov.br, escolha Acesso livre; o nº da proposta já vai copiado">Ver no TransfereGov (proposta ${esc(x.id)})</a>`:""}</div>${x.sc&&x.sc<100?`<div class="m">Semelhança com a ideia: ${x.sc}%</div>`:""}</div>`}
+   ${x.id?`<a href="${tgUrlProp(x.id)}" target="_blank" rel="noopener">Ver a proposta no TransfereGov ↗</a>`:""}</div>${x.sc&&x.sc<100?`<div class="m">Semelhança com a ideia: ${x.sc}%</div>`:""}</div>`}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-copia]");if(a&&navigator.clipboard)navigator.clipboard.writeText(a.dataset.copia).catch(()=>{})});
 function linkCartilha(org){return "https://www.google.com/search?q="+encodeURIComponent("cartilha emendas parlamentares 2026 "+tc(org||""))}
 function fichaPj(x){
@@ -5037,7 +5038,7 @@ table{width:100%;border-collapse:collapse}th{text-align:left;width:32%;color:#55
 <h2>Enquadramento</h2><table>${L("Ministério / órgão",tc(x.orgao))}${L("Programa TransfereGov",(x.codProg?x.codProg+" – ":"")+(x.prog||""))}${L("Programa orçamentário (PPA)",x.ppa)}${L("Ação orçamentária",x.acao||"não informada na base aberta – confirmar na cartilha do ministério")}${L("Modalidade",x.mod)}${L("Situação",x.sit)}</table>
 <h2>Emenda</h2><table>${L("Nº da emenda",x.emenda)}${L("Parlamentar",tc(x.parl))}${L("Tipo",x.tipo)}${L("Impositiva",x.imp)}${L("Valor da emenda",x.valor?fmtR(x.valor):"")}${L("Valor global do projeto",x.vglobal?fmtR(x.vglobal):"")}${L("Valor de repasse",x.vrepasse?fmtR(x.vrepasse):"")}</table>
 <h2>Proponente</h2><table>${L("Instituição",tc(x.prop))}${L("CNPJ",x.cnpj)}${L("Natureza jurídica",x.nat)}${L("Município/UF",tc(x.mun)+"/"+x.uf)}${L("E-mail",x.email)}${L("Telefone",x.tel)}</table>
-<h2>Como abrir no TransfereGov</h2><div>1. Acesse discricionarias.transferegov.sistema.gov.br e, na tela do gov.br, clique em <b>Acesso livre</b>.<br>2. Menu <b>Propostas › Consultar propostas</b>.<br>3. Digite o nº da proposta <b>${esc(x.id)}</b> e clique em Consultar. Lá estão o plano de trabalho, metas e anexos.</div>
+<h2>No TransfereGov</h2><div>Plano de trabalho, metas e anexos: ${tgUrlProp(x.id)}</div>
 <p class="nota">Fonte: dados abertos do TransfereGov (Siconv), organizados pela Otimistas Consultoria em ${new Date().toLocaleDateString("pt-BR")}. A base aberta não traz o plano de trabalho completo; valores e situação podem ter mudado desde a última atualização.</p>
 </body></html>`;
   const w=window.open("","_blank");
@@ -5703,15 +5704,22 @@ function tgCard(p,cl){const sv=cl.filter(c=>tgServe(p,c)),ab=st.tg.ab===p.id;
     ${sv.length?`<div class="sv">Serve para: ${sv.slice(0,4).map(c=>`<span>${esc(c.nome)}</span>`).join("")}${sv.length>4?` +${sv.length-4}`:""}</div>`:""}
     <div class="tgAc"><button type="button" class="btn ghost sm" data-tgab="${esc(p.id)}" aria-expanded="${ab}">${ab?"Fechar detalhes":"Ver detalhes e propostas"}</button><button type="button" class="btn ghost sm" data-tgcod="${esc(p.cod)}">Copiar código</button></div>
     ${ab?tgDet(p):""}</article>`}
+// v16.23: o código do autor no Portal da Transparência é o mesmo da base de emendas ao Orçamento (conferido em 17/12/2026)
+async function trLinks(){ const L=[...document.querySelectorAll("a[data-trnome]:not([data-trok])")]; if(!L.length) return; let j; try{ j=await plCarrega() }catch(e){ return }
+  L.forEach(a=>{ const c=plAutor(j,a.dataset.trnome)||plAutor(j,tc(a.dataset.traut||"")); a.dataset.trok="1"; if(c) a.href=a.href.replace(/&autorEmenda=\d+/,"")+"&autorEmenda="+c }) }
+// v16.23: links que abrem direto no TransfereGov (Acesso livre já incluído), conferidos no navegador em 17/12/2026
+const tgUrl=caminho=>"https://discricionarias.transferegov.sistema.gov.br/voluntarias/ForwardAction.do?modulo=&path="+encodeURIComponent(caminho)+"&Usr=guest&Pwd=guest";
+const tgUrlProg=id=>tgUrl("/ConsultarPrograma/ResultadoDaConsultaDeProgramaDeConvenioDetalhar.do?id="+id);
+const tgUrlProp=id=>tgUrl("/ConsultarProposta/ResultadoDaConsultaDePropostaDetalharProposta.do?idProposta="+id);
 function tgDet(p){const ufs=Object.entries(p.porUf||{}).sort((a,b)=>b[1]-a[1]),pu=st.tg.pUf,P=(p.props||[]).filter(x=>!pu||x[1]===pu);
   const top=ufs.slice(0,3).map(([u,n])=>`${u} (${n})`).join(", ");
   return `<div class="tgDet"><h5>Janelas</h5>${p.jan.map(j=>barraPrazo(j[2],j[1],TG_TIPO[j[0]])||`<div class="m">${esc(TG_TIPO[j[0]])}: de ${esc(j[1])} a ${esc(j[2])}</div>`).join("")}
     <h5>Ficha do programa</h5><div class="tgFicha"><div><small>Quem pode pleitear</small>${esc(p.nat||"não informado")}</div><div><small>Modalidade</small>${esc(tc(p.mod||"—"))}</div><div><small>Órgão</small>${esc(tc(p.orgao))}</div>${p.acao?`<div><small>Ação orçamentária</small>${esc(/^[0-9]{4}[0-9A-Z]{4}$/i.test(p.acao)?p.acao.slice(4)+" (programa "+p.acao.slice(0,4)+")":p.acao)}</div>`:""}<div><small>Estados</small>${p.ufs.length?esc(p.ufs.join(", ")):"Todo o Brasil"}</div>${p.disp?`<div><small>Disponibilizado em</small>${esc(p.disp)}</div>`:""}<div><small>Área (estimada pelo nome)</small>${OP_IC[p.area]||""} ${esc(p.area)}</div></div>
-    <div class="tgAc"><a class="btn sm" href="https://discricionarias.transferegov.sistema.gov.br/" target="_blank" rel="noopener">Abrir o TransfereGov ↗</a><span class="m" style="align-self:center">No TransfereGov, procure pelo código ${esc(p.cod)}.</span></div>
+    <div class="tgAc"><a class="btn sm" href="${p.id?tgUrlProg(p.id):"https://discricionarias.transferegov.sistema.gov.br/"}" target="_blank" rel="noopener">Abrir o programa no TransfereGov ↗</a><span class="m" style="align-self:center">Código ${esc(p.cod)}</span></div>
     <h5>Propostas já enviadas · ${p.qtd.toLocaleString("pt-BR")}</h5>
     ${p.qtd?`<p class="m" style="margin:0 0 8px">${p.mediana?`Valor do meio: <b>${tgMi(p.mediana)}</b> · `:""}${p.oscProp?`${p.oscProp} de OSCs · `:""}${top?"mais em "+esc(top):""}</p>
       ${ufs.length>1?`<select data-tgpuf aria-label="Estado do proponente" style="margin-bottom:8px"><option value="">Todos os estados</option>${ufs.map(([u,n])=>`<option value="${esc(u)}"${pu===u?" selected":""}>${esc(u)} (${n})</option>`).join("")}</select>`:""}
-      <div class="tgP">${P.map(x=>`<div class="tgPI"><span class="tgPS"><span class="selo ${tgSituacao(x[4])}" title="${esc(x[4])}">${esc(tgSitCurta(x[4]))}</span>${x[6]?'<span class="selo vd">OSC</span>':""}</span><b class="v">${tgMi(x[3])}</b><span class="w"><b>${esc(x[0])}</b></span><span class="m w">${esc(tc(x[2]||""))}${x[1]?"/"+esc(x[1]):""}${x[5]?" · "+esc(x[5]):""}</span>${x[7]?`<span class="o">${esc(x[7])}</span>`:""}</div>`).join("")||`<p class="empty">Nenhuma proposta desse estado entre as ${(p.props||[]).length} mais recentes.</p>`}</div>
+      <div class="tgP">${P.map(x=>`<div class="tgPI"><span class="tgPS"><span class="selo ${tgSituacao(x[4])}" title="${esc(x[4])}">${esc(tgSitCurta(x[4]))}</span>${x[6]?'<span class="selo vd">OSC</span>':""}</span><b class="v">${tgMi(x[3])}</b><span class="w"><b>${esc(x[0])}</b></span><span class="m w">${esc(tc(x[2]||""))}${x[1]?"/"+esc(x[1]):""}${x[5]?" · "+esc(x[5]):""}</span>${x[7]?`<span class="o">${esc(x[7])}</span>`:""}${x[8]?`<a class="m" href="${tgUrlProp(x[8])}" target="_blank" rel="noopener">Ver a proposta no TransfereGov ↗</a>`:""}</div>`).join("")||`<p class="empty">Nenhuma proposta desse estado entre as ${(p.props||[]).length} mais recentes.</p>`}</div>
       ${p.qtd>(p.props||[]).length?`<p class="m">Mostrando as ${(p.props||[]).length} mais recentes de ${p.qtd.toLocaleString("pt-BR")}. As contagens por estado contam todas.</p>`:""}`:`<p class="m">Ninguém enviou proposta ainda: menos concorrência, e nenhum modelo para comparar.</p>`}</div>`}
 function tgFiltros(){const d=st.tg.d,f=st.tg.f,P=d.programas,cnt=(fn)=>{const o={};P.forEach(p=>fn(p).forEach(k=>{if(k)o[k]=(o[k]||0)+1}));return Object.entries(o).sort((a,b)=>b[1]-a[1])};
   const op=(k,v,t,n)=>`<button type="button" class="gavO" data-gk="${k}" data-gv="${esc(v)}" aria-pressed="${f[k]===v}"><span>${esc(t)}</span>${n!=null?`<small>${n}</small>`:""}</button>`;
