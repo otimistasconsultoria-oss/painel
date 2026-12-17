@@ -3,6 +3,12 @@
  "itens": [
   {
    "data": "17/12/2026",
+   "para": "equipe",
+   "titulo": "Correção de segurança: clientes em acessos de demonstração e consulta",
+   "texto": "Quem entra como demonstração, só consulta ou cliente agora vê apenas os clientes que o servidor libera para aquele acesso. Antes, se a pessoa usasse um aparelho onde alguém da equipe já tinha entrado, o painel podia mostrar a carteira guardada nesse aparelho. O \"Ver como\" também passou a mostrar exatamente o que a pessoa vê."
+  },
+  {
+   "data": "17/12/2026",
    "para": "todos",
    "titulo": "Grandes incentivadoras com edital próprio",
    "texto": "Em Empresas que podem incentivar, as grandes incentivadoras (Petrobras, Vale, Banco do Brasil, BNDES, Itaú, Cielo, Cemig e outras) agora mostram o site oficial e o canal por onde recebem projetos, com a lei usada em cada um. Esses canais entraram na varredura semanal dos financiadores privados: quando um edital abre, ele aparece marcado na empresa e em Oportunidades."

@@ -2644,11 +2644,13 @@ function garanteClientesExtra(){
     if(apiBase()&&(tok()||store.get("otm-pin"))) salvaCliPlanilha(c).then(ok=>{if(ok)marca(c.id)}); });
 }
 const CAMPOS_OF=["razao","cnes","presidente","cargo","endereco","orgao","uo","gnd","modalidade","objeto"];
-function getCli(){if(CLI_MODO)return [CLI_MODO];let v=null;try{v=JSON.parse(store.get("otm-clientes")||"null")}catch(e){}
+// v16.34: quem não é da equipe (demonstração, consulta, cliente, "ver como") só vê o que o servidor manda; nunca a cópia guardada no aparelho
+function cliProtegido(){return !!(EU&&(/^(demo|consulta|cliente)$/.test(EU.perfil)||EU.verComo))}
+function getCli(){if(CLI_MODO)return [CLI_MODO];if(cliProtegido())return (st.cliSrv||[]).map(c=>({...c}));let v=null;try{v=JSON.parse(store.get("otm-clientes")||"null")}catch(e){}
   if(!Array.isArray(v)) return CLI_PADRAO.map((c,i)=>({...c,id:"c"+i}));
   return v.map(c=>{const d=CLI_PADRAO.find(x=>(x.cnpj&&x.cnpj===c.cnpj)||kk(x.nome)===kk(c.nome));if(!d)return c;const o={...c};
     CAMPOS_OF.forEach(k=>{if(!o[k])o[k]=d[k]});if(/^MAC ·|^MinC ·|^MDHC ·/.test(o.acao||""))o.acao=d.acao;return o});}
-function setCli(l){if(CLI_MODO)return;store.set("otm-clientes",JSON.stringify(l));if(typeof renderCliChips==="function")renderCliChips()}
+function setCli(l){if(CLI_MODO)return;if(cliProtegido()){st.cliSrv=l;if(typeof renderCliChips==="function")renderCliChips();return}store.set("otm-clientes",JSON.stringify(l));if(typeof renderCliChips==="function")renderCliChips()}
 function renderCli(){
   const l=getCli();
   $("cliList").innerHTML=l.length?l.map(c=>`<div class="cli" data-cli="${esc(c.id)}">
@@ -2743,6 +2745,7 @@ async function salvaCliPlanilha(c){
 function mesclaClientes(lista){ if(!Array.isArray(lista)||!lista.length) return; setCli(lista.map(c=>({...c,uf:String(c.uf||"").toLowerCase()}))); renderCli(); }
 async function puxaClientes(){
   if(!apiBase()) return; let r=null; try{r=await api({acao:"clientes"})}catch(e){return}
+  if(cliProtegido()){st.cliSrv=(r&&r.lista||[]).map(c=>({...c,uf:String(c.uf||"").toLowerCase()}));renderCli();if(typeof renderCliChips==="function")renderCliChips();if($("cliSync"))$("cliSync").textContent=st.cliSrv.length?"":"Nenhum cliente neste acesso.";return}
   if(r&&r.lista&&r.lista.length){mesclaClientes(r.lista); if($("cliSync")) $("cliSync").textContent=`${r.lista.length} clientes sincronizados com a planilha.`; if(st.rg&&!st.rg.dados&&typeof initRegua==="function"){} return}
   // planilha vazia: manda a lista deste aparelho (uma vez)
   if(store.get("otm-pin")){try{const j=await postPlanilha({acao:"clientesTodos",lista:getCli()}); if(j.lista) mesclaClientes(j.lista); if($("cliSync")) $("cliSync").textContent="Clientes deste aparelho enviados para a planilha."}catch(e){}}
@@ -5230,6 +5233,7 @@ $("pjUf").innerHTML+=Object.entries(UFS).map(([k,v])=>`<option value="${k}">${v}
 
 buildUFs(); buildMap(); renderCli(); marcaViews(); $("thm2").textContent=$("thm").textContent;
 iniciaSessao().catch(()=>{}).then(()=>{ if((EU&&EU.perfil==="cliente")||(tok()&&store.get("otm-perfil")==="cliente")){abrePortal(null,false);return}
+  if(cliProtegido()){renderCli();if(typeof renderCliChips==="function")renderCliChips()}
   testaApi(); initRegua(); carregaRel().then(()=>{renderHist();if(st.rg.dados)renderRegua()}); if(store.get("otm-pane")==="dados") setPane("dados");
   Promise.resolve(puxaClientes()).catch(()=>{}).then(garanteClientesExtra); irPara("ini",true); mostraUsuario(); });
 const v0=store.get("otm-view"),u0=store.get("otm-uf");
