@@ -4423,17 +4423,20 @@ async function carregaSemanaIni(forca){
 function opListaIni(){
   let op=st.op&&st.op.dados; if(!op){try{op=JSON.parse(store.get("otm-op2")||"null")}catch(e){}}
   if(!op||!op.lista) return [];
-  return op.lista.map(a=>ufCorrigeOp_(Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a)).filter(o=>!opVelha(o));
+  return op.lista.map(a=>ufCorrigeOp_(Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a)).filter(o=>!opVelha(o)&&!opNaoEdital(o)&&!opPista(o));
 }
 const SEM_TIPO={em:["Prazo de emenda","#E3262E","cal"],ed:["Edital","#B07800","op"],cg:["Congresso","#7A4DE8","sem"],pd:["Pendência","#1F6FEB","sem"]};
+// v16.37: etapa do calendário do TransfereGov vinha como lista crua ("Análise do Plano de Trabalho;Complementação...")
+function calEtapaCurta(e){let t=String(e||"").replace(/\s+—\s*sem mandat[aá]ria\.?/i," (sem mandatária)").trim();const p=t.split(/\s*;\s*/).filter(Boolean);
+  if(p.length>1){const n=nrm(t);return /PLANO DE TRABALHO/.test(n)?"Análise e ajustes do plano de trabalho no TransfereGov"+(/SEM MANDATARIA/.test(n)?" (sem mandatária)":""):p[0]+` e mais ${p.length-1} etapa${p.length>2?"s":""}`}return t}
 function itensSemanaIni(){
   const hoje=new Date(); hoje.setHours(0,0,0,0); const it=[], cl=getCli();
   const dIso=s=>{const x=new Date(String(s)+"T12:00:00");if(isNaN(x))return null;x.setHours(0,0,0,0);return Math.round((x-hoje)/864e5)};
   const pl=(n,u)=>`${n} ${u}${n===1?"":"s"}`;
   const cal=st.cal.d&&st.cal.d.itens||[];
   cal.forEach(i=>{const x=calFase(i,hoje);
-    if(x.f==="aberta"&&(x.n<=15||(i.prazo&&x.n<=30))) it.push({k:"em",d:x.n,q:i.prazo?(x.n===0?"Prazo hoje":`Prazo em ${pl(x.n,"dia")}`):x.n===0?"Fecha hoje":x.n===1?"Fecha amanhã":`Fecha em ${pl(x.n,"dia")}`,qs:i.fim?"até "+i.fim:"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Ver prazo"});
-    else if(x.f==="breve"&&x.n<=14) it.push({k:"em",d:x.n,q:x.n===1?"Abre amanhã":`Abre em ${pl(x.n,"dia")}`,qs:i.ini||"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Preparar"});});
+    if(x.f==="aberta"&&(x.n<=15||(i.prazo&&x.n<=30))) it.push({k:"em",d:x.n,q:i.prazo?(x.n===0?"Prazo hoje":`Prazo em ${pl(x.n,"dia")}`):x.n===0?"Fecha hoje":x.n===1?"Fecha amanhã":`Fecha em ${pl(x.n,"dia")}`,qs:i.fim?"até "+i.fim:"",t:calEtapaCurta(i.etapa),s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Ver prazo"});
+    else if(x.f==="breve"&&x.n<=14) it.push({k:"em",d:x.n,q:x.n===1?"Abre amanhã":`Abre em ${pl(x.n,"dia")}`,qs:i.ini||"",t:calEtapaCurta(i.etapa),s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Preparar"});});
   agrupaOp(opListaIni()).forEach(o=>{const dd=diasAte(o.prazo); if(dd==null||dd<0||dd>7||o.situacao==="Previsto") return;
     const sv=cl.filter(c=>serveG(o,c)); if(!sv.length) return;
     it.push({k:"ed",d:dd,q:dd===0?"Fecha hoje":dd===1?"Fecha amanhã":`Fecha em ${pl(dd,"dia")}`,qs:o.prazo,t:o.titulo,s:"Serve para "+sv.slice(0,3).map(c=>c.nome).join(", ")+(sv.length>3?` e mais ${sv.length-3}`:""),ir:"op",tab:"cl",go:"Abrir edital"})});
@@ -5033,7 +5036,11 @@ function dBR(s){const m=String(s||"").match(/(\d{2})\/(\d{2})\/(\d{4})/);return 
 function dataUrlOp(u){const m=String(u||"").match(/[\/_-](20\d\d)[\/_-](0[1-9]|1[0-2])(?:[\/_-](0[1-9]|[12]\d|3[01]))?(?=[\/_.-]|$)/);if(!m)return null;const y=+m[1],mo=+m[2],d=m[3]?+m[3]:new Date(y,mo,0).getDate(),x=new Date(y,mo-1,d,12);return x>new Date()?null:x}
 function anoTituloOp(t){const n=nrm(t).replace(/\bLEI(S)?( COMPLEMENTAR| FEDERAL| ESTADUAL| MUNICIPAL)?( N\S{0,3})?\s*[\d.]+\/(19|20)\d\d/g," ").replace(/\bDECRETO( N\S{0,3})?\s*[\d.]+\/(19|20)\d\d/g," ");const a=(n.match(/(?:^|[^\d])(20\d\d)(?!\d)/g)||[]).map(x=>+x.replace(/\D/g,""));return a.length?Math.max(...a):0}
 function dPubOp(o){const a=dataUrlOp(o.link),b=dBR(o.encontrado);return a&&b?(a<b?a:b):(a||b)}
-function opVelha(o){if(/^(Calend|Programa Transferegov)/.test(String(o.tipo||"")))return false;const dp=diasAte(o.prazo);if(dp!=null)return dp<0;
+// v16.37 (auditoria): janela de emenda e de beneficiário específico do TransfereGov não é edital; "Anunciado" é pista não confirmada
+function opNaoEdital(o){return /Transferegov\s*[–-]\s*(emenda|benefici)/i.test(String(o.tipo||""))}
+function opPista(o){return o.situacao==="Anunciado"}
+function opVePistas(){return !!(EU&&!CLI_MODO&&EU.perfil==="admin"&&!EU.verComo)}
+function opVelha(o){if(/^Calend/.test(String(o.tipo||"")))return false;const dp=diasAte(o.prazo);if(dp!=null)return dp<0;
   if(o.situacao==="Previsto")return false;const du=dataUrlOp(o.link);if(du&&(Date.now()-du)>40*864e5)return true;const at=anoTituloOp(o.titulo);return !!(at&&at<new Date().getFullYear())}
 function diasAte(s){const d=dBR(s);if(!d)return null;const h=new Date();h.setHours(0,0,0,0);return Math.round((d-h)/864e5)}
 function nrm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase()}
@@ -5068,7 +5075,7 @@ function anelOp(p,cor){const r=15,c=2*Math.PI*r,v=Math.max(0,Math.min(1,p));retu
 function filtraOp(){
   const d=st.op.dados;if(!d)return [];const q=nrm($("opQ").value.trim()),uf=$("opUf").value,tp=$("opTp").value,cid=$("opCli").value,ar=$("opAr").value;
   const cli=cid?getCli().find(c=>c.id===cid):null;
-  return d.lista.filter(o=>!opVelha(o)&&(!ar||o.area===ar)&&(!uf||o.uf===uf)&&(!tp||(tp==="oficial"?/Página oficial/.test(o.tipo):String(o.tipo).includes(tp)))&&(!cli||serveOp(o,cli))&&(!q||nrm(o.titulo+" "+o.orgao+" "+o.municipio+" "+o.trecho+" "+o.area).includes(q)));
+  return d.lista.filter(o=>!opVelha(o)&&!opNaoEdital(o)&&(opVePistas()||!opPista(o))&&(!ar||o.area===ar)&&(!uf||o.uf===uf)&&(!tp||(tp==="oficial"?/Página oficial/.test(o.tipo):String(o.tipo).includes(tp)))&&(!cli||serveOp(o,cli))&&(!q||nrm(o.titulo+" "+o.orgao+" "+o.municipio+" "+o.trecho+" "+o.area).includes(q)));
 }
 function cardOp(o,cls){
   const cor=OP_COR[o.area]||OP_COR.Outras,dd=diasAte(o.prazo),sit=o.situacao,sc=sit==="Aberto"?"ab":sit==="Previsto"?"pv":"an";
@@ -5085,12 +5092,12 @@ function renderOp(){
   const d=st.op.dados;if(!d)return;
   if(st.op.tab==="cl"&&$("opCli")&&$("opCli").value){st.op.cli=$("opCli").value;store.set("otm-opcli",st.op.cli);$("opCli").value=""}const cl=getCli(),todos=agrupaOp(filtraOp());
   const serve=o=>cl.filter(c=>serveG(o,c));
-  const ab=todos.filter(o=>o.situacao!=="Previsto"),pv=todos.filter(o=>o.situacao==="Previsto"),fecha=ab.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7}),pcli=ab.filter(o=>serve(o).length);
-  $("opSub").textContent=`${agrupaOp(d.lista.filter(o=>!opVelha(o))).length.toLocaleString("pt-BR")} oportunidades abertas a OSCs e entidades sem fins lucrativos${d.ultima?` · atualizado em ${d.ultima}`:""}. Busca diária às 6h; resumo no seu e-mail às segundas, 8h.`;
-  const T=Math.max(1,todos.length),k=[["ab","📣",ab.length,"Abertas e anunciadas","#2F7BFF",ab.length/T],["fe","⏳",fecha.length,"Fecham em 7 dias","#E3262E",fecha.length/Math.max(1,ab.length)],["pv","📅",pv.length,"Previstas","#B07800",pv.length/T],["cl","🎯",pcli.length,"Servem aos clientes","#00A35C",pcli.length/Math.max(1,ab.length)]];
+  const pis=todos.filter(opPista),ab=todos.filter(o=>o.situacao!=="Previsto"&&!opPista(o)),pv=todos.filter(o=>o.situacao==="Previsto"),fecha=ab.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7}),pcli=ab.filter(o=>serve(o).length);
+  $("opSub").textContent=`${agrupaOp(d.lista.filter(o=>!opVelha(o)&&!opNaoEdital(o)&&!opPista(o))).length.toLocaleString("pt-BR")} editais confirmados, abertos a OSCs e entidades sem fins lucrativos${d.ultima?` · atualizado em ${d.ultima}`:""}. Busca diária às 6h; resumo no seu e-mail às segundas, 8h.`;
+  const T=Math.max(1,todos.length),k=[["ab","📣",ab.length,"Abertas (confirmadas)","#2F7BFF",ab.length/T],["fe","⏳",fecha.length,"Fecham em 7 dias","#E3262E",fecha.length/Math.max(1,ab.length)],["pv","📅",pv.length,"Previstas","#B07800",pv.length/T],["cl","🎯",pcli.length,"Servem aos clientes","#00A35C",pcli.length/Math.max(1,ab.length)]].concat(opVePistas()?[["pi","🔎",pis.length,"Pistas a conferir (só você)","#8A94A8",pis.length/T]]:[]);
   $("opK").innerHTML=k.map(([id,ic,n,l,cor,p])=>`<button data-opk="${id}" aria-pressed="${st.op.kpi===id}"><span class="ic">${ic}</span><span class="tx"><span class="n">${n.toLocaleString("pt-BR")}</span><span class="l" style="display:block">${l}</span></span>${anelOp(p,cor)}</button>`).join("");
   document.querySelectorAll("#opTabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===st.op.tab));
-  let base=st.op.tab==="pv"?pv:ab.concat(pv); if(st.op.kpi==="fe")base=fecha; if(st.op.kpi==="cl")base=pcli;
+  let base=st.op.tab==="pv"?pv:ab.concat(pv); if(st.op.kpi==="fe")base=fecha; if(st.op.kpi==="pi")base=pis; if(st.op.kpi==="cl")base=pcli;
   const cont={};base.forEach(o=>cont[o.area]=(cont[o.area]||0)+1);
   $("opAreas").innerHTML=`<button data-oparea="" aria-pressed="${!st.op.area}">Todas<b>${base.length}</b></button>`+Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`<button data-oparea="${esc(a)}" aria-pressed="${st.op.area===a}">${OP_IC[a]||""} ${esc(a)}<b>${n}</b></button>`).join("");
   $("opAreas").style.display=st.op.tab==="cl"?"none":"";
