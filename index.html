@@ -687,6 +687,10 @@ body .chips button,body .chip{border-radius:999px!important}
 /* acesso (login) */
 .lgn{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
 .lgn[hidden]{display:none}
+html.tranca body>:not(#lgn):not(#termos):not(script){visibility:hidden!important}
+.olhoW{position:relative;display:block}.olhoW input{padding-right:48px!important}
+.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;display:grid;place-items:center}
+.olho:hover{color:var(--ink)}.olho svg{width:22px;height:22px}
 .lgnBox{width:100%;max-width:380px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 20px 20px;box-shadow:var(--shadow);display:grid;gap:12px;position:relative;overflow:hidden;box-sizing:border-box}
 .lgnBox::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--accent) 0 34%,var(--gold) 34% 52%,var(--brand2) 52%)}
 .lgnK{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -1533,6 +1537,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
 .mAcoes{display:flex;flex-wrap:wrap;gap:8px}
 .mZoom{position:fixed;inset:0;z-index:1400;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:12px}.mZoom img{max-width:100%;max-height:90vh;border-radius:8px}
 </style>
+<script>try{if(!localStorage.getItem("otm-tok"))document.documentElement.classList.add("tranca")}catch(e){}</script>
 </head>
 <body>
 <div class="lgn ent" id="lgn" hidden role="dialog" aria-modal="true" aria-labelledby="lgnT">
@@ -1545,8 +1550,8 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <label class="lgnCad">Nome<input id="lgNome" autocomplete="name"></label>
   <label>E-mail<input id="lgEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
   <label class="lgnNova">Código recebido por e-mail<input id="lgCod" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12"></label>
-  <label class="lgnSen"><span id="lgSenL">Senha</span><input id="lgSenha" type="password" autocomplete="current-password"></label>
-  <label class="lgnS2">Repita a senha<input id="lgSenha2" type="password" autocomplete="new-password"></label>
+  <label class="lgnSen"><span id="lgSenL">Senha</span><span class="olhoW"><input id="lgSenha" type="password" autocomplete="current-password"><button type="button" class="olho" data-olho="lgSenha" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+  <label class="lgnS2">Repita a senha<span class="olhoW"><input id="lgSenha2" type="password" autocomplete="new-password"><button type="button" class="olho" data-olho="lgSenha2" aria-label="Mostrar senha" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
   <label class="lgnCad">Código de convite<input id="lgConv" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
   <label class="lgnCad lgnTer"><input type="checkbox" id="lgTermos"><span>Li e aceito os <button type="button" data-vertermos>Termos de Uso e a Política de Privacidade</button>.</span></label>
   <button class="btn" id="lgGo" type="submit">Entrar</button>
@@ -2792,6 +2797,7 @@ async function iniciaSessao(){
   if(cn&&!tok()){ try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}
     $("lgConv").value=cn[1].toUpperCase(); await pedeLogin(true,null,"cad");
     $("lgMsg").textContent="Preencha nome, e-mail e uma senha (8 caracteres ou mais). A Otimistas libera a demonstração e você recebe um e-mail."; return }
+  if(!tok()) pedeLogin(true);   // v16.29: sem sessão, a entrada aparece na hora e nada do painel fica à vista
   if(tok()){ perguntaEu().then(r=>{ if(r&&r.email){const antes=store.get("otm-perfil"); EU=r; store.set("otm-perfil",r.perfil||""); if((r.perfil==="cliente")!==(antes==="cliente")){location.reload();return} mostraUsuario(); if(r.termosOk===false&&!r.verComo) pedeTermos();if(typeof VIEW!=="undefined"&&VIEW==="ini")renderInicio()} else if(r&&r.anonimo){store.set("otm-tok","");EU=null;mostraUsuario();if(r.obrigatorio)sessaoCaiu()} }).catch(()=>{}); return }
   let r=null; try{r=await perguntaEu()}catch(e){return}
   if(r&&r.obrigatorio) await pedeLogin(true);
@@ -2818,6 +2824,7 @@ function lgnModo(m){
     nova:"Digite o código que chegou no seu e-mail (vale 30 minutos) e crie a senha nova, com pelo menos 8 caracteres."}[m]||"";
 }
 function mostraUsuario(){
+  if(EU) document.documentElement.classList.remove("tranca");
   document.body.classList.toggle("ehAdmin",!!(EU&&EU.perfil==="admin"));
   const b=$("eu"); if(!b) return;
   if(EU){b.hidden=false;b.classList.add("euBtn");b.innerHTML=`<span class="euAv" aria-hidden="true">${esc(iniciais(EU.nome||EU.email))}</span>${esc(primeiroNome())} ▾`;b.title="Minha conta";b.setAttribute("aria-label","Minha conta: "+(EU.nome||EU.email))}
@@ -5390,6 +5397,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-empcli]");
   if(e.target.closest("[data-empmais]")){st.emp.lim+=12;renderEmp()}});
 document.addEventListener("change",e=>{if(e.target.id==="empUf"){st.emp.uf=e.target.value;st.emp.setor="";st.emp.lim=12;renderEmp()}if(e.target.id==="empSo"){st.emp.so=e.target.value;st.emp.lim=12;renderEmp()}});
 
+
+// v16.29: olhinho para ver ou esconder a senha
+document.addEventListener("click",e=>{const b=e.target.closest("[data-olho]");if(!b)return;const i=$(b.dataset.olho);if(!i)return;const ver=i.type==="password";i.type=ver?"text":"password";b.setAttribute("aria-pressed",String(ver));b.setAttribute("aria-label",ver?"Esconder senha":"Mostrar senha");b.innerHTML=ver?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.9 9.9 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';i.focus()});
 // ======== FINANCIADORES PRIVADOS ========
 st.fin={d:null,tipo:"",q:"",so:"",lim:20,carregando:false};
 const FIN_COMO={

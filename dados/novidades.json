@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "todos",
+   "titulo": "Entrada mais segura e senha com olhinho",
+   "texto": "Sem sessão aberta, o painel não aparece nem por um instante: a tela de entrada surge na hora. O campo de senha ganhou o olhinho para mostrar ou esconder o que foi digitado."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
    "titulo": "Empresas que podem incentivar, agora com mapa e gráficos",
    "texto": "A tela ganhou o mapa das cidades com empresas (a do cliente em destaque), os setores em barras (toque para filtrar), o ranking de quem mais já incentivou a Rouanet no estado e uma calculadora: digite o Imposto de Renda da empresa e veja quanto ela pode destinar em cada lei."
   },
