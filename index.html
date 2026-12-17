@@ -4080,7 +4080,7 @@ let DOB={}; /* v16.21.1: tudo começa fechado a cada visita; o que for aberto fi
 const dobGrava=()=>{};
 function dobChave(raiz,h){ return (raiz.id||"x")+":"+String(h.textContent||"").replace(/[\d.,R$%()·]+/g,"").trim().slice(0,40) }
 function dobAplica(raiz){ if(!raiz||raiz.dataset.dobOcupado) return; raiz.dataset.dobOcupado="1";
-  try{ const hs=[...raiz.querySelectorAll("h3,h4")].filter(h=>!h.dataset.dob&&!h.closest("summary,.plHero,.lgn,.modal header,[data-semdobra]")&&h.parentElement&&h.nextElementSibling&&!/^dlgNome$/.test(h.id));
+  try{ const hs=[...raiz.querySelectorAll("h3,h4")].filter(h=>!h.dataset.dob&&!h.closest("summary,.plHero,.lgn,.modal header,[data-semdobra],article,.pqR,.tgPI")&&h.parentElement&&h.nextElementSibling&&!/^dlgNome$/.test(h.id));
     let n=0; hs.forEach(h=>{ const tag=h.tagName, corpo=document.createElement("div"); corpo.className="dobCorpo";
       let x=h.nextElementSibling; const pega=[]; while(x&&!(x.tagName===tag||(tag==="H4"&&x.tagName==="H3"))&&!x.matches("h2")){ pega.push(x); x=x.nextElementSibling }
       if(!pega.length) return; pega.forEach(el=>corpo.appendChild(el)); h.after(corpo);
