@@ -1284,6 +1284,16 @@ body.modoCli [data-envios]{display:none!important}
 .tgPI b.v{white-space:nowrap;text-align:right}.fnsC{margin-top:6px;font-size:12.5px;color:var(--muted);background:var(--tint);border-radius:10px;padding:5px 9px;display:inline-block}.fnsC b{color:var(--win)}.fnsC b.am,.fnsRes b.am{color:var(--sup)}.fnsC span{font-size:11.5px}.fnsRes{display:flex;flex-direction:column;gap:3px;background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--win);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px}.fnsRes.inst{border-left-color:var(--brand)}.fnsRes small{color:var(--muted);font-size:11.5px}.fnsRes ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}.estCt{display:block;margin-top:2px}.estCt a{color:var(--brand);text-decoration:none;margin-right:6px}.estUfG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.estUfI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;font-size:13px}.estUfI small{color:var(--muted)}.estUfI a{color:var(--brand);text-decoration:none;word-break:break-all}.tgPI .w{grid-column:1/-1}.tgPS{display:flex;gap:5px;flex-wrap:wrap}.tgPI .o{grid-column:1/-1;color:var(--muted);font-size:12px}
 </style>
 <style id="v1612">
+/* v16.25 · Novidades e atualizações */
+.sbNov{position:relative}.sbNovN{position:absolute;right:10px;top:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E3262E;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.novL{list-style:none;margin:0;padding:0;counter-reset:nv}
+.novL li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line,#E2E8F0)}
+.novL li:first-child{border-top:0}
+.novD{font-weight:700;font-size:14px;color:var(--muted,#64748B);padding-top:2px}
+.novD .nv{display:inline-block;margin-top:6px;background:#E6F5EC;color:#0B7A43;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.novL h3{margin:0 0 6px;font-size:17px;line-height:1.3}
+.novL p{margin:0;line-height:1.6;max-width:70ch}
+@media (max-width:560px){.novL li{grid-template-columns:minmax(0,1fr);gap:6px}}
 /* v16.12 · entrada nova, Minha conta, termos, ver como, marca-d'água */
 .lgnCard{width:100%;max-width:900px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
 .lgnCard .lgnBox{max-width:none;border:0;border-radius:0;box-shadow:none;padding:34px 34px 26px}
@@ -1527,6 +1537,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <div class="sbLogo"></div>
   <button data-meuportal class="sbPortal" type="button">‹ Meu portal</button>
   <button data-view="ini" class="sbIni">Início</button>
+  <button data-view="nov" class="sbNov">Novidades<small>O que mudou no painel</small><b class="sbNovN" id="sbNovN" hidden></b></button>
   <div class="sbGrp"><p class="sbG">Emendas parlamentares</p>
     <button data-view="rg">Quem pode mandar emenda<small>Régua por cidade e área do cliente</small></button>
     <button data-view="dos">Raio-X do parlamentar<small>Todas as emendas de um nome</small></button>
@@ -1666,6 +1677,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <section class="card" id="plCard" data-vw="pl" style="margin-bottom:14px"><div id="plBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="tgCard" data-vw="tg" style="margin-bottom:14px"><div id="tgBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="estCard" data-vw="est" style="margin-bottom:14px"><div id="estBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="novCard" data-vw="nov" style="margin-bottom:14px"><div id="novBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="gabCard" data-vw="gab" style="margin-bottom:14px"><div id="gabBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="calCard" data-vw="cal" style="margin-bottom:14px"><div id="calBody"><p class="sub">Carregando…</p></div></section>
@@ -4340,7 +4352,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b){if(b.dataset.ir==="cli"&&b.closest(".iniAt")){irPara("cli");formCli();return}irPara(b.dataset.ir)}});
 
 // ===== MENU LATERAL: cada item mostra só a sua área =====
-const VIEWS={ini:["capt","Início",""],
+const VIEWS={ini:["capt","Início",""],nov:["capt","Novidades e atualizações","O que mudou no painel, da mudança mais recente para a mais antiga."],
   rg:["capt","Quem pode mandar emenda","Escolha o cliente (ou estado, cidade e área). A régua mostra quem mais pode mandar emenda para lá, por quê, e o que a Otimistas já fez com cada gabinete."],
   dos:["capt","Raio-X do parlamentar","Escolha um nome (ou um estado, ou uma cidade) e veja todas as emendas dele desde 2023: áreas, cidades, mapa e instituições que receberam."],
   sem:["capt","Semana no Congresso","Reuniões, audiências e sessões da Câmara e do Senado na semana, com o que interessa a cada cliente, quem preside e quem é do estado do cliente. Marque \"Vamos\" e \"Participamos\": entra no plano de segunda, no fechamento de sexta e no relatório."],
@@ -4393,7 +4405,7 @@ function irPara(v,semRolar){
   if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",pl:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
   if(VIEWS[v][0]==="dados"&&!st.apOk&&v!=="vt"){st.apOk=true;load()}
   if(v==="dos"&&!rkFeito){rkFeito=true;carregaRank()}       // apuração só carrega quando for usada
-  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="pl") abrePl(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
+  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="nov") abreNov(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="pl") abrePl(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
   if(v==="hs"&&$("hsCard").hidden){$("vEmpty").hidden=false;$("vEmpty").textContent="Ainda não há registros dos Cadernos Parlamentares para esta instituição. Escolha um cliente na Régua de potencial."}else $("vEmpty").hidden=true;
   fechaSb(); if(!semRolar) window.scrollTo({top:0});
 }
@@ -5243,6 +5255,20 @@ function renderOpCli(cl,ab,pv){
     <p class="sub" style="margin-top:12px">Entra aqui o que é da cidade ou do estado do cliente, os federais e os financiadores privados, na área do tema cadastrado. Editais de outros estados ficam de fora. Ordem: abertos com prazo mais perto primeiro, depois os anunciados mais recentes.</p>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-opcli]");if(!b)return;st.op.cli=b.dataset.opcli;store.set("otm-opcli",st.op.cli);if($("opCli"))$("opCli").value="";renderOp()});
+
+
+// ======== v16.25 · NOVIDADES E ATUALIZAÇÕES (arquivo dados/novidades.json; a cada mudança entra um item novo) ========
+st.nov={d:null};
+const novData=s=>{const m=String(s).match(/(\d\d)\/(\d\d)\/(\d{4})/);return m?m[3]+m[2]+m[1]:""};
+function novItens(){const L=(st.nov.d&&st.nov.d.itens)||[];const equipe=EU&&!CLI_MODO&&/^(admin|equipe)$/.test(EU.perfil||"");return L.filter(i=>i.para!=="equipe"||equipe).sort((a,b)=>novData(b.data).localeCompare(novData(a.data)))}
+async function carregaNov(){if(!st.nov.d){try{st.nov.d=await dfJson("novidades.json")}catch(e){st.nov.d={itens:[]}}}return novItens()}
+const novCorte=()=>{const d=new Date(Date.now()-15*864e5);return ""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")};
+async function contaNov(){try{const L=await carregaNov(),v=store.get("otm-nov-visto")||novCorte(),n=L.filter(i=>novData(i.data)>v).length,b=$("sbNovN");if(b){b.hidden=!n;b.textContent=n>9?"9+":n}}catch(e){}}
+async function abreNov(){const B=$("novBody");if(!B)return;const L=await carregaNov(),v=store.get("otm-nov-visto")||"",h=new Date();h.setHours(0,0,0,0);
+  const novo=i=>{const d=novData(i.data);if(!d)return false;const dt=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6));return d>v||(h-dt)/864e5<=15};
+  B.innerHTML=L.length?`<ol class="novL">${L.map(i=>`<li><div class="novD">${esc(i.data)}${novo(i)?'<br><span class="nv">Novo</span>':""}</div><div><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div></li>`).join("")}</ol><p class="sub" style="margin-top:14px">A cada mudança no painel entra um item novo aqui.</p>`:`<p class="empty">Nenhuma novidade registrada ainda.</p>`;
+  if(L.length){store.set("otm-nov-visto",novData(L[0].data));contaNov()}}
+setTimeout(contaNov,2500);
 
 // ======== FINANCIADORES PRIVADOS ========
 st.fin={d:null,tipo:"",q:"",so:"",lim:20,carregando:false};
