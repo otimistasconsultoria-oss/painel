@@ -9,7 +9,7 @@ Gera dados/empresas-incentivadoras.json para o painel, só com dados públicos:
 
 Nada aqui é dado de cliente. Roda pela ação "Empresas incentivadoras" (toda segunda e à mão).
 """
-import csv, json, os, re, sys, time, urllib.request, datetime
+import csv, io, json, os, re, sys, time, unicodedata, urllib.request, datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados")
@@ -119,6 +119,25 @@ def le_rouanet():
     return out
 
 
+def posicoes(linhas):
+    """Latitude e longitude de cada cidade (lista pública de municípios), para o mapa do painel."""
+    nk = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", str(t).lower()).encode("ascii", "ignore").decode())
+    raw = "https://raw.githubusercontent.com/kelvins/municipios-brasileiros/main/csv/"
+    try:
+        ufs = {r["codigo_uf"]: r["uf"] for r in csv.DictReader(io.StringIO(baixa(raw + "estados.csv").decode("utf-8").lstrip("\ufeff")))}
+        pos = {nk(r["nome"]) + "|" + ufs.get(r["codigo_uf"], ""): [round(float(r["latitude"]), 3), round(float(r["longitude"]), 3)]
+               for r in csv.DictReader(io.StringIO(baixa(raw + "municipios.csv").decode("utf-8").lstrip("\ufeff")))}
+    except Exception as e:
+        avisos.append(f"Mapa: lista de municípios indisponível ({e})")
+        return {}
+    out = {}
+    for l in linhas:
+        k = nk(l[3]) + "|" + l[2]
+        if l[3] and k in pos:
+            out[k] = pos[k]
+    return out
+
+
 def main():
     su, ro = le_sudene(), le_rouanet()
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
@@ -145,6 +164,7 @@ def main():
         "campos": ["cnpj", "nome", "uf", "municipio", "setor", "rouanet", "sudene", "sudene_ano", "empregos", "porte"],
         "lista": linhas,
     }
+    saida["coords"] = posicoes(saida["lista"])
     # se a SUDENE falhou nesta rodada, mantém as empresas da SUDENE do arquivo anterior
     destino = os.path.join(DADOS, "empresas-incentivadoras.json")
     if not su and os.path.exists(destino):
@@ -152,6 +172,7 @@ def main():
         velhas = [l for l in ant.get("lista", []) if l[6] and l[0] not in ro]
         saida["lista"] = sorted(velhas + [l for l in linhas], key=lambda l: l[0])
         avisos.append("Empresas da SUDENE mantidas da última leitura")
+        saida["coords"] = posicoes(saida["lista"])
     json.dump(saida, open(destino, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"Gravado: {len(saida['lista'])} empresas. Avisos: {avisos}")
 
