@@ -5315,7 +5315,7 @@ function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const cl=g
   L.sort((a,b)=>(c?(mesma(b.municipio,c.cidade)-mesma(a.municipio,c.cidade)):0)||((b.rouanet>0)-(a.rouanet>0))||(b.rouanet-a.rouanet)||(b.empregos-a.empregos));
   const naCid=c?L.filter(e=>mesma(e.municipio,c.cidade)):[],resto=c?L.filter(e=>!mesma(e.municipio,c.cidade)):L;
   const ufs=[...new Set(d.lista.map(e=>e.uf))].filter(Boolean).sort();
-  const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(e.municipio||"")}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(e.setor):""}${e.porte?" · "+esc(e.porte):""}</div>
+  const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(tc(e.municipio||""))}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(e.setor):""}${e.porte?" · "+esc(/DEMAIS/i.test(e.porte)?"não é ME nem EPP":/EPP|PEQUENO/i.test(e.porte)?"pequeno porte":/ME\b|MICRO/i.test(e.porte)?"microempresa":e.porte):""}</div>
     <div class="tg">${e.rouanet>0?`<span class="ro">Já incentivou a Rouanet: ${fmtE(e.rouanet)}</span>`:""}${e.sudene?`<span class="su">SUDENE: ${esc(e.sudene)}${e.sudene_ano?" ("+e.sudene_ano+")":""}</span>`:""}${e.empregos?`<span>${e.empregos.toLocaleString("pt-BR")} empregos diretos</span>`:""}</div>
     <div class="m" style="margin-top:6px">CNPJ ${esc(String(e.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"))}</div></article>`;
   const lista=(T,arr)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 20 de ${arr.length-E.lim}</button>`:""}`:"";
