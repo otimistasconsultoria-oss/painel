@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "todos",
+   "titulo": "Entrar com Google e verificação contra robôs",
+   "texto": "A tela de entrada ganhou o botão Entrar com Google: mais rápido e sem senha para lembrar. Continua entrando só quem tem acesso liberado pela Otimistas. A entrada, o cadastro e o esqueci a senha agora passam por uma verificação contra robôs da Cloudflare, que quase sempre se resolve sozinha."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
    "titulo": "Empresas: busca no topo, cidade no mapa e calculadora por ano",
    "texto": "A busca de empresa, cidade ou setor subiu para o topo e sugere nomes enquanto você digita. O filtro em uso aparece em vermelho, com um toque para limpar. Ao escolher uma cidade, o mapa aproxima e mostra as empresas dela. A calculadora agora tem 2026 e 2027, já com os redutores das leis complementares 224/2025 e 239/2026, e marca o que ainda precisa ser confirmado. Cada empresa ganha telefone e e-mail do cadastro público, aos poucos, a cada atualização."
   },

@@ -2898,7 +2898,7 @@ $("lgnForm").addEventListener("submit",async e=>{
 
 
 // v16.32: Entrar com Google (o Google confirma o e-mail; só entra quem tem acesso liberado em Acessos)
-const G_CLIENT=""; let G_PEDIU=false;
+const G_CLIENT="541807773178-06psu12vtau018qdg388rpmrmu6727q3.apps.googleusercontent.com"; let G_PEDIU=false;
 function gCarrega(){ if(G_PEDIU||!G_CLIENT) return; G_PEDIU=true; const sc=document.createElement("script"); sc.src="https://accounts.google.com/gsi/client"; sc.async=true; sc.defer=true;
   sc.onload=()=>{ try{ google.accounts.id.initialize({client_id:G_CLIENT,callback:gVolta,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:true});
     const b=$("lgGBtn"); google.accounts.id.renderButton(b,{theme:"outline",size:"large",text:"signin_with",shape:"pill",locale:"pt-BR",width:Math.min(320,(b.parentElement.clientWidth||320))}); $("lgGoogle").hidden=false }catch(e){} };
