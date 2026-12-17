@@ -1,0 +1,33 @@
+name: Empresas incentivadoras
+# Gera dados/empresas-incentivadoras.json (SUDENE + incentivadores da Rouanet com cidade) para o painel.
+# Roda à mão (Actions > Empresas incentivadoras > Run workflow), toda segunda às 5h50 de Brasília e quando o script muda.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/empresas_incentivadoras.py'
+      - 'dados/rouanet-incentivadores-pj.csv'
+  schedule:
+    - cron: '50 8 * * 1'
+permissions:
+  contents: write
+concurrency:
+  group: dados-painel
+  cancel-in-progress: false
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ler SUDENE e Rouanet e gerar o arquivo
+        run: python scripts/empresas_incentivadoras.py
+      - name: Gravar no repositório (só se mudou)
+        run: |
+          git config user.name "painel-otimistas-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add dados/
+          if git diff --cached --quiet; then echo "Nada mudou."; else git commit -m "Empresas incentivadoras atualizadas"; git pull --rebase; git push; fi
