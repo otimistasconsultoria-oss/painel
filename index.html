@@ -1386,6 +1386,7 @@ body.vendoComo{padding-top:40px}
 <style id="v1617">
 /* v16.17 · mapa das emendas ao Orçamento 2027 */
 .plMap{margin:4px 0 14px}.plMapW{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel)}
+.mapIn{position:relative;overflow:hidden}.mapIn svg path{vector-effect:non-scaling-stroke}
 .mapZ{position:relative;overflow:hidden;border-radius:12px;background:#F6F8FD;cursor:grab}.mapZ:active{cursor:grabbing}
 .mapZb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.mapZb button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--brand);font:800 20px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(15,30,69,.12)}
 .mapTip{position:absolute;z-index:5;max-width:260px;pointer-events:none;background:#0F1E45;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 6px 18px rgba(15,30,69,.3)}
@@ -4030,7 +4031,7 @@ function mapZPonto(svg,cx,cy){ const r=svg.getBoundingClientRect(), vb=svg.getAt
 function mapZoom(svg,f,cx,cy){ const vb=svg.getAttribute("viewBox").split(" ").map(Number); let px,py;
   if(cx==null){ px=vb[0]+vb[2]/2; py=vb[1]+vb[3]/2 } else [px,py]=mapZPonto(svg,cx,cy);
   const w=vb[2]/f, h=vb[3]/f; mapZAplica(svg,[px-(px-vb[0])/f, py-(py-vb[1])/f, w, h]) }
-document.addEventListener("click",e=>{ const z=e.target.closest("[data-mapz]"); if(!z) return; const svg=z.closest(".mapZ").querySelector("svg"); const v=+z.dataset.mapz;
+document.addEventListener("click",e=>{ const z=e.target.closest("[data-mapz]"); if(!z) return; const svg=z.closest(".mapZ,.mapIn").querySelector("svg"); const v=+z.dataset.mapz;
   if(v===0) mapZAplica(svg,svg.dataset.vb.split(" ").map(Number)); else mapZoom(svg,v>0?1.6:1/1.6) });
 document.addEventListener("wheel",e=>{ const svg=e.target.closest&&e.target.closest("svg.plSvg"); if(!svg) return; e.preventDefault(); mapZoom(svg,e.deltaY<0?1.25:1/1.25,e.clientX,e.clientY) },{passive:false});
 (function(){ const P=new Map(); let svg=null, ini=null, moveu=false, pinca=null;
@@ -4150,8 +4151,8 @@ async function mapaEmendas(boxId,uf,its){
   if(!$(boxId)) return;
   const G={}; its.forEach(x=>{if(!x.municipio)return;const k=kk(x.municipio);const o=G[k]=G[k]||{v:0,n:0,f:{},via:0};o.v+=x.empenhado||0;o.n++;const a=(x.funcao||"Outros")+(x.subfuncao?": "+x.subfuncao:"");o.f[a]=(o.f[a]||0)+(x.empenhado||0);if(x.via)o.via++});
   const mx=Math.max(1,...Object.values(G).map(o=>o.v)), cl=new Set(getCli().filter(x=>(x.uf||"").toLowerCase()===uf).map(x=>kk(x.cidade)));
-  box.innerHTML=`<div class="mapIn"><svg viewBox="0 0 ${M.W.toFixed(0)} ${M.H.toFixed(0)}" role="group" aria-label="Mapa das emendas">${M.feats.map((f,i)=>{const o=G[kk(f.nome)];
-    return `<path d="${f.d}" data-mi="${i}" class="${cl.has(kk(f.nome))?"cli":""}" style="fill:${o?"#2F7BFF":"var(--track)"};fill-opacity:${o?(0.18+0.82*Math.sqrt(o.v/mx)).toFixed(2):1}"></path>`}).join("")}</svg><div class="vtTip" hidden></div></div>
+  box.innerHTML=`<div class="mapIn"><svg class="plSvg" viewBox="0 0 ${M.W.toFixed(0)} ${M.H.toFixed(0)}" data-vb="0 0 ${M.W.toFixed(0)} ${M.H.toFixed(0)}" style="touch-action:pan-y" role="group" aria-label="Mapa das emendas">${M.feats.map((f,i)=>{const o=G[kk(f.nome)];
+    return `<path d="${f.d}" data-mi="${i}" class="${cl.has(kk(f.nome))?"cli":""}" style="fill:${o?"#2F7BFF":"var(--track)"};fill-opacity:${o?(0.18+0.82*Math.sqrt(o.v/mx)).toFixed(2):1}"></path>`}).join("")}</svg><div class="vtTip" hidden></div><div class="mapZb"><button type="button" data-mapz="1" aria-label="Aproximar">+</button><button type="button" data-mapz="-1" aria-label="Afastar">−</button><button type="button" data-mapz="0" aria-label="Ver o estado inteiro" title="Estado inteiro">⤢</button></div></div>
     <div class="mapLeg"><span><i class="grad"></i> menos → mais recurso</span><span>${Object.keys(G).length} cidades em ${esc(UFS[uf])}</span><span style="color:var(--accent);font-weight:700">▢ cidade de cliente</span></div>`;
   box.querySelectorAll("path.cli").forEach(p=>p.parentNode.appendChild(p));
   const tip=box.querySelector(".vtTip"), wrap=box.querySelector(".mapIn");
