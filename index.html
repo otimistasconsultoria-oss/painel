@@ -1347,7 +1347,7 @@ body.modoCli [data-envios]{display:none!important}
 .empC .tg .su{background:#FFF3D6;color:#7A4B00}.empC .tg .ro{background:#E8F0FF;color:#1F3FA0}
 .empH{margin:18px 0 8px;font-size:15px}
 /* v16.25 · Novidades e atualizações */
-.sbNov{position:relative}.sbNovN{position:absolute;right:10px;top:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E3262E;color:#fff;font-size:12px;line-height:20px;text-align:center}
+.sbNov{position:relative}.sbNov[hidden]{display:none!important}.sbNovN{position:absolute;right:10px;top:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E3262E;color:#fff;font-size:12px;line-height:20px;text-align:center}
 .novL{list-style:none;margin:0;padding:0;counter-reset:nv}
 .novL li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid var(--line,#E2E8F0)}
 .novL li:first-child{border-top:0}
@@ -1603,7 +1603,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <div class="sbLogo"></div>
   <button data-meuportal class="sbPortal" type="button">‹ Meu portal</button>
   <button data-view="ini" class="sbIni">Início</button>
-  <button data-view="nov" class="sbNov">Novidades<small>O que mudou no painel</small><b class="sbNovN" id="sbNovN" hidden></b></button>
+  <button data-view="nov" class="sbNov" hidden>Novidades<small>O que mudou no painel</small><b class="sbNovN" id="sbNovN" hidden></b></button>
   <div class="sbGrp"><p class="sbG">Emendas parlamentares</p>
     <button data-view="rg">Quem pode mandar emenda<small>Régua por cidade e área do cliente</small></button>
     <button data-view="dos">Raio-X do parlamentar<small>Todas as emendas de um nome</small></button>
@@ -2861,6 +2861,7 @@ function lgnModo(m){
 }
 function mostraUsuario(){
   if(EU) document.documentElement.classList.remove("tranca");
+  try{contaNov()}catch(e){}
   document.body.classList.toggle("ehAdmin",!!(EU&&EU.perfil==="admin"));
   const b=$("eu"); if(!b) return;
   if(EU){b.hidden=false;b.classList.add("euBtn");b.innerHTML=`<span class="euAv" aria-hidden="true">${esc(iniciais(EU.nome||EU.email))}</span>${esc(primeiroNome())} ▾`;b.title="Minha conta";b.setAttribute("aria-label","Minha conta: "+(EU.nome||EU.email))}
@@ -4500,7 +4501,7 @@ let VIEW="rg";
 function irPara(v,semRolar){
   if(VIEW_ALIAS[v]) v=VIEW_ALIAS[v]; if(!VIEWS[v]) v="ini";
   if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude|est|fon)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
-  if((v==="usr"||v==="fon")&&!(EU&&EU.perfil==="admin")) v="ini";
+  if((v==="usr"||v==="fon"||(v==="nov"&&!novItens().length))&&!(EU&&EU.perfil==="admin")) v="ini";
   VIEW=v; try{localStorage.setItem("otm-view2",v)}catch(e){}
   if(st.pane!==VIEWS[v][0]) _setPane2(VIEWS[v][0]);
   document.querySelectorAll("[data-vw]").forEach(el=>el.classList.toggle("vOff",!el.dataset.vw.split(" ").includes(v)));
@@ -5374,10 +5375,11 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-opcli]");i
 // ======== v16.25 · NOVIDADES E ATUALIZAÇÕES (arquivo dados/novidades.json; a cada mudança entra um item novo) ========
 st.nov={d:null};
 const novData=s=>{const m=String(s).match(/(\d\d)\/(\d\d)\/(\d{4})/);return m?m[3]+m[2]+m[1]:""};
-function novItens(){const L=(st.nov.d&&st.nov.d.itens)||[];const equipe=EU&&!CLI_MODO&&/^(admin|equipe)$/.test(EU.perfil||"");return L.filter(i=>i.para!=="equipe"||equipe).sort((a,b)=>novData(b.data).localeCompare(novData(a.data)))}
+// v16.35: o administrador vê o registro completo; os demais só o que estiver marcado para todos (mudança importante para quem usa)
+function novItens(){const L=(st.nov.d&&st.nov.d.itens)||[];const adm=!!(EU&&!CLI_MODO&&EU.perfil==="admin"&&!EU.verComo);return L.filter(i=>adm||i.para==="todos").sort((a,b)=>novData(b.data).localeCompare(novData(a.data)))}
 async function carregaNov(){if(!st.nov.d){try{st.nov.d=await dfJson("novidades.json")}catch(e){st.nov.d={itens:[]}}}return novItens()}
 const novCorte=()=>{const d=new Date(Date.now()-15*864e5);return ""+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")};
-async function contaNov(){try{const L=await carregaNov(),v=store.get("otm-nov-visto")||novCorte(),n=L.filter(i=>novData(i.data)>v).length,b=$("sbNovN");if(b){b.hidden=!n;b.textContent=n>9?"9+":n}}catch(e){}}
+async function contaNov(){try{const L=await carregaNov(),v=store.get("otm-nov-visto")||novCorte(),n=L.filter(i=>novData(i.data)>v).length,b=$("sbNovN"),bt=document.querySelector('[data-view="nov"]');if(bt)bt.hidden=!L.length;if(b){b.hidden=!n;b.textContent=n>9?"9+":n}}catch(e){}}
 async function abreNov(){const B=$("novBody");if(!B)return;const L=await carregaNov(),v=store.get("otm-nov-visto")||"",h=new Date();h.setHours(0,0,0,0);
   const novo=i=>{const d=novData(i.data);if(!d)return false;const dt=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6));return d>v||(h-dt)/864e5<=15};
   B.innerHTML=L.length?`<ol class="novL">${L.map(i=>`<li><div class="novD">${esc(i.data)}${novo(i)?'<br><span class="nv">Novo</span>':""}</div><div><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div></li>`).join("")}</ol><p class="sub" style="margin-top:14px">A cada mudança no painel entra um item novo aqui.</p>`:`<p class="empty">Nenhuma novidade registrada ainda.</p>`;

@@ -3,129 +3,136 @@
  "itens": [
   {
    "data": "17/12/2026",
-   "para": "equipe",
+   "para": "admin",
+   "titulo": "Novidades só para o administrador",
+   "texto": "O registro de mudanças agora aparece só para você. Quem é da equipe, consulta, demonstração ou cliente não vê mais o botão Novidades. Se um dia quiser avisar todos de algo importante, o item pode ser marcado para todos. A faixa do \"Ver como\" também ficou mais fina e não cobre mais o menu no celular."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "admin",
    "titulo": "Correção de segurança: clientes em acessos de demonstração e consulta",
    "texto": "Quem entra como demonstração, só consulta ou cliente agora vê apenas os clientes que o servidor libera para aquele acesso. Antes, se a pessoa usasse um aparelho onde alguém da equipe já tinha entrado, o painel podia mostrar a carteira guardada nesse aparelho. O \"Ver como\" também passou a mostrar exatamente o que a pessoa vê."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Grandes incentivadoras com edital próprio",
    "texto": "Em Empresas que podem incentivar, as grandes incentivadoras (Petrobras, Vale, Banco do Brasil, BNDES, Itaú, Cielo, Cemig e outras) agora mostram o site oficial e o canal por onde recebem projetos, com a lei usada em cada um. Esses canais entraram na varredura semanal dos financiadores privados: quando um edital abre, ele aparece marcado na empresa e em Oportunidades."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Entrar com Google e verificação contra robôs",
    "texto": "A tela de entrada ganhou o botão Entrar com Google: mais rápido e sem senha para lembrar. Continua entrando só quem tem acesso liberado pela Otimistas. A entrada, o cadastro e o esqueci a senha agora passam por uma verificação contra robôs da Cloudflare, que quase sempre se resolve sozinha."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Empresas: busca no topo, cidade no mapa e calculadora por ano",
    "texto": "A busca de empresa, cidade ou setor subiu para o topo e sugere nomes enquanto você digita. O filtro em uso aparece em vermelho, com um toque para limpar. Ao escolher uma cidade, o mapa aproxima e mostra as empresas dela. A calculadora agora tem 2026 e 2027, já com os redutores das leis complementares 224/2025 e 239/2026, e marca o que ainda precisa ser confirmado. Cada empresa ganha telefone e e-mail do cadastro público, aos poucos, a cada atualização."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Financiadores: prazo lido na página do edital",
    "texto": "O painel agora abre a página de cada edital achado no site do financiador e lê o prazo de inscrição. Edital vencido sai da lista e os demais mostram \"Inscrições até\" ou \"Prazo a conferir\"."
   },
   {
    "data": "17/12/2026",
-   "para": "equipe",
+   "para": "admin",
    "titulo": "Previstas dentro de Abertas e fontes em lugar próprio",
    "texto": "As oportunidades previstas passaram a aparecer no fim da lista de Abertas, sem aba separada. As fontes de cada informação saíram das telas e ficam em Gestão › Fontes de dados, só para a administração. A aba Quem incentiva da Lei Rouanet leva para Empresas que podem incentivar, para não repetir conteúdo."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Entrada mais segura e senha com olhinho",
    "texto": "Sem sessão aberta, o painel não aparece nem por um instante: a tela de entrada surge na hora. O campo de senha ganhou o olhinho para mostrar ou esconder o que foi digitado."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Empresas que podem incentivar, agora com mapa e gráficos",
    "texto": "A tela ganhou o mapa das cidades com empresas (a do cliente em destaque), os setores em barras (toque para filtrar), o ranking de quem mais já incentivou a Rouanet no estado e uma calculadora: digite o Imposto de Renda da empresa e veja quanto ela pode destinar em cada lei."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Empresas que podem incentivar",
    "texto": "Nova tela com empresas de lucro real perto de cada cliente, para captar por leis de incentivo e fundos (Rouanet, Esporte, Criança, Idoso, PRONON e PRONAS). Junta as empresas com incentivo fiscal da SUDENE e as que já patrocinaram pela Lei Rouanet, com cidade, setor e quanto já incentivaram. Só dados públicos, atualizados toda semana."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Áreas e nomes de editais corrigidos",
    "texto": "Programas de agricultura e desenvolvimento rural apareciam como Cultura por causa da palavra \"agricultura\" e eram sugeridos para clientes da área cultural. Agora vão para Trabalho e renda. Nomes que chegavam do TransfereGov com \"?\" no lugar do acento foram corrigidos."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Editais sem repetição",
    "texto": "O mesmo programa aparecia uma vez para cada estado. Agora vira um cartão só, com os estados dentro: a lista caiu de 2.508 itens para 570 programas. As listas mostram 20 por vez, com o botão Mostrar mais."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Sugestões de editais mais certeiras",
    "texto": "Editais de área genérica só aparecem para um cliente quando o texto fala da área dele. Para uma Santa Casa, por exemplo, saíram da lista notícias e editais de outros temas que antes entravam."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Links que abrem direto na informação",
    "texto": "Os botões do TransfereGov abrem direto no programa ou na proposta, sem parar na tela de acesso livre. No perfil do parlamentar, o link do Portal da Transparência já abre filtrado nas emendas dele."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Mapa com zoom e cidade ao passar o mouse",
    "texto": "O mapa das emendas ao Orçamento, também no Raio-X, ganhou botões de mais e menos, zoom pela rodinha do mouse ou com dois dedos, arrastar, e um balão com a cidade, o valor, as áreas e os autores."
   },
   {
    "data": "17/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Telas mais limpas: blocos que abrem e fecham",
    "texto": "Cada bloco das telas começa fechado e abre com um toque. No alto há Abrir tudo e Fechar tudo. Valores acima de R$ 1 bilhão aparecem em bi."
   },
   {
    "data": "16/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Emendas ao Orçamento 2027 por camadas",
    "texto": "Nova tela com o que cada parlamentar pediu e o que ficou, por área, ministério e cidade. Dá para ir de área para parlamentar e de parlamentar para destino, com Voltar, busca, mapa e a comparação entre quanto cabe e quanto foi pedido."
   },
   {
    "data": "16/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Ano e etapa das emendas, sempre atualizados",
    "texto": "A tela de Emendas ao Orçamento escolhe sozinha o ano e as etapas da votação (apresentadas, relatoria, autógrafo) e se atualiza todos os dias, sem lançamento manual."
   },
   {
    "data": "16/12/2026",
-   "para": "equipe",
+   "para": "admin",
    "titulo": "Acesso de demonstração",
    "texto": "Link com código para quem quer conhecer o painel: o pedido chega para aprovação, o acesso dura 72 horas, sem dados de clientes e com proteção de tela. Em Minha conta, Ver como demonstração mostra o que a pessoa vê."
   },
   {
    "data": "14/12/2026",
-   "para": "equipe",
+   "para": "admin",
    "titulo": "Registrar visita e Mural do cliente",
    "texto": "Visitas e conversas com gabinetes podem ser registradas e aparecem no mural do portal de cada cliente. Também entraram o mapa do Brasil dos editais e a vitrine de projetos da Lei Rouanet."
   },
   {
    "data": "14/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Minha conta e entrada nova",
    "texto": "Nova tela de entrada com os termos de uso e uma área Minha conta, com os aparelhos conectados."
   },
   {
    "data": "10/12/2026",
-   "para": "todos",
+   "para": "admin",
    "titulo": "Telas mais rápidas",
    "texto": "Telas já vistas abrem na hora e se atualizam em segundo plano."
   }
- ]
+ ],
+ "regra": "para: \"admin\" = só o administrador vê (padrão). \"todos\" = só para mudança realmente importante para quem usa o painel."
 }
