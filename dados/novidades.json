@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "admin",
+   "titulo": "Ver como: aviso vira bolinha na lateral",
+   "texto": "Ao entrar no Ver como, a faixa vermelha aparece por 3 segundos e depois desliza para a lateral, virando uma bolinha. A tela fica livre para navegar. Tocar na bolinha mostra o aviso de novo, com o botão Sair da visão, por 5 segundos."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "admin",
    "titulo": "Novidades só para o administrador",
    "texto": "O registro de mudanças agora aparece só para você. Quem é da equipe, consulta, demonstração ou cliente não vê mais o botão Novidades. Se um dia quiser avisar todos de algo importante, o item pode ser marcado para todos. A faixa do \"Ver como\" também ficou mais fina e não cobre mais o menu no celular."
   },

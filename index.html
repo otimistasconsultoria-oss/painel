@@ -1405,7 +1405,16 @@ body.modoCli [data-envios]{display:none!important}
 .vcBar{position:fixed;left:0;right:0;top:0;z-index:1250;background:#E3262E;color:#fff;font-size:13px;font-weight:700;line-height:1.2;padding:5px 8px 5px 12px;display:flex;gap:8px;align-items:center;justify-content:center}
 .vcBar span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vcBar[hidden]{display:none}.vcBar button{flex:none;font:inherit;font-size:12px;font-weight:800;border:0;border-radius:99px;padding:4px 10px;background:#fff;color:#E3262E;cursor:pointer}
-body.vendoComo{padding-top:var(--barTopo,30px)}
+body.vendoComo{padding-top:var(--barTopo,30px)}body.vendoComo.vcMin{padding-top:0}
+/* v16.36: depois de alguns segundos a faixa vira uma bolinha na lateral; tocar nela mostra o aviso de novo */
+.vcBar.min{left:auto;right:12px;top:auto;bottom:96px;width:46px;height:46px;padding:0;border-radius:50%;box-shadow:0 6px 18px rgba(227,38,46,.45);cursor:pointer;animation:vcEntra .45s ease-out}
+.vcBar.min span,.vcBar.min button{display:none}
+.vcBar.min::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
+.vcBar.saindo{transition:transform .4s ease-in,opacity .4s ease-in;transform:translateX(110%);opacity:0}
+.vcBar.aberta{box-shadow:0 6px 18px rgba(0,0,0,.25);animation:vcDesce .3s ease-out}
+@keyframes vcEntra{from{transform:translateX(160%)}to{transform:none}}
+@keyframes vcDesce{from{transform:translateY(-100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){.vcBar.min,.vcBar.aberta{animation:none}.vcBar.saindo{transition:none}}
 .wm{position:fixed;inset:0;z-index:900;pointer-events:none;opacity:.07;background-repeat:repeat}
 .wm[hidden]{display:none}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -2926,10 +2935,16 @@ function tsReinicia(){ TS_TOK=""; try{ if(window.turnstile&&TS_ID!=null) turnsti
 let CONTATO="";
 function aparelho(){const u=navigator.userAgent;const so=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"Outro";
   const nv=/Edg\//.test(u)?"Edge":/CriOS|Chrome\//.test(u)?"Chrome":/FxiOS|Firefox\//.test(u)?"Firefox":/Safari\//.test(u)?"Safari":"navegador";return so+" · "+nv}
+let vcT=0;
+function vcRecolhe(ms){clearTimeout(vcT);vcT=setTimeout(()=>{const B=$("vcBar");if(!B||B.hidden)return;
+  B.classList.add("saindo");setTimeout(()=>{B.classList.remove("saindo","aberta");B.classList.add("min");B.setAttribute("aria-label","Você está em Ver como. Toque para ver opções");document.body.classList.add("vcMin")},matchMedia("(prefers-reduced-motion:reduce)").matches?0:400)},ms)}
+document.addEventListener("click",e=>{const B=$("vcBar");if(!B||!B.classList.contains("min")||!e.target.closest("#vcBar"))return;
+  e.preventDefault();B.classList.remove("min");B.classList.add("aberta");B.removeAttribute("aria-label");vcRecolhe(5000)},true);
 function contaExtras(){
   try{rvFab()}catch(e){}
   try{protecao()}catch(e){}
   const vc=!!(EU&&EU.verComo); document.body.classList.toggle("vendoComo",vc); $("vcBar").hidden=!vc;
+  if(vc) vcRecolhe(3500);
   if(vc){ $("vcTxt").textContent=`Vendo como ${primeiroNome()} · ${EU.perfilNome||EU.perfil}`; $("vcTxt").title=`Você está vendo o painel como ${EU.nome||EU.email} (${EU.perfilNome||EU.perfil}), só leitura`; }
   const wm=$("wm"); if(EU&&(EU.perfil!=="admin"||vc)){ const tx=`${EU.nome||""} · ${EU.email} · ${new Date().toLocaleDateString("pt-BR")}`.replace(/[<&>"']/g,"");
     const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='420' height='220'><text x='10' y='120' transform='rotate(-22 210 110)' font-family='Arial' font-size='15' fill='%230F1E45'>${encodeURIComponent(tx)}</text></svg>`;
@@ -2939,8 +2954,8 @@ function contaExtras(){
 function protecao(){
   const dm=!!(EU&&EU.perfil==="demo"), prot=!!(EU&&(/^(demo|consulta|cliente)$/.test(EU.perfil)||EU.verComo));
   document.body.classList.toggle("ehDemo",dm); document.body.classList.toggle("protegido",prot);
-  const b=$("demoBar"); if(b){ b.hidden=!dm; b.style.top=(EU.verComo&&$("vcBar")&&$("vcBar").offsetHeight)?$("vcBar").offsetHeight+"px":"0";
-    requestAnimationFrame(()=>{const h=(EU&&EU.verComo&&$("vcBar")?$("vcBar").offsetHeight:0)+(dm?b.offsetHeight:0);document.body.style.setProperty("--barTopo",h+"px")}); if(dm){ const f=EU.expira?new Date(EU.expira):null;
+  const b=$("demoBar"); if(b){ b.hidden=!dm||!!(EU&&EU.verComo); b.style.top=(EU.verComo&&$("vcBar")&&$("vcBar").offsetHeight)?$("vcBar").offsetHeight+"px":"0";
+    requestAnimationFrame(()=>{const h=(EU&&EU.verComo&&$("vcBar")?$("vcBar").offsetHeight:0)+(dm&&!(EU&&EU.verComo)?b.offsetHeight:0);document.body.style.setProperty("--barTopo",h+"px")}); if(dm){ const f=EU.expira?new Date(EU.expira):null;
     b.innerHTML=`Acesso de demonstração · só dados públicos${f?` · termina em <b>${f.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})} às ${f.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</b>`:""}`;
     if(f&&!protecao.t){ const ms=f-Date.now(); if(ms>0&&ms<2147e6) protecao.t=setTimeout(()=>sessaoCaiu(),ms+3000) } } }
 }
