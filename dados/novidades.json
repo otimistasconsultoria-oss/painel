@@ -1,16 +1,77 @@
 {
-  "atualizado": "17/12/2026",
-  "itens": [
-    {"data": "17/12/2026", "para": "todos", "titulo": "Editais sem repetição", "texto": "O mesmo programa aparecia uma vez para cada estado. Agora vira um cartão só, com os estados dentro: a lista caiu de 2.508 itens para 570 programas. As listas mostram 20 por vez, com o botão Mostrar mais."},
-    {"data": "17/12/2026", "para": "todos", "titulo": "Sugestões de editais mais certeiras", "texto": "Editais de área genérica só aparecem para um cliente quando o texto fala da área dele. Para uma Santa Casa, por exemplo, saíram da lista notícias e editais de outros temas que antes entravam."},
-    {"data": "17/12/2026", "para": "todos", "titulo": "Links que abrem direto na informação", "texto": "Os botões do TransfereGov abrem direto no programa ou na proposta, sem parar na tela de acesso livre. No perfil do parlamentar, o link do Portal da Transparência já abre filtrado nas emendas dele."},
-    {"data": "17/12/2026", "para": "todos", "titulo": "Mapa com zoom e cidade ao passar o mouse", "texto": "O mapa das emendas ao Orçamento, também no Raio-X, ganhou botões de mais e menos, zoom pela rodinha do mouse ou com dois dedos, arrastar, e um balão com a cidade, o valor, as áreas e os autores."},
-    {"data": "17/12/2026", "para": "todos", "titulo": "Telas mais limpas: blocos que abrem e fecham", "texto": "Cada bloco das telas começa fechado e abre com um toque. No alto há Abrir tudo e Fechar tudo. Valores acima de R$ 1 bilhão aparecem em bi."},
-    {"data": "16/12/2026", "para": "todos", "titulo": "Emendas ao Orçamento 2027 por camadas", "texto": "Nova tela com o que cada parlamentar pediu e o que ficou, por área, ministério e cidade. Dá para ir de área para parlamentar e de parlamentar para destino, com Voltar, busca, mapa e a comparação entre quanto cabe e quanto foi pedido."},
-    {"data": "16/12/2026", "para": "todos", "titulo": "Ano e etapa das emendas, sempre atualizados", "texto": "A tela de Emendas ao Orçamento escolhe sozinha o ano e as etapas da votação (apresentadas, relatoria, autógrafo) e se atualiza todos os dias, sem lançamento manual."},
-    {"data": "16/12/2026", "para": "equipe", "titulo": "Acesso de demonstração", "texto": "Link com código para quem quer conhecer o painel: o pedido chega para aprovação, o acesso dura 72 horas, sem dados de clientes e com proteção de tela. Em Minha conta, Ver como demonstração mostra o que a pessoa vê."},
-    {"data": "14/12/2026", "para": "equipe", "titulo": "Registrar visita e Mural do cliente", "texto": "Visitas e conversas com gabinetes podem ser registradas e aparecem no mural do portal de cada cliente. Também entraram o mapa do Brasil dos editais e a vitrine de projetos da Lei Rouanet."},
-    {"data": "14/12/2026", "para": "todos", "titulo": "Minha conta e entrada nova", "texto": "Nova tela de entrada com os termos de uso e uma área Minha conta, com os aparelhos conectados."},
-    {"data": "10/12/2026", "para": "todos", "titulo": "Telas mais rápidas", "texto": "Telas já vistas abrem na hora e se atualizam em segundo plano."}
-  ]
+ "atualizado": "17/12/2026",
+ "itens": [
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Áreas e nomes de editais corrigidos",
+   "texto": "Programas de agricultura e desenvolvimento rural apareciam como Cultura por causa da palavra \"agricultura\" e eram sugeridos para clientes da área cultural. Agora vão para Trabalho e renda. Nomes que chegavam do TransfereGov com \"?\" no lugar do acento foram corrigidos."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Editais sem repetição",
+   "texto": "O mesmo programa aparecia uma vez para cada estado. Agora vira um cartão só, com os estados dentro: a lista caiu de 2.508 itens para 570 programas. As listas mostram 20 por vez, com o botão Mostrar mais."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Sugestões de editais mais certeiras",
+   "texto": "Editais de área genérica só aparecem para um cliente quando o texto fala da área dele. Para uma Santa Casa, por exemplo, saíram da lista notícias e editais de outros temas que antes entravam."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Links que abrem direto na informação",
+   "texto": "Os botões do TransfereGov abrem direto no programa ou na proposta, sem parar na tela de acesso livre. No perfil do parlamentar, o link do Portal da Transparência já abre filtrado nas emendas dele."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Mapa com zoom e cidade ao passar o mouse",
+   "texto": "O mapa das emendas ao Orçamento, também no Raio-X, ganhou botões de mais e menos, zoom pela rodinha do mouse ou com dois dedos, arrastar, e um balão com a cidade, o valor, as áreas e os autores."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Telas mais limpas: blocos que abrem e fecham",
+   "texto": "Cada bloco das telas começa fechado e abre com um toque. No alto há Abrir tudo e Fechar tudo. Valores acima de R$ 1 bilhão aparecem em bi."
+  },
+  {
+   "data": "16/12/2026",
+   "para": "todos",
+   "titulo": "Emendas ao Orçamento 2027 por camadas",
+   "texto": "Nova tela com o que cada parlamentar pediu e o que ficou, por área, ministério e cidade. Dá para ir de área para parlamentar e de parlamentar para destino, com Voltar, busca, mapa e a comparação entre quanto cabe e quanto foi pedido."
+  },
+  {
+   "data": "16/12/2026",
+   "para": "todos",
+   "titulo": "Ano e etapa das emendas, sempre atualizados",
+   "texto": "A tela de Emendas ao Orçamento escolhe sozinha o ano e as etapas da votação (apresentadas, relatoria, autógrafo) e se atualiza todos os dias, sem lançamento manual."
+  },
+  {
+   "data": "16/12/2026",
+   "para": "equipe",
+   "titulo": "Acesso de demonstração",
+   "texto": "Link com código para quem quer conhecer o painel: o pedido chega para aprovação, o acesso dura 72 horas, sem dados de clientes e com proteção de tela. Em Minha conta, Ver como demonstração mostra o que a pessoa vê."
+  },
+  {
+   "data": "14/12/2026",
+   "para": "equipe",
+   "titulo": "Registrar visita e Mural do cliente",
+   "texto": "Visitas e conversas com gabinetes podem ser registradas e aparecem no mural do portal de cada cliente. Também entraram o mapa do Brasil dos editais e a vitrine de projetos da Lei Rouanet."
+  },
+  {
+   "data": "14/12/2026",
+   "para": "todos",
+   "titulo": "Minha conta e entrada nova",
+   "texto": "Nova tela de entrada com os termos de uso e uma área Minha conta, com os aparelhos conectados."
+  },
+  {
+   "data": "10/12/2026",
+   "para": "todos",
+   "titulo": "Telas mais rápidas",
+   "texto": "Telas já vistas abrem na hora e se atualizam em segundo plano."
+  }
+ ]
 }

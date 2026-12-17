@@ -497,7 +497,7 @@ select,input[type=search]{border:1.5px solid var(--line);background:var(--panel)
 .hb .trk i{display:block;height:100%;border-radius:4px;transition:width .5s}
 .hb .val{text-align:right;font-weight:700;white-space:nowrap}
 .hb .val span{color:var(--muted);font-weight:500;font-size:12px;margin-left:4px}
-.hbr .cw .ph{flex-basis:28px;width:28px;height:28px;font-size:10px}
+.hbr .cw .ph{flex-basis:28px;width:28px;height:28px;font-size:11px}
 .empty{font-size:13px;color:var(--muted)}
 /* mapa */
 .mapwrap{display:grid;grid-template-columns:1fr;gap:12px;align-items:start}
@@ -910,7 +910,7 @@ body.modoCli [data-opk="cl"],body.modoCli #opTabs [data-tab="cl"],body.modoCli [
 body.modoCli [data-caminho],body.modoCli [data-plano],body.modoCli [data-ptl],body.modoCli [data-ofcli],body.modoCli [data-ofsen]{display:none!important}
 body:not(.ehAdmin) .soAdmin{display:none!important}
 /* Congresso (v14.9) */
-.ph.sm{width:30px;height:30px;font-size:10px}.ph.lg{width:56px;height:56px;font-size:15px;flex:0 0 56px}
+.ph.sm{width:30px;height:30px;font-size:11px}.ph.lg{width:56px;height:56px;font-size:15px;flex:0 0 56px}
 .semNav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.semNav b{font-size:16px;color:var(--ink)}
 .semF{display:grid;gap:6px;margin-bottom:6px}.semSo{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);font-weight:600}
 .semGrid{display:grid;gap:16px;min-width:0}@media (min-width:1100px){.semGrid{grid-template-columns:minmax(0,1fr) 320px}}
@@ -1499,7 +1499,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
  <form class="lgnBox" id="lgnForm" novalidate>
   <div class="lgnK">Otimistas · Painel de Captação</div>
   <p class="lgnPrevAv">Prévia da tela de entrada: nada é enviado daqui.</p>
-  <h1 id="lgnT">Entrar</h1>
+  <h1 id="lgnT">Acesse o painel</h1>
   <div class="lgnTabs"><button type="button" data-lgn="entrar" aria-pressed="true">Entrar</button><button type="button" data-lgn="cad" aria-pressed="false">Criar acesso</button></div>
   <label class="lgnCad">Nome<input id="lgNome" autocomplete="name"></label>
   <label>E-mail<input id="lgEmail" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false"></label>
@@ -1579,7 +1579,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
       <h1 class="iniOi" id="iniOi">Olá.</h1>
       <p class="iniProx" id="iniProx" aria-live="polite"></p>
       <div class="iniNums" id="iniNums"></div>
-      <div class="iniSemH"><h3 class="iniH">Esta semana</h3><div class="iniSemF" id="iniSemF" role="group" aria-label="Filtrar a semana"></div></div>
+      <div class="iniSemH"><h2 class="iniH">Esta semana</h2><div class="iniSemF" id="iniSemF" role="group" aria-label="Filtrar a semana"></div></div>
       <div class="iniSem" id="iniSem"></div>
       <h3 class="iniH">Continue de onde parou</h3>
       <div class="iniCont" id="iniCont"></div>
@@ -2765,7 +2765,7 @@ let LGN_M="entrar";
 function lgnModo(m){
   LGN_M=m; const L=$("lgn"); ["ent","cad","esq","nova"].forEach(c=>L.classList.remove(c)); L.classList.add(m==="entrar"?"ent":m);
   document.querySelectorAll("[data-lgn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lgn===m)));
-  $("lgnT").textContent={entrar:"Entrar",cad:"Criar acesso",esq:"Esqueci a senha",nova:"Criar senha nova"}[m];
+  $("lgnT").textContent={entrar:"Acesse o painel",cad:"Criar acesso",esq:"Esqueci a senha",nova:"Criar senha nova"}[m];
   $("lgGo").textContent={entrar:"Entrar",cad:"Enviar cadastro",esq:"Enviar código por e-mail",nova:"Salvar e entrar"}[m];
   $("lgSenL").textContent=m==="nova"?"Senha nova":"Senha";
   $("lgSenha").setAttribute("autocomplete",m==="entrar"?"current-password":"new-password");
@@ -4297,7 +4297,7 @@ async function carregaSemanaIni(forca){
 function opListaIni(){
   let op=st.op&&st.op.dados; if(!op){try{op=JSON.parse(store.get("otm-op2")||"null")}catch(e){}}
   if(!op||!op.lista) return [];
-  return op.lista.map(a=>Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a).filter(o=>!opVelha(o));
+  return op.lista.map(a=>ufCorrigeOp_(Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a)).filter(o=>!opVelha(o));
 }
 const SEM_TIPO={em:["Prazo de emenda","#E3262E","cal"],ed:["Edital","#B07800","op"],cg:["Congresso","#7A4DE8","sem"],pd:["Pendência","#1F6FEB","sem"]};
 function itensSemanaIni(){
@@ -4884,7 +4884,7 @@ document.addEventListener("click",e=>{
 function renderAtencoes(itens){
   const box=$("iniAtn"); if(!box) return; const at=[];
   let op=null; try{op=st.op&&st.op.dados||JSON.parse(store.get("otm-op2")||"null")}catch(e){}
-  if(op&&op.lista){const L=agrupaOp(op.lista.map(a=>Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a)), cl=getCli();
+  if(op&&op.lista){const L=agrupaOp(op.lista.map(a=>ufCorrigeOp_(Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a))), cl=getCli();
     const fecha=L.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7&&o.situacao!=="Previsto"}), fcli=fecha.filter(o=>cl.some(c=>serveG(o,c)));
     if(fcli.length) at.push(["#E3262E",fcli.length,`oportunidades fecham em até 7 dias e servem aos seus clientes`,fcli.slice(0,2).map(o=>o.titulo.slice(0,70)).join(" · "),"op","ab"]);
     const sv=L.filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveG(o,c)));
@@ -4917,7 +4917,7 @@ function serveOp(o,c){const cu=String(c.uf||"").toUpperCase();if(o.uf==="ND"||(o
   const as=areasDoTema(c.tema||"");if(!as.length||as.includes(o.area)||/^Projetos sociais/.test(o.area))return true;
   // v16.24: "Outras" só serve se o título ou o resumo falar da área do cliente (antes entrava tudo, até notícia de loteria)
   if(o.area!=="Outras")return false;const tx=nrm(o.titulo+" "+(o.trecho||""));return as.some(a=>OP_PAL[a]&&OP_PAL[a].test(tx))}
-var OP_PAL={"Saúde":/SAUDE|HOSPITA|SANTA CASA|\bSUS\b|MEDIC|CANCER|ONCOLOG|PACIENT|DOENC|FILANTROP|ENFERM/,"Cultura":/CULTUR|\bARTES?\b|ARTIST|MUSIC|TEATRO|DANCA|CINEMA|AUDIOVISU|PATRIMONIO|MUSEU|BIBLIOTEC|LEITURA/,"Educação":/EDUCA|ESCOLA|ENSINO|ALFABETIZ|PROFESSOR|ESTUDANT/,"Assistência social":/ASSISTENCIA SOCIAL|SUAS\b|\bIDOS|CRIANCA|ADOLESC|VULNERAB|POBREZA|FOME|POPULACAO DE RUA|DEFICIENCIA/,"Esporte":/ESPORT|ATLET|PARADESPORT/,"Meio ambiente":/AMBIENT|CLIMA|FLORESTA|BIOECONOM|SUSTENTAB|RECICLA|AGUA/,"Direitos humanos":/DIREITOS HUMANOS|MULHER|RACIAL|LGBT|INDIGEN|QUILOMBOL/,"Trabalho e renda":/TRABALHO|RENDA|EMPREG|ECONOMIA SOLIDARIA|QUALIFICACAO PROFISSIONAL/,"Ciência e inovação":/CIENCIA|PESQUISA|INOVACA|TECNOLOG/};
+var OP_PAL={"Saúde":/SAUDE|HOSPITA|SANTA CASA|\bSUS\b|MEDIC|CANCER|ONCOLOG|PACIENT|DOENC|FILANTROP|ENFERM/,"Cultura":/(?<!AGRI)CULTUR|\bARTES?\b|ARTIST|MUSIC|TEATRO|DANCA|CINEMA|AUDIOVISU|PATRIMONIO|MUSEU|BIBLIOTEC|LEITURA/,"Educação":/EDUCA|ESCOLA|ENSINO|ALFABETIZ|PROFESSOR|ESTUDANT/,"Assistência social":/ASSISTENCIA SOCIAL|SUAS\b|\bIDOS|CRIANCA|ADOLESC|VULNERAB|POBREZA|FOME|POPULACAO DE RUA|DEFICIENCIA/,"Esporte":/ESPORT|ATLET|PARADESPORT/,"Meio ambiente":/AMBIENT|CLIMA|FLORESTA|BIOECONOM|SUSTENTAB|RECICLA|AGUA/,"Direitos humanos":/DIREITOS HUMANOS|MULHER|RACIAL|LGBT|INDIGEN|QUILOMBOL/,"Trabalho e renda":/TRABALHO|RENDA|EMPREG|ECONOMIA SOLIDARIA|QUALIFICACAO PROFISSIONAL/,"Ciência e inovação":/CIENCIA|PESQUISA|INOVACA|TECNOLOG/};
 // v16.24: o mesmo programa vinha repetido uma vez por estado; agora vira um cartão só, com os estados dentro
 function agrupaOp(L){const m=new Map();L.forEach(o=>{const k=nrm(o.titulo)+"|"+nrm(o.orgao||"")+"|"+o.situacao;const g=m.get(k);if(g){g._g.push(o);if(o.uf&&!g._ufs.includes(o.uf))g._ufs.push(o.uf)}else m.set(k,Object.assign({},o,{_g:[o],_ufs:o.uf?[o.uf]:[]}))});
   return [...m.values()].map(g=>{g._ufs.sort();if(g._g.length>1){const ps=g._g.map(x=>x.prazo).filter(Boolean);if(ps.length)g.prazo=ps.sort((a,b)=>(diasAte(a)??999)-(diasAte(b)??999))[0]}return g})}
@@ -5200,7 +5200,14 @@ function ufNormaliza_(t) { return String(t || '').normalize('NFD').replace(/[̀-
 //  - estado citado no título manda (se o título fala de MT, é MT, mesmo que a busca tenha sido de SP)
 //  - "Nacional" só com sinal federal; sem estado e sem sinal federal vira ND (estado não identificado)
 //  - notícia de busca estadual sem estado no título fica marcada "estado deduzido pela busca (confirmar)"
+// v16.26: corrige acentos perdidos na origem e a área "Cultura" que vinha de "Agricultura"
+const OP_ACENTO=[[/A[?\uFFFD]ao\b/g,"Ação"],[/Inclus[?\uFFFD]o/g,"Inclusão"],[/usu[?\uFFFD]rios/g,"usuários"],[/[?\uFFFD]lcool/g,"álcool"],[/Tur[?\uFFFD]stic/g,"Turístic"],[/Comiss[?\uFFFD]/g,"Comissão"],[/ [?\uFFFD] /g," – "]];
+function opLimpa_(o){if(!o||o._limpo)return o;o._limpo=1;
+  if(/[?\uFFFD]/.test(o.titulo||""))OP_ACENTO.forEach(([r,t])=>{o.titulo=String(o.titulo).replace(r,t)});
+  if(o.area==="Cultura"){const t=nrm(o.titulo+" "+(o.orgao||""));if(/AGRICULT|AGRARI|RURAL|AGROPEC|PESCA|PECUAR/.test(t)&&!/(?<!AGRI)CULTUR|\bARTES?\b|MUSIC|TEATRO|PATRIMONIO|MUSEU|BIBLIOTEC|FUNARTE|LEITURA/.test(t))o.area="Trabalho e renda"}
+  return o}
 function ufCorrigeOp_(o) {
+  opLimpa_(o);
   if (!o || /^(Calend|Programa Transferegov|Diário|Página oficial)/.test(String(o.tipo || '')) || o.municipio) return o;
   const tit = String(o.titulo || ''), org = String(o.orgao || '');
   let f = ufsTexto_(tit);
