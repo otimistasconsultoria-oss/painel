@@ -1,0 +1,22 @@
+name: Diagnostico links TransfereGov
+on: workflow_dispatch
+jobs:
+  testar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Testar enderecos
+        run: |
+          B=https://discricionarias.transferegov.sistema.gov.br/voluntarias
+          for u in \
+            "$B/programa/ConsultarPrograma/ResultadoDaConsultaDeProgramaDeConvenioDetalharPrograma.do?idPrograma=56193&Usr=guest&Pwd=guest" \
+            "$B/programa/ConsultarPrograma/ResultadoDaConsultaDeProgramaDeConvenioDetalharPrograma.do?idPrograma=56193" \
+            "$B/programa/DetalharPrograma/DetalharPrograma.do?id=56193&Usr=guest&Pwd=guest" \
+            "$B/ConsultarPrograma/ResultadoDaConsultaDeProgramaDetalharPrograma.do?idPrograma=56193&Usr=guest&Pwd=guest" \
+            "$B/programa/ConsultarProgramaPorCodigo/ConsultarProgramaPorCodigo.do?codigoPrograma=4000020260003&Usr=guest&Pwd=guest" \
+            "$B/ConsultarProposta/PreenchaOsDadosDaConsultaDeProposta.do?Usr=guest&Pwd=guest" ; do
+            echo "=== $u"
+            curl -sL -m 40 -c /tmp/ck -b /tmp/ck -A "Mozilla/5.0" -o /tmp/p.html -w "HTTP %{http_code} bytes %{size_download} final %{url_effective}\n" "$u" || true
+            grep -o "<title>[^<]*" /tmp/p.html | head -1
+            grep -oiE "PMQ[^<]{0,60}|Programa PMQ|Acesso livre|Entrar com gov.br|Login[^<]{0,30}|4000020260003" /tmp/p.html | sort | uniq -c | head -6
+            sed -e 's/<[^>]*>/ /g' /tmp/p.html | tr -s ' \n' | head -c 600; echo
+          done
