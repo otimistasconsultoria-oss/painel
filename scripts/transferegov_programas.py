@@ -294,7 +294,7 @@ def main():
             uf, nat, v = pega(r, P['uf']).upper(), pega(r, P['nat']), valor(pega(r, P['vg'])) or valor(pega(r, P['vr']))
             d = data(pega(r, P['dia']))
             item = [pega(r, P['nome']), uf, pega(r, P['mun']), round(v, 2), pega(r, P['sit']), br(d), 1 if eh_osc(nat) and not re.search(r'PUBLICA|MUNICIP|ESTAD', norm(nat)) else 0,
-                    re.sub(r'\s+', ' ', pega(r, P['obj']))[:180]]
+                    re.sub(r'\s+', ' ', pega(r, P['obj']))[:180], pega(r, P['id'])]   # id da proposta: para abrir a proposta direto no TransfereGov
             for g in gs:
                 pg = progs[g]
                 pg['qtd'] += 1
@@ -322,7 +322,7 @@ def main():
     gerado = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     with open(os.path.join(SAIDA, 'transferegov-programas.json'), 'w', encoding='utf-8') as f:
         json.dump({'gerado': gerado, 'fonte': 'TransfereGov · dados abertos (repositorio.dados.gov.br/seges/detru)', 'avisos': DIAG['avisos'],
-                   'campos_props': ['proponente', 'uf', 'municipio', 'valor', 'situacao', 'data', 'osc', 'objeto'], 'programas': saida},
+                   'campos_props': ['proponente', 'uf', 'municipio', 'valor', 'situacao', 'data', 'osc', 'objeto', 'id_proposta'], 'programas': saida},
                   f, ensure_ascii=False, separators=(',', ':'))
     DIAG['gerado'] = gerado
     with open(os.path.join(SAIDA, 'transferegov-diagnostico.json'), 'w', encoding='utf-8') as f:
