@@ -89,8 +89,9 @@ def main():
                 js = pega(u)
             except Exception as ex:
                 print('DIAG js erro', u, ex); continue
-            for m in re.finditer(r'codPL|momentos|emendas-loa', js):
-                print('DIAG js', u[-60:], repr(js[max(0, m.start() - 220):m.start() + 220])); break
+            if 'emendas-loa' not in u: continue
+            for m in list(re.finditer(r'codPL|numMomento|emendas-loa/|ano', js))[:14]:
+                print('DIAG js', repr(js[max(0, m.start() - 260):m.start() + 200]))
         for t in ('codPL', 'data-ano', 'ano=', 'emendas'):
             for m in list(re.finditer(t, h))[:3]:
                 print('DIAG html', t, repr(h[max(0, m.start() - 120):m.start() + 160]))
