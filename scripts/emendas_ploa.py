@@ -78,6 +78,23 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     autores, orgaos = lista('autores'), lista('orgaos')
     print('autores: %d · órgãos: %d' % (len(autores), len(orgaos)), file=sys.stderr)
+    if os.environ.get('DIAG') == '4':   # onde a página acha o codPL
+        h = pega(BASE + 'emendas?ano=2027')
+        srcs = re.findall(r'<script[^>]+src=["\']([^"\']+)', h); print('DIAG srcs', srcs[:30])
+        for u in srcs:
+            if u.startswith('//'): u = 'https:' + u
+            elif u.startswith('/'): u = 'https://www.camara.leg.br' + u
+            if 'camara.leg.br' not in u: continue
+            try:
+                js = pega(u)
+            except Exception as ex:
+                print('DIAG js erro', u, ex); continue
+            for m in re.finditer(r'codPL|momentos|emendas-loa', js):
+                print('DIAG js', u[-60:], repr(js[max(0, m.start() - 220):m.start() + 220])); break
+        for t in ('codPL', 'data-ano', 'ano=', 'emendas'):
+            for m in list(re.finditer(t, h))[:3]:
+                print('DIAG html', t, repr(h[max(0, m.start() - 120):m.start() + 160]))
+        return
     if os.environ.get('DIAG') == '3':   # como achar o codPL de cada ano
         for y in ('2025', '2026', '2027', '2028'):
             try:
