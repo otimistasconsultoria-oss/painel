@@ -114,7 +114,7 @@ def le_rouanet():
     json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     sem = sum(1 for v in out.values() if not v["loc"])
     print(f"Rouanet: {len(out)} empresas; {novas} consultas novas de CNPJ ({falhas} sem resposta); {sem} ainda sem cidade")
-    if falhas and falhas == novas:
+    if novas >= 5 and falhas == novas:
         avisos.append("Consulta pública de CNPJ não respondeu nesta rodada")
     return out
 

@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "todos",
+   "titulo": "Empresas que podem incentivar, agora com mapa e gráficos",
+   "texto": "A tela ganhou o mapa das cidades com empresas (a do cliente em destaque), os setores em barras (toque para filtrar), o ranking de quem mais já incentivou a Rouanet no estado e uma calculadora: digite o Imposto de Renda da empresa e veja quanto ela pode destinar em cada lei."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
    "titulo": "Empresas que podem incentivar",
    "texto": "Nova tela com empresas de lucro real perto de cada cliente, para captar por leis de incentivo e fundos (Rouanet, Esporte, Criança, Idoso, PRONON e PRONAS). Junta as empresas com incentivo fiscal da SUDENE e as que já patrocinaram pela Lei Rouanet, com cidade, setor e quanto já incentivaram. Só dados públicos, atualizados toda semana."
   },

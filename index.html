@@ -1285,6 +1285,28 @@ body.modoCli [data-envios]{display:none!important}
 </style>
 <style id="v1612">
 /* v16.27 · Empresas que podem incentivar */
+.empKs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
+.empKs div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.empKs div.dest{border-color:#E3262E;background:rgba(227,38,46,.05)}
+.empKs b{display:block;font-size:28px;line-height:1.05;color:var(--ink);font-variant-numeric:tabular-nums}
+.empKs span{font-size:13px;color:var(--muted)}
+.empGr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+@media (max-width:860px){.empGr{grid-template-columns:minmax(0,1fr)}}
+.empBox{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);min-width:0}
+.empBox h3{margin:0 0 8px;font-size:16px}
+.empMapa .mapZ{position:relative}
+.empBar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;font:inherit;text-align:left;background:none;border:0;border-radius:10px;padding:7px 6px;cursor:pointer;color:var(--ink)}
+.empBar.sem{cursor:default}.empBar:not(.sem):hover,.empBar.on{background:var(--track,#EEF2F8)}
+.empBar .t{font-size:14px;line-height:1.25;overflow:hidden}.empBar .t small{display:block;color:var(--muted);font-size:12px}
+.empBar .b{height:10px;background:var(--track,#EEF2F8);border-radius:5px;overflow:hidden}.empBar .b i{display:block;height:100%;background:#F08C00;border-radius:5px}
+.empBar.on .b i{background:#E3262E}.empBar b{font-size:14px;font-variant-numeric:tabular-nums}
+.empIr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:4px 0 10px}
+.empIr input{font:inherit;font-size:18px;font-weight:700;width:180px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg,#fff);color:var(--ink);font-variant-numeric:tabular-nums}
+.empLei{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border-radius:10px}
+.empLei.sim{background:rgba(0,163,92,.09)}.empLei .t{font-size:14px}.empLei .t small{color:var(--muted)}
+.empLei .b{height:10px;background:var(--track,#EEF2F8);border-radius:5px;overflow:hidden}.empLei .b i{display:block;height:100%;border-radius:5px}
+.empLei b{font-size:14px;font-variant-numeric:tabular-nums}
+.empTot{margin:10px 0 0;font-size:14px}.empTot b{font-size:18px;color:#00A35C}
 .empLeis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 16px}
 .empLeis div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
 .empLeis div.sim{border-color:#00A35C;background:rgba(0,163,92,.07)}
@@ -5300,38 +5322,73 @@ async function abreNov(){const B=$("novBody");if(!B)return;const L=await carrega
 setTimeout(contaNov,2500);
 
 
-// ======== v16.27 · EMPRESAS QUE PODEM INCENTIVAR (dados públicos: SUDENE + incentivadores da Rouanet) ========
-st.emp={d:null,cli:"",q:"",so:"",uf:"",lim:20};
-const EMP_LEIS=[["Rouanet (cultura)","4%","Cultura"],["Esporte","2%","Esporte"],["Fundo da Criança","1%","Assistência social"],["Fundo da Pessoa Idosa","1%","Assistência social"],["PRONON (câncer)","1%","Saúde"],["PRONAS/PCD","1%","Saúde"]];
-const fmtE=v=>v>=1e9?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=1e6?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`;
+// ======== v16.28 · EMPRESAS QUE PODEM INCENTIVAR (dados públicos: SUDENE + incentivadores da Rouanet), com mapa, setores, ranking e calculadora ========
+st.emp={d:null,cli:"",q:"",so:"",uf:"",setor:"",lim:12,ir:1000000};
+const EMP_LEIS=[["Rouanet (cultura)",.04,"Cultura","#7C4DFF"],["Esporte",.02,"Esporte","#F08C00"],["Fundo da Criança",.01,"Assistência social","#00A35C"],["Fundo da Pessoa Idosa",.01,"Assistência social","#0E9F9A"],["PRONON (câncer)",.01,"Saúde","#E3262E"],["PRONAS/PCD",.01,"Saúde","#D6336C"]];
+const fmtE=v=>(v=Math.round(v))>=999.5e6?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=999500?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:v>=1e3?`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`:`R$ ${v.toLocaleString("pt-BR")}`;
+const fmtE_velho=v=>v>=1e9?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=1e6?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:v>=1e3?`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`:`R$ ${Math.round(v).toLocaleString("pt-BR")}`;
+const empK=(m,u)=>String(m||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")+"|"+u;
 async function abreEmp(){const B=$("empBody");if(!B)return;
   if(!st.emp.d){try{const r=await dfJson("empresas-incentivadoras.json");const C=r.campos;r.lista=r.lista.map(a=>Object.fromEntries(C.map((k,i)=>[k,a[i]])));st.emp.d=r}catch(e){B.innerHTML=`<p class="empty">${e.message==="semdados"?"A base de empresas está sendo montada. Volte em alguns minutos.":"Não consegui ler a base de empresas agora."}</p>`;return}}
   renderEmp()}
-function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const cl=getCli(),E=st.emp;
-  if(!E.cli&&cl.length&&!E.ini){E.ini=1;E.cli=cl[0].id}
-  const c=cl.find(x=>x.id===E.cli),cu=c?String(c.uf||"").toUpperCase():E.uf,as=c?areasDoTema(c.tema||""):[],q=nrm(E.q);
+function empEscopo(){const d=st.emp.d,E=st.emp,cl=getCli();if(!E.cli&&cl.length&&!E.ini){E.ini=1;E.cli=cl[0].id}
+  const c=cl.find(x=>x.id===E.cli),cu=c?String(c.uf||"").toUpperCase():E.uf,q=nrm(E.q);
+  const base=d.lista.filter(e=>(!cu||e.uf===cu)&&(!E.so||(E.so==="su"?e.sudene:e.rouanet>0))&&(!q||nrm(e.nome+" "+e.municipio+" "+e.setor+" "+e.cnpj).includes(q)));
+  return {c,cu,cl,base,L:E.setor?base.filter(e=>(e.setor||"Outros")===E.setor):base}}
+function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const E=st.emp,{c,cu,cl,base,L}=empEscopo(),as=c?areasDoTema(c.tema||""):[];
   const mesma=(a,b)=>nrm(a).replace(/[^A-Z]/g,"")===nrm(b).replace(/[^A-Z]/g,"");
-  let L=d.lista.filter(e=>(!cu||e.uf===cu)&&(!E.so||(E.so==="su"?e.sudene:e.rouanet>0))&&(!q||nrm(e.nome+" "+e.municipio+" "+e.setor+" "+e.cnpj).includes(q)));
   L.sort((a,b)=>(c?(mesma(b.municipio,c.cidade)-mesma(a.municipio,c.cidade)):0)||((b.rouanet>0)-(a.rouanet>0))||(b.rouanet-a.rouanet)||(b.empregos-a.empregos));
-  const naCid=c?L.filter(e=>mesma(e.municipio,c.cidade)):[],resto=c?L.filter(e=>!mesma(e.municipio,c.cidade)):L;
+  const naCid=c?L.filter(e=>mesma(e.municipio,c.cidade)):[],ro=L.filter(e=>e.rouanet>0),su=L.filter(e=>e.sudene),totRo=ro.reduce((s,e)=>s+e.rouanet,0);
+  const set={};base.forEach(e=>{const k=e.setor||"Outros";set[k]=(set[k]||0)+1});const S=Object.entries(set).sort((a,b)=>b[1]-a[1]).slice(0,8),sMax=Math.max(1,...S.map(x=>x[1]));
+  const top=ro.slice().sort((a,b)=>b.rouanet-a.rouanet).slice(0,8),tMax=Math.max(1,...top.map(e=>e.rouanet));
   const ufs=[...new Set(d.lista.map(e=>e.uf))].filter(Boolean).sort();
+  const ir=Math.max(0,+E.ir||0);
   const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(tc(e.municipio||""))}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(e.setor):""}${e.porte?" · "+esc(/DEMAIS/i.test(e.porte)?"não é ME nem EPP":/EPP|PEQUENO/i.test(e.porte)?"pequeno porte":/ME\b|MICRO/i.test(e.porte)?"microempresa":e.porte):""}</div>
     <div class="tg">${e.rouanet>0?`<span class="ro">Já incentivou a Rouanet: ${fmtE(e.rouanet)}</span>`:""}${e.sudene?`<span class="su">SUDENE: ${esc(e.sudene)}${e.sudene_ano?" ("+e.sudene_ano+")":""}</span>`:""}${e.empregos?`<span>${e.empregos.toLocaleString("pt-BR")} empregos diretos</span>`:""}</div>
     <div class="m" style="margin-top:6px">CNPJ ${esc(String(e.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"))}</div></article>`;
-  const lista=(T,arr)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 20 de ${arr.length-E.lim}</button>`:""}`:"";
-  B.innerHTML=`<p class="sub" style="margin:0 0 10px">Só empresas tributadas pelo <b>lucro real</b> podem abater do Imposto de Renda o que destinam a projetos. Quanto cada uma pode destinar, por lei, em % do imposto devido:</p>
-    <div class="empLeis">${EMP_LEIS.map(([n,p,a])=>`<div class="${as.includes(a)?"sim":""}"><b>${p}</b><span>${n}</span></div>`).join("")}</div>
-    ${cl.length?`<div class="empCli" role="group" aria-label="Cliente">${cl.map(x=>`<button type="button" data-empcli="${esc(x.id)}" aria-pressed="${x.id===E.cli}">${esc(x.nome)}</button>`).join("")}<button type="button" data-empcli="" aria-pressed="${!E.cli}">Sem cliente</button></div>`:""}
+  const lista=(T,arr,k)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 12 de ${arr.length-E.lim}</button>`:""}`:"";
+  B.innerHTML=`${cl.length?`<div class="empCli" role="group" aria-label="Cliente">${cl.map(x=>`<button type="button" data-empcli="${esc(x.id)}" aria-pressed="${x.id===E.cli}">${esc(x.nome)}</button>`).join("")}<button type="button" data-empcli="" aria-pressed="${!E.cli}">Sem cliente</button></div>`:""}
+    <div class="empKs">
+      <div><b>${L.length.toLocaleString("pt-BR")}</b><span>empresas ${cu?"em "+esc(cu):"no Brasil"}${E.setor?" · "+esc(E.setor):""}</span></div>
+      ${c?`<div class="dest"><b>${naCid.length}</b><span>na cidade do cliente (${esc(tc(c.cidade||""))})</span></div>`:""}
+      <div><b>${ro.length}</b><span>já incentivaram a Rouanet · ${fmtE(totRo)}</span></div>
+      <div><b>${su.length}</b><span>com incentivo da SUDENE</span></div></div>
+    <div class="empGr">
+      <section class="empBox"><h3>Onde estão</h3><div id="empMapa" class="empMapa"><p class="sub">Carregando o mapa…</p></div><p class="plNota">Cada bolinha é uma cidade; quanto maior, mais empresas. ${c?"O anel vermelho é a cidade do cliente. ":""}Passe o mouse para ver os nomes.</p></section>
+      <section class="empBox"><h3>Setores</h3><p class="plNota" style="margin-top:0">Toque num setor para filtrar.</p>${S.map(([k,n])=>`<button type="button" class="empBar${E.setor===k?" on":""}" data-empsetor="${esc(k)}"><span class="t">${esc(k)}</span><span class="b"><i style="width:${(n/sMax*100).toFixed(1)}%"></i></span><b>${n}</b></button>`).join("")}${E.setor?`<button type="button" class="iniMais" data-empsetor="">Todos os setores</button>`:""}</section></div>
+    <div class="empGr">
+      <section class="empBox"><h3>Quanto uma empresa pode destinar</h3><p class="plNota" style="margin-top:0">Digite o Imposto de Renda que a empresa paga por ano. ${as.length?"Em destaque, o que combina com a área do cliente.":""}</p>
+        <label class="empIr">IR devido por ano <input type="text" inputmode="numeric" id="empIr" value="${ir.toLocaleString("pt-BR")}" aria-label="Imposto de Renda devido por ano"></label>
+        ${EMP_LEIS.map(([n,p,a,cor])=>`<div class="empLei${as.includes(a)?" sim":""}"><span class="t">${n} <small>${(p*100).toLocaleString("pt-BR")}%</small></span><span class="b"><i style="width:${p/.04*100}%;background:${cor}"></i></span><b>${fmtE(ir*p)}</b></div>`).join("")}
+        <p class="empTot">Somando tudo, até <b>${fmtE(ir*.10)}</b> por ano (cerca de 10% do imposto), sem custo para a empresa.</p></section>
+      <section class="empBox"><h3>Quem mais já incentivou ${cu?"em "+esc(cu):""}</h3><p class="plNota" style="margin-top:0">Pela Lei Rouanet, valor somado desde 1992.</p>${top.length?top.map(e=>`<div class="empBar sem"><span class="t">${esc(e.nome.length>34?e.nome.slice(0,32)+"…":e.nome)}<small>${esc(tc(e.municipio||""))}</small></span><span class="b"><i style="width:${(e.rouanet/tMax*100).toFixed(1)}%;background:#1F3FA0"></i></span><b>${fmtE(e.rouanet)}</b></div>`).join(""):`<p class="empty">Nenhuma empresa desta base incentivou a Rouanet ${cu?"em "+esc(cu):""}.</p>`}</section></div>
     <div class="empF"><input type="search" id="empQ" placeholder="Buscar empresa, cidade ou setor" value="${esc(E.q)}" aria-label="Buscar empresa">
       ${c?"":`<select id="empUf" aria-label="Estado"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${E.uf===u?"selected":""}>${u}</option>`).join("")}</select>`}
       <select id="empSo" aria-label="Sinal de lucro real"><option value="">Todos os sinais</option><option value="ro" ${E.so==="ro"?"selected":""}>Já incentivou a Rouanet</option><option value="su" ${E.so==="su"?"selected":""}>Incentivo da SUDENE</option></select></div>
-    ${c?`<p class="sub" style="margin:0 0 4px"><b>${esc(c.nome)}</b> · ${esc(tc(c.cidade||""))}/${esc(cu)}${c.tema?" · "+esc(c.tema):""}. Em verde, as leis que combinam com a área do cliente.</p>`:""}
-    ${L.length?(c?lista(`Na cidade (${esc(tc(c.cidade||""))})`,naCid)+lista(`No estado (${esc(cu)})`,resto):lista("Empresas",resto)):`<p class="empty">Nenhuma empresa com sinal público de lucro real ${cu?"em "+esc(cu):""} nesta base. A base cobre a área da SUDENE e quem já incentivou a Rouanet.</p>`}
-    <p class="calNota">Fontes públicas: SUDENE (incentivos aprovados, atualizada todo dia), SALIC (empresas que já incentivaram a Rouanet) e cadastro público de CNPJ. Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
-  const qi=$("empQ");if(qi)qi.addEventListener("input",()=>{E.q=qi.value;E.lim=20;clearTimeout(E.t);E.t=setTimeout(()=>{renderEmp();const n=$("empQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)});
+    ${L.length?(c?lista(`Na cidade (${esc(tc(c.cidade||""))})`,naCid)+lista(`No estado (${esc(cu)})`,L.filter(e=>!mesma(e.municipio,c.cidade))):lista("Empresas",L)):`<p class="empty">Nenhuma empresa com sinal público de lucro real ${cu?"em "+esc(cu):""} nesta base. Ela cobre a área da SUDENE (Nordeste, norte de Minas e Espírito Santo) e quem já incentivou a Rouanet.</p>`}
+    <p class="calNota">Fontes públicas: SUDENE (incentivos aprovados, atualizada todo dia), SALIC (empresas que já incentivaram a Rouanet) e cadastro público de CNPJ. Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. Os percentuais são os limites legais sobre o IR devido; o valor real depende da apuração de cada empresa. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
+  const qi=$("empQ");if(qi)qi.addEventListener("input",()=>{E.q=qi.value;E.lim=12;clearTimeout(E.t);E.t=setTimeout(()=>{renderEmp();const n=$("empQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},300)});
+  const ii=$("empIr");if(ii)ii.addEventListener("input",()=>{E.ir=+ii.value.replace(/\D/g,"")||0;clearTimeout(E.ti);E.ti=setTimeout(()=>{const p=ii.selectionStart;renderEmp();const n=$("empIr");if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}},500)});
+  empMapa(L,c);
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-empcli]");if(b){st.emp.cli=b.dataset.empcli;st.emp.lim=20;renderEmp();return}if(e.target.closest("[data-empmais]")){st.emp.lim+=20;renderEmp()}});
-document.addEventListener("change",e=>{if(e.target.id==="empUf"){st.emp.uf=e.target.value;st.emp.lim=20;renderEmp()}if(e.target.id==="empSo"){st.emp.so=e.target.value;st.emp.lim=20;renderEmp()}});
+async function empMapa(L,c){const B=$("empMapa");if(!B)return;const d=st.emp.d,co=d.coords||{};let M;try{M=await malhaBR()}catch(e){B.innerHTML=`<p class="sub">Não consegui carregar o mapa do IBGE agora.</p>`;return}
+  const cid={};L.forEach(e=>{const k=empK(e.municipio,e.uf);if(!co[k])return;const x=cid[k]||(cid[k]={n:0,ro:0,nm:[],m:e.municipio,u:e.uf});x.n++;x.ro+=e.rouanet||0;if(x.nm.length<4)x.nm.push(e.nome)});
+  const ck=c?empK(c.cidade,String(c.uf||"").toUpperCase()):"",pts=Object.entries(cid).sort((a,b)=>b[1].n-a[1].n),mx=Math.max(1,...pts.map(p=>p[1].n)),T=st.pl.tips=st.pl.tips||{};
+  const uf=c?String(c.uf||"").toUpperCase():st.emp.uf;
+  pts.forEach(([k,x],i)=>{T["e"+i]=`<b>${esc(tc(x.m))}/${esc(x.u)}</b><span>${x.n} empresa${x.n===1?"":"s"}${x.ro?" · "+fmtE(x.ro)+" já na Rouanet":""}</span><span class="mt">${x.nm.map(esc).join("<br>")}${x.n>4?"<br>e mais "+(x.n-4):""}</span>`});
+  let vb=`0 0 ${M.W} ${M.H.toFixed(0)}`;const fe=uf&&M.feats.find(f=>f.uf===uf);
+  if(fe){const xs=[],ys=[];fe.d.replace(/([\d.]+) ([\d.]+)/g,(m,a,b)=>{xs.push(+a);ys.push(+b)});const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),p=Math.max(x1-x0,y1-y0)*.12;vb=`${(x0-p).toFixed(1)} ${(y0-p).toFixed(1)} ${(x1-x0+2*p).toFixed(1)} ${(y1-y0+2*p).toFixed(1)}`}
+  const k0=fe?M.W/(+vb.split(" ")[2]):1;
+  B.innerHTML=`<div class="mapZ"><svg class="plSvg" viewBox="${vb}" data-vb="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa das empresas por cidade" style="width:100%;max-height:380px;touch-action:pan-y">
+    ${M.feats.map(f=>`<path d="${f.d}" fill="${f.uf===uf?"#E8EEFF":"#F1F4F9"}" stroke="${f.uf===uf?"#1F3FA0":"#fff"}" stroke-width="${f.uf===uf?1.6:1}" vector-effect="non-scaling-stroke"></path>`).join("")}
+    ${pts.map((p,i)=>[p,i]).reverse().map(([[k,x],i])=>{const [la,lo]=co[k],[px,py]=M.proj(lo,la),r=(2+Math.sqrt(x.n/mx)*12)/Math.pow(k0,.75);
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(2)}" data-r="${(r*Math.pow(k0,.75)).toFixed(2)}" data-tip="e${i}" fill="${x.ro?"rgba(31,63,160,.62)":"rgba(240,140,0,.62)"}" stroke="${k===ck?"#E3262E":"#fff"}" stroke-width="${k===ck?2.5:.8}" vector-effect="non-scaling-stroke"></circle>`}).join("")}</svg>
+    <div class="mapZb"><button type="button" data-mapz="1" aria-label="Aproximar">+</button><button type="button" data-mapz="-1" aria-label="Afastar">−</button><button type="button" data-mapz="0" aria-label="Ver o Brasil inteiro" title="Brasil inteiro">⤢</button></div><div class="mapTip" hidden></div></div>
+    <div class="plMapL"><span><i style="background:rgba(31,63,160,.62);border-radius:50%"></i>Tem empresa que já incentivou a Rouanet</span><span><i style="background:rgba(240,140,0,.62);border-radius:50%"></i>Só incentivo da SUDENE</span></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-empcli]");if(b){st.emp.cli=b.dataset.empcli;st.emp.setor="";st.emp.lim=12;renderEmp();return}
+  const s=e.target.closest("[data-empsetor]");if(s){st.emp.setor=st.emp.setor===s.dataset.empsetor?"":s.dataset.empsetor;st.emp.lim=12;renderEmp();return}
+  if(e.target.closest("[data-empmais]")){st.emp.lim+=12;renderEmp()}});
+document.addEventListener("change",e=>{if(e.target.id==="empUf"){st.emp.uf=e.target.value;st.emp.setor="";st.emp.lim=12;renderEmp()}if(e.target.id==="empSo"){st.emp.so=e.target.value;st.emp.lim=12;renderEmp()}});
 
 // ======== FINANCIADORES PRIVADOS ========
 st.fin={d:null,tipo:"",q:"",so:"",lim:20,carregando:false};
