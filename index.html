@@ -1284,6 +1284,25 @@ body.modoCli [data-envios]{display:none!important}
 .tgPI b.v{white-space:nowrap;text-align:right}.fnsC{margin-top:6px;font-size:12.5px;color:var(--muted);background:var(--tint);border-radius:10px;padding:5px 9px;display:inline-block}.fnsC b{color:var(--win)}.fnsC b.am,.fnsRes b.am{color:var(--sup)}.fnsC span{font-size:11.5px}.fnsRes{display:flex;flex-direction:column;gap:3px;background:var(--tint);border:1px solid var(--line);border-left:4px solid var(--win);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:13.5px}.fnsRes.inst{border-left-color:var(--brand)}.fnsRes small{color:var(--muted);font-size:11.5px}.fnsRes ul{margin:6px 0 0;padding-left:18px;font-size:12.5px}.estCt{display:block;margin-top:2px}.estCt a{color:var(--brand);text-decoration:none;margin-right:6px}.estUfG{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.estUfI{border:1px solid var(--line);border-radius:12px;padding:9px 11px;display:flex;flex-direction:column;gap:2px;font-size:13px}.estUfI small{color:var(--muted)}.estUfI a{color:var(--brand);text-decoration:none;word-break:break-all}.tgPI .w{grid-column:1/-1}.tgPS{display:flex;gap:5px;flex-wrap:wrap}.tgPI .o{grid-column:1/-1;color:var(--muted);font-size:12px}
 </style>
 <style id="v1612">
+/* v16.27 · Empresas que podem incentivar */
+.empLeis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 16px}
+.empLeis div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
+.empLeis div.sim{border-color:#00A35C;background:rgba(0,163,92,.07)}
+.empLeis b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
+.empLeis span{font-size:13px;color:var(--muted)}
+.empCli{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.empCli button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer}
+.empCli button[aria-pressed=true]{background:var(--brand,#1F3FA0);border-color:var(--brand,#1F3FA0);color:#fff}
+.empF{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.empF input{flex:1 1 240px;min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--panel);color:var(--ink)}
+.empF select{min-height:44px;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--panel);color:var(--ink)}
+.empL{display:grid;gap:10px}
+.empC{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.empC h4{margin:0 0 4px;font-size:16px;line-height:1.3}
+.empC .m{font-size:14px;color:var(--muted)}
+.empC .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.empC .tg span{font-size:13px;font-weight:600;border-radius:8px;padding:3px 9px;background:var(--track,#EEF2F8);color:var(--ink)}
+.empC .tg .su{background:#FFF3D6;color:#7A4B00}.empC .tg .ro{background:#E8F0FF;color:#1F3FA0}
+.empH{margin:18px 0 8px;font-size:15px}
 /* v16.25 · Novidades e atualizações */
 .sbNov{position:relative}.sbNovN{position:absolute;right:10px;top:10px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#E3262E;color:#fff;font-size:12px;line-height:20px;text-align:center}
 .novL{list-style:none;margin:0;padding:0;counter-reset:nv}
@@ -1554,7 +1573,8 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <button data-view="op" data-optab="cl">Por cliente<small>O que serve a cada instituição</small></button>
     <button data-view="tg">Programas do TransfereGov<small>Abertos a OSC, com as propostas já enviadas</small></button>
     <button data-view="fin">Financiadores privados<small>Institutos, fundações e empresas: sites e editais</small></button>
-    <button data-view="rou">Lei Rouanet<small>Quem incentiva e comparador de projeto</small></button></div>
+    <button data-view="rou">Lei Rouanet<small>Quem incentiva e comparador de projeto</small></button>
+    <button data-view="emp">Empresas que podem incentivar<small>Lucro real perto do cliente: SUDENE e quem já incentivou</small></button></div>
   <div class="sbGrp"><p class="sbG">Eleições 2026</p>
     <button data-view="ap">Resultado<small>Eleitos, votação e renovação</small></button>
     <button data-view="vt">Votos por cidade<small>Onde cada candidato foi votado</small></button>
@@ -1677,6 +1697,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <section class="card" id="plCard" data-vw="pl" style="margin-bottom:14px"><div id="plBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="tgCard" data-vw="tg" style="margin-bottom:14px"><div id="tgBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="estCard" data-vw="est" style="margin-bottom:14px"><div id="estBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="empCard" data-vw="emp" style="margin-bottom:14px"><div id="empBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="novCard" data-vw="nov" style="margin-bottom:14px"><div id="novBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="gabCard" data-vw="gab" style="margin-bottom:14px"><div id="gabBody"><p class="sub">Carregando…</p></div></section>
@@ -4362,6 +4383,7 @@ const VIEWS={ini:["capt","Início",""],nov:["capt","Novidades e atualizações",
   pl:["capt","Emendas ao Orçamento","Emendas de deputados, senadores, bancadas e comissões ao Orçamento da União, em cada etapa: o que foi pedido, o que as relatorias mantiveram e o que virou lei. Atualiza sozinho todo dia e a cada ano."],
   tg:["capt","Programas do TransfereGov","Programas federais com janela aberta para proposta voluntária, emenda ou beneficiário específico, com quem pode pleitear, prazo e as propostas que outras instituições já enviaram. Atualizado todo dia a partir dos dados abertos do TransfereGov."],
   fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: mapeados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. Atualizado toda semana."],
+  emp:["capt","Empresas que podem incentivar","Empresas de lucro real podem destinar parte do Imposto de Renda a projetos aprovados em leis de incentivo e fundos. Aqui estão as que ficam perto de cada cliente, com sinais públicos de que são de lucro real: incentivo da SUDENE ou patrocínio anterior pela Lei Rouanet."],
   rou:["capt","Lei Rouanet","Quem mais incentiva pela Rouanet desde 1992 e um comparador: cole o resumo do seu projeto e veja os parecidos da base do SALIC, o que eles trazem e o que ajustar."],
   pj:["capt","Projetos aprovados","Projetos que já viraram emenda no TransfereGov. Compare a sua ideia ou um PDF."],
   ap:["dados","Resultado da eleição","Eleitos, votação, mapa e renovação, por estado e cargo."],
@@ -4405,7 +4427,7 @@ function irPara(v,semRolar){
   if($("vKick")) $("vKick").textContent={sem:"Congresso",qq:"Congresso",rg:"Emendas parlamentares",dos:"Emendas parlamentares",pl:"Emendas parlamentares",cal:"Emendas parlamentares",pj:"Emendas parlamentares",op:"Editais e chamamentos",fin:"Editais e chamamentos",rou:"Editais e chamamentos",ap:"Eleições 2026",vt:"Eleições 2026",pt:"Eleições 2026",cli:"Gestão",con:"Gestão",usr:"Gestão"}[v]||"";
   if(VIEWS[v][0]==="dados"&&!st.apOk&&v!=="vt"){st.apOk=true;load()}
   if(v==="dos"&&!rkFeito){rkFeito=true;carregaRank()}       // apuração só carrega quando for usada
-  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="nov") abreNov(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="pl") abrePl(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
+  if(v==="op") abreOp(); if(v==="ini") renderInicio(); if(v==="usr") renderUsr(); if(v==="cal") abreCal(); if(v==="sem") abreSem(); if(v==="fin") abreFin(); if(v==="rou") abreRou(); if(v==="qq") abreQq(); if(v==="saude") abreSaude(); if(v==="nov") abreNov(); if(v==="emp") abreEmp(); if(v==="est") abreEst(); if(v==="tg") abreTg(); if(v==="pl") abrePl(); if(v==="gab") abreGab(); if(v==="vt"){ abreVt(); abreDf(); } if(v==="dos") abreDosView(); if(v==="con") renderMotor(); if(v==="pt"&&st.bc&&!st.bc.uf) carregaBancada(st.rg.uf||"sp"); if(v==="rg"&&st.rg.mapaPend){st.rg.mapaPend=false;desenhaMapaRg()}
   if(v==="hs"&&$("hsCard").hidden){$("vEmpty").hidden=false;$("vEmpty").textContent="Ainda não há registros dos Cadernos Parlamentares para esta instituição. Escolha um cliente na Régua de potencial."}else $("vEmpty").hidden=true;
   fechaSb(); if(!semRolar) window.scrollTo({top:0});
 }
@@ -5276,6 +5298,40 @@ async function abreNov(){const B=$("novBody");if(!B)return;const L=await carrega
   B.innerHTML=L.length?`<ol class="novL">${L.map(i=>`<li><div class="novD">${esc(i.data)}${novo(i)?'<br><span class="nv">Novo</span>':""}</div><div><h3>${esc(i.titulo)}</h3><p>${esc(i.texto)}</p></div></li>`).join("")}</ol><p class="sub" style="margin-top:14px">A cada mudança no painel entra um item novo aqui.</p>`:`<p class="empty">Nenhuma novidade registrada ainda.</p>`;
   if(L.length){store.set("otm-nov-visto",novData(L[0].data));contaNov()}}
 setTimeout(contaNov,2500);
+
+
+// ======== v16.27 · EMPRESAS QUE PODEM INCENTIVAR (dados públicos: SUDENE + incentivadores da Rouanet) ========
+st.emp={d:null,cli:"",q:"",so:"",uf:"",lim:20};
+const EMP_LEIS=[["Rouanet (cultura)","4%","Cultura"],["Esporte","2%","Esporte"],["Fundo da Criança","1%","Assistência social"],["Fundo da Pessoa Idosa","1%","Assistência social"],["PRONON (câncer)","1%","Saúde"],["PRONAS/PCD","1%","Saúde"]];
+const fmtE=v=>v>=1e9?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=1e6?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`;
+async function abreEmp(){const B=$("empBody");if(!B)return;
+  if(!st.emp.d){try{const r=await dfJson("empresas-incentivadoras.json");const C=r.campos;r.lista=r.lista.map(a=>Object.fromEntries(C.map((k,i)=>[k,a[i]])));st.emp.d=r}catch(e){B.innerHTML=`<p class="empty">${e.message==="semdados"?"A base de empresas está sendo montada. Volte em alguns minutos.":"Não consegui ler a base de empresas agora."}</p>`;return}}
+  renderEmp()}
+function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const cl=getCli(),E=st.emp;
+  if(!E.cli&&cl.length&&!E.ini){E.ini=1;E.cli=cl[0].id}
+  const c=cl.find(x=>x.id===E.cli),cu=c?String(c.uf||"").toUpperCase():E.uf,as=c?areasDoTema(c.tema||""):[],q=nrm(E.q);
+  const mesma=(a,b)=>nrm(a).replace(/[^A-Z]/g,"")===nrm(b).replace(/[^A-Z]/g,"");
+  let L=d.lista.filter(e=>(!cu||e.uf===cu)&&(!E.so||(E.so==="su"?e.sudene:e.rouanet>0))&&(!q||nrm(e.nome+" "+e.municipio+" "+e.setor+" "+e.cnpj).includes(q)));
+  L.sort((a,b)=>(c?(mesma(b.municipio,c.cidade)-mesma(a.municipio,c.cidade)):0)||((b.rouanet>0)-(a.rouanet>0))||(b.rouanet-a.rouanet)||(b.empregos-a.empregos));
+  const naCid=c?L.filter(e=>mesma(e.municipio,c.cidade)):[],resto=c?L.filter(e=>!mesma(e.municipio,c.cidade)):L;
+  const ufs=[...new Set(d.lista.map(e=>e.uf))].filter(Boolean).sort();
+  const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(e.municipio||"")}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(e.setor):""}${e.porte?" · "+esc(e.porte):""}</div>
+    <div class="tg">${e.rouanet>0?`<span class="ro">Já incentivou a Rouanet: ${fmtE(e.rouanet)}</span>`:""}${e.sudene?`<span class="su">SUDENE: ${esc(e.sudene)}${e.sudene_ano?" ("+e.sudene_ano+")":""}</span>`:""}${e.empregos?`<span>${e.empregos.toLocaleString("pt-BR")} empregos diretos</span>`:""}</div>
+    <div class="m" style="margin-top:6px">CNPJ ${esc(String(e.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"))}</div></article>`;
+  const lista=(T,arr)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 20 de ${arr.length-E.lim}</button>`:""}`:"";
+  B.innerHTML=`<p class="sub" style="margin:0 0 10px">Só empresas tributadas pelo <b>lucro real</b> podem abater do Imposto de Renda o que destinam a projetos. Quanto cada uma pode destinar, por lei, em % do imposto devido:</p>
+    <div class="empLeis">${EMP_LEIS.map(([n,p,a])=>`<div class="${as.includes(a)?"sim":""}"><b>${p}</b><span>${n}</span></div>`).join("")}</div>
+    ${cl.length?`<div class="empCli" role="group" aria-label="Cliente">${cl.map(x=>`<button type="button" data-empcli="${esc(x.id)}" aria-pressed="${x.id===E.cli}">${esc(x.nome)}</button>`).join("")}<button type="button" data-empcli="" aria-pressed="${!E.cli}">Sem cliente</button></div>`:""}
+    <div class="empF"><input type="search" id="empQ" placeholder="Buscar empresa, cidade ou setor" value="${esc(E.q)}" aria-label="Buscar empresa">
+      ${c?"":`<select id="empUf" aria-label="Estado"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${E.uf===u?"selected":""}>${u}</option>`).join("")}</select>`}
+      <select id="empSo" aria-label="Sinal de lucro real"><option value="">Todos os sinais</option><option value="ro" ${E.so==="ro"?"selected":""}>Já incentivou a Rouanet</option><option value="su" ${E.so==="su"?"selected":""}>Incentivo da SUDENE</option></select></div>
+    ${c?`<p class="sub" style="margin:0 0 4px"><b>${esc(c.nome)}</b> · ${esc(tc(c.cidade||""))}/${esc(cu)}${c.tema?" · "+esc(c.tema):""}. Em verde, as leis que combinam com a área do cliente.</p>`:""}
+    ${L.length?(c?lista(`Na cidade (${esc(tc(c.cidade||""))})`,naCid)+lista(`No estado (${esc(cu)})`,resto):lista("Empresas",resto)):`<p class="empty">Nenhuma empresa com sinal público de lucro real ${cu?"em "+esc(cu):""} nesta base. A base cobre a área da SUDENE e quem já incentivou a Rouanet.</p>`}
+    <p class="calNota">Fontes públicas: SUDENE (incentivos aprovados, atualizada todo dia), SALIC (empresas que já incentivaram a Rouanet) e cadastro público de CNPJ. Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
+  const qi=$("empQ");if(qi)qi.addEventListener("input",()=>{E.q=qi.value;E.lim=20;clearTimeout(E.t);E.t=setTimeout(()=>{renderEmp();const n=$("empQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-empcli]");if(b){st.emp.cli=b.dataset.empcli;st.emp.lim=20;renderEmp();return}if(e.target.closest("[data-empmais]")){st.emp.lim+=20;renderEmp()}});
+document.addEventListener("change",e=>{if(e.target.id==="empUf"){st.emp.uf=e.target.value;st.emp.lim=20;renderEmp()}if(e.target.id==="empSo"){st.emp.so=e.target.value;st.emp.lim=20;renderEmp()}});
 
 // ======== FINANCIADORES PRIVADOS ========
 st.fin={d:null,tipo:"",q:"",so:"",lim:20,carregando:false};
