@@ -1290,6 +1290,14 @@ body.modoCli [data-envios]{display:none!important}
 </style>
 <style id="v1612">
 /* v16.27 · Empresas que podem incentivar */
+.empAtivo{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.empAtivo button{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:5px 12px;background:#E3262E;color:#fff;cursor:pointer}
+.empFala{margin:8px 0 0;background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45}.empFala span{display:block}.empFala .mt{opacity:.8}
+.empAnos{display:inline-flex;gap:4px;background:var(--track,#EEF2F8);border-radius:999px;padding:3px;margin:0 0 8px}
+.empAnos button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:999px;padding:6px 14px;background:none;color:var(--ink);cursor:pointer}.empAnos button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.empRev{margin:8px 0 0;background:#FFF3D6;color:#7A4B00;border-radius:10px;padding:8px 10px;font-size:13px}
+.empCt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14px;color:var(--ink)}.empCt small{flex-basis:100%;color:var(--muted);font-size:12px}
+.empFin{margin-top:8px;font-size:13px;background:rgba(0,163,92,.08);border-radius:8px;padding:6px 10px}
 .empKs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
 .empKs div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
 .empKs div.dest{border-color:#E3262E;background:rgba(227,38,46,.05)}
@@ -1312,6 +1320,8 @@ body.modoCli [data-envios]{display:none!important}
 .empLei .b{height:10px;background:var(--track,#EEF2F8);border-radius:5px;overflow:hidden}.empLei .b i{display:block;height:100%;border-radius:5px}
 .empLei b{font-size:14px;font-variant-numeric:tabular-nums}
 .empTot{margin:10px 0 0;font-size:14px}.empTot b{font-size:18px;color:#00A35C}
+.finPz{display:block;font-size:12px;color:var(--muted)}.finPz.ok{color:#0B7A43;font-weight:600}
+.fonL dt{font-weight:700;color:var(--ink);margin-top:12px}.fonL dd{margin:4px 0 0;max-width:80ch;line-height:1.55}
 .empLeis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 16px}
 .empLeis div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel)}
 .empLeis div.sim{border-color:#00A35C;background:rgba(0,163,92,.07)}
@@ -1598,7 +1608,6 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <button data-view="gab">Gabinetes e contatos<small>Deputados e senadores em exercício, suplentes e mudanças</small></button></div>
   <div class="sbGrp"><p class="sbG">Editais e chamamentos</p>
     <button data-view="op" data-optab="ab">Abertos agora<small>Para OSCs, em todo o Brasil</small></button>
-    <button data-view="op" data-optab="pv">Previstos<small>O que costuma abrir em breve</small></button>
     <button data-view="op" data-optab="cl">Por cliente<small>O que serve a cada instituição</small></button>
     <button data-view="tg">Programas do TransfereGov<small>Abertos a OSC, com as propostas já enviadas</small></button>
     <button data-view="fin">Financiadores privados<small>Institutos, fundações e empresas: sites e editais</small></button>
@@ -1613,6 +1622,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <button data-view="cli">Clientes<small>Cadastro e portal de cada instituição</small></button>
     <button data-view="usr" class="soAdmin">Acessos<small>Quem entra no painel e no portal</small></button>
     <button data-view="con">Motor de dados<small>Cargas automáticas e conexão</small></button>
+    <button data-view="fon" class="soAdmin">Fontes de dados<small>De onde vem cada informação do painel</small></button>
     <button data-view="saude">Saúde do motor<small>O que está em dia, atrasado ou parado, e o tempo das consultas</small></button>
     <button class="sbTog" id="thm2" type="button">Modo escuro</button></div>
 </aside>
@@ -1715,7 +1725,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
           <select id="opUf" aria-label="Estado"></select><select id="opTp" aria-label="Tipo"><option value="">Todas as fontes</option><option value="oficial">Fontes oficiais</option><option value="Transferegov">Programas Transferegov</option><option value="Diário">Diários municipais</option><option value="Notícia">Notícias</option><option value="Calendário">Calendário</option><option value="Curadoria">Curadorias por e-mail</option></select>
           <select id="opCli" aria-label="Cliente"></select><select id="opAr" aria-label="Área"><option value="">Todas as áreas</option></select></div></div>
       <div class="opK" id="opK"></div>
-      <div class="opTabs" role="tablist" id="opTabs"><button role="tab" data-tab="ab">Abertas</button><button role="tab" data-tab="mp">Mapa</button><button role="tab" data-tab="pz">Prazos</button><button role="tab" data-tab="pv">Previstas</button><button role="tab" data-tab="cl">Por cliente</button></div>
+      <div class="opTabs" role="tablist" id="opTabs"><button role="tab" data-tab="ab">Abertas</button><button role="tab" data-tab="mp">Mapa</button><button role="tab" data-tab="pz">Prazos</button><button role="tab" data-tab="cl">Por cliente</button></div>
       <div class="opAreas" id="opAreas"></div>
       <div id="opRes"><p class="sub">Carregando oportunidades…</p></div>
     </section>
@@ -1727,6 +1737,18 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
     <section class="card" id="tgCard" data-vw="tg" style="margin-bottom:14px"><div id="tgBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="estCard" data-vw="est" style="margin-bottom:14px"><div id="estBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="empCard" data-vw="emp" style="margin-bottom:14px"><div id="empBody"><p class="sub">Carregando…</p></div></section>
+    <section class="card" id="fonCard" data-vw="fon" style="margin-bottom:14px"><div id="fonBody">
+      <p class="sub" style="margin:0 0 12px">Lista interna. As telas do painel não mostram as fontes para quem consulta; elas ficam registradas aqui.</p>
+      <dl class="fonL">
+        <dt>Emendas parlamentares e Raio-X</dt><dd>Portal da Transparência (emendas empenhadas e pagas), Câmara dos Deputados e Senado Federal (parlamentares, votações, agenda), Tribunal Superior Eleitoral (votos por cidade).</dd>
+        <dt>Emendas ao Orçamento</dt><dd>Câmara dos Deputados, sistema de emendas à Lei Orçamentária (emendas apresentadas e etapas da votação). Posição das cidades: lista pública de municípios com latitude e longitude.</dd>
+        <dt>Editais e chamamentos</dt><dd>TransfereGov (programas abertos e propostas), páginas oficiais de órgãos públicos, diários oficiais municipais (Querido Diário), Mapas Culturais, sites de financiadores privados, notícias e a curadoria da Otimistas.</dd>
+        <dt>Financiadores privados</dt><dd>Base mapeada pela Otimistas, com leitura semanal do site de cada financiador. O prazo de cada edital é lido na própria página do edital.</dd>
+        <dt>Empresas que podem incentivar</dt><dd>SUDENE (empresas com incentivo fiscal aprovado, dados abertos atualizados todo dia), SALIC/SALICNet (empresas que já incentivaram a Lei Rouanet) e cadastro público de CNPJ da Receita Federal (cidade, setor, porte e contato).</dd>
+        <dt>Limites das leis de incentivo</dt><dd>Leis 8.313/1991 (Rouanet), Lei Complementar 222/2025 e Decreto 12.861/2026 (Esporte), Leis Complementares 224/2025 e 239/2026 (redutores), Estatuto da Criança e do Adolescente e Estatuto da Pessoa Idosa (fundos), Lei 12.715/2012 (PRONON e PRONAS/PCD). Revisar todo dezembro.</dd>
+        <dt>Fundo Nacional de Saúde</dt><dd>Consulta pública de repasses do FNS.</dd>
+        <dt>Lei Rouanet (vitrine e comparador)</dt><dd>Arquivos exportados do SALICNet e importados pelo motor.</dd>
+      </dl></div></section>
     <section class="card" id="novCard" data-vw="nov" style="margin-bottom:14px"><div id="novBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="saudeCard" data-vw="saude" style="margin-bottom:14px"><div id="saudeBody"><p class="sub">Carregando…</p></div></section>
     <section class="card" id="gabCard" data-vw="gab" style="margin-bottom:14px"><div id="gabBody"><p class="sub">Carregando…</p></div></section>
@@ -4412,7 +4434,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ir]");if(b){if(b.dataset.ir==="cli"&&b.closest(".iniAt")){irPara("cli");formCli();return}irPara(b.dataset.ir)}});
 
 // ===== MENU LATERAL: cada item mostra só a sua área =====
-const VIEWS={ini:["capt","Início",""],nov:["capt","Novidades e atualizações","O que mudou no painel, da mudança mais recente para a mais antiga."],
+const VIEWS={ini:["capt","Início",""],fon:["capt","Fontes de dados","Uso interno. De onde vem cada informação do painel, para conferir quando algo parecer estranho. Não compartilhar com clientes."],nov:["capt","Novidades e atualizações","O que mudou no painel, da mudança mais recente para a mais antiga."],
   rg:["capt","Quem pode mandar emenda","Escolha o cliente (ou estado, cidade e área). A régua mostra quem mais pode mandar emenda para lá, por quê, e o que a Otimistas já fez com cada gabinete."],
   dos:["capt","Raio-X do parlamentar","Escolha um nome (ou um estado, ou uma cidade) e veja todas as emendas dele desde 2023: áreas, cidades, mapa e instituições que receberam."],
   sem:["capt","Semana no Congresso","Reuniões, audiências e sessões da Câmara e do Senado na semana, com o que interessa a cada cliente, quem preside e quem é do estado do cliente. Marque \"Vamos\" e \"Participamos\": entra no plano de segunda, no fechamento de sexta e no relatório."],
@@ -4454,8 +4476,8 @@ function marcaViews(){
 let VIEW="rg";
 function irPara(v,semRolar){
   if(VIEW_ALIAS[v]) v=VIEW_ALIAS[v]; if(!VIEWS[v]) v="ini";
-  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude|est)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
-  if(v==="usr"&&!(EU&&EU.perfil==="admin")) v="ini";
+  if(CLI_MODO&&/^(ini|cli|con|usr|sem|qq|gab|saude|est|fon)$/.test(v)){voltaPortal();return}            // cliente: essas áreas são só da equipe
+  if((v==="usr"||v==="fon")&&!(EU&&EU.perfil==="admin")) v="ini";
   VIEW=v; try{localStorage.setItem("otm-view2",v)}catch(e){}
   if(st.pane!==VIEWS[v][0]) _setPane2(VIEWS[v][0]);
   document.querySelectorAll("[data-vw]").forEach(el=>el.classList.toggle("vOff",!el.dataset.vw.split(" ").includes(v)));
@@ -5024,7 +5046,7 @@ function renderOp(){
   const T=Math.max(1,todos.length),k=[["ab","📣",ab.length,"Abertas e anunciadas","#2F7BFF",ab.length/T],["fe","⏳",fecha.length,"Fecham em 7 dias","#E3262E",fecha.length/Math.max(1,ab.length)],["pv","📅",pv.length,"Previstas","#B07800",pv.length/T],["cl","🎯",pcli.length,"Servem aos clientes","#00A35C",pcli.length/Math.max(1,ab.length)]];
   $("opK").innerHTML=k.map(([id,ic,n,l,cor,p])=>`<button data-opk="${id}" aria-pressed="${st.op.kpi===id}"><span class="ic">${ic}</span><span class="tx"><span class="n">${n.toLocaleString("pt-BR")}</span><span class="l" style="display:block">${l}</span></span>${anelOp(p,cor)}</button>`).join("");
   document.querySelectorAll("#opTabs [data-tab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===st.op.tab));
-  let base=st.op.tab==="pv"?pv:ab; if(st.op.kpi==="fe")base=fecha; if(st.op.kpi==="cl")base=pcli;
+  let base=st.op.tab==="pv"?pv:ab.concat(pv); if(st.op.kpi==="fe")base=fecha; if(st.op.kpi==="cl")base=pcli;
   const cont={};base.forEach(o=>cont[o.area]=(cont[o.area]||0)+1);
   $("opAreas").innerHTML=`<button data-oparea="" aria-pressed="${!st.op.area}">Todas<b>${base.length}</b></button>`+Object.entries(cont).sort((a,b)=>b[1]-a[1]).map(([a,n])=>`<button data-oparea="${esc(a)}" aria-pressed="${st.op.area===a}">${OP_IC[a]||""} ${esc(a)}<b>${n}</b></button>`).join("");
   $("opAreas").style.display=st.op.tab==="cl"?"none":"";
@@ -5340,31 +5362,41 @@ setTimeout(contaNov,2500);
 
 
 // ======== v16.28 · EMPRESAS QUE PODEM INCENTIVAR (dados públicos: SUDENE + incentivadores da Rouanet), com mapa, setores, ranking e calculadora ========
-st.emp={d:null,cli:"",q:"",so:"",uf:"",setor:"",lim:12,ir:1000000};
+st.emp={d:null,cli:"",q:"",so:"",uf:"",setor:"",lim:12,ir:1000000,ano:String(new Date().getFullYear())};
 const EMP_LEIS=[["Rouanet (cultura)",.04,"Cultura","#7C4DFF"],["Esporte",.02,"Esporte","#F08C00"],["Fundo da Criança",.01,"Assistência social","#00A35C"],["Fundo da Pessoa Idosa",.01,"Assistência social","#0E9F9A"],["PRONON (câncer)",.01,"Saúde","#E3262E"],["PRONAS/PCD",.01,"Saúde","#D6336C"]];
 const fmtE=v=>(v=Math.round(v))>=999.5e6?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=999500?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:v>=1e3?`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`:`R$ ${v.toLocaleString("pt-BR")}`;
 const fmtE_velho=v=>v>=1e9?`R$ ${(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})} bi`:v>=1e6?`R$ ${(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})} mi`:v>=1e3?`R$ ${Math.round(v/1e3).toLocaleString("pt-BR")} mil`:`R$ ${Math.round(v).toLocaleString("pt-BR")}`;
+const empSet=x=>String(x||"").split(/ e Ind[uú]stria|, Ind[uú]stria/)[0].replace(/^Ind[uú]stria de transforma[cç][aã]o\s*-\s*/i,"Indústria: ").trim()||"Outros";
 const empK=(m,u)=>String(m||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")+"|"+u;
 async function abreEmp(){const B=$("empBody");if(!B)return;
+  if(!st.emp.leis){try{st.emp.leis=await dfJson("leis-incentivo.json")}catch(e){st.emp.leis=null}}
+  if(!st.fin.d&&!CLI_MODO&&EU&&/^(admin|equipe)$/.test(EU.perfil||"")){api({acao:"financiadores"}).then(r=>{st.fin.d=r;if(VIEW==="emp")renderEmp()}).catch(()=>{})}
   if(!st.emp.d){try{const r=await dfJson("empresas-incentivadoras.json");const C=r.campos;r.lista=r.lista.map(a=>Object.fromEntries(C.map((k,i)=>[k,a[i]])));st.emp.d=r}catch(e){B.innerHTML=`<p class="empty">${e.message==="semdados"?"A base de empresas está sendo montada. Volte em alguns minutos.":"Não consegui ler a base de empresas agora."}</p>`;return}}
   renderEmp()}
 function empEscopo(){const d=st.emp.d,E=st.emp,cl=getCli();if(!E.cli&&cl.length&&!E.ini){E.ini=1;E.cli=cl[0].id}
   const c=cl.find(x=>x.id===E.cli),cu=c?String(c.uf||"").toUpperCase():E.uf,q=nrm(E.q);
   const base=d.lista.filter(e=>(!cu||e.uf===cu)&&(!E.so||(E.so==="su"?e.sudene:e.rouanet>0))&&(!q||nrm(e.nome+" "+e.municipio+" "+e.setor+" "+e.cnpj).includes(q)));
-  return {c,cu,cl,base,L:E.setor?base.filter(e=>(e.setor||"Outros")===E.setor):base}}
+  return {c,cu,cl,base,L:E.setor?base.filter(e=>empSet(e.setor)===E.setor):base}}
 function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const E=st.emp,{c,cu,cl,base,L}=empEscopo(),as=c?areasDoTema(c.tema||""):[];
   const mesma=(a,b)=>nrm(a).replace(/[^A-Z]/g,"")===nrm(b).replace(/[^A-Z]/g,"");
   L.sort((a,b)=>(c?(mesma(b.municipio,c.cidade)-mesma(a.municipio,c.cidade)):0)||((b.rouanet>0)-(a.rouanet>0))||(b.rouanet-a.rouanet)||(b.empregos-a.empregos));
   const naCid=c?L.filter(e=>mesma(e.municipio,c.cidade)):[],ro=L.filter(e=>e.rouanet>0),su=L.filter(e=>e.sudene),totRo=ro.reduce((s,e)=>s+e.rouanet,0);
-  const set={};base.forEach(e=>{const k=e.setor||"Outros";set[k]=(set[k]||0)+1});const S=Object.entries(set).sort((a,b)=>b[1]-a[1]).slice(0,8),sMax=Math.max(1,...S.map(x=>x[1]));
+  const set={};base.forEach(e=>{const k=empSet(e.setor);set[k]=(set[k]||0)+1});const S=Object.entries(set).sort((a,b)=>b[1]-a[1]).slice(0,8),sMax=Math.max(1,...S.map(x=>x[1]));
   const top=ro.slice().sort((a,b)=>b.rouanet-a.rouanet).slice(0,8),tMax=Math.max(1,...top.map(e=>e.rouanet));
   const ufs=[...new Set(d.lista.map(e=>e.uf))].filter(Boolean).sort();
   const ir=Math.max(0,+E.ir||0);
-  const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(tc(e.municipio||""))}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(e.setor):""}${e.porte?" · "+esc(/DEMAIS/i.test(e.porte)?"não é ME nem EPP":/EPP|PEQUENO/i.test(e.porte)?"pequeno porte":/ME\b|MICRO/i.test(e.porte)?"microempresa":e.porte):""}</div>
+  const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(tc(e.municipio||""))}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(empSet(e.setor)):""}${e.porte?" · "+esc(/DEMAIS/i.test(e.porte)?"não é ME nem EPP":/EPP|PEQUENO/i.test(e.porte)?"pequeno porte":/ME\b|MICRO/i.test(e.porte)?"microempresa":e.porte):""}</div>
     <div class="tg">${e.rouanet>0?`<span class="ro">Já incentivou a Rouanet: ${fmtE(e.rouanet)}</span>`:""}${e.sudene?`<span class="su">SUDENE: ${esc(e.sudene)}${e.sudene_ano?" ("+e.sudene_ano+")":""}</span>`:""}${e.empregos?`<span>${e.empregos.toLocaleString("pt-BR")} empregos diretos</span>`:""}</div>
+    ${e.email||e.tel?`<div class="empCt">${e.tel?`<span>☎ ${esc(e.tel)}</span>`:""}${e.email?`<span>✉ ${esc(String(e.email).toLowerCase())}</span>`:""}<small>contato do cadastro da empresa; pode ser do escritório de contabilidade</small></div>`:""}
+    ${(()=>{const f=empFin(e);return f?`<div class="empFin">Possível ligação com um financiador mapeado: <b>${esc(f.nome)}</b>${f.editais||f.site?` · <a href="${esc(f.editais||f.site)}" target="_blank" rel="noopener">página ↗</a>`:""}</div>`:""})()}
     <div class="m" style="margin-top:6px">CNPJ ${esc(String(e.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"))}</div></article>`;
   const lista=(T,arr,k)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 12 de ${arr.length-E.lim}</button>`:""}`:"";
   B.innerHTML=`${cl.length?`<div class="empCli" role="group" aria-label="Cliente">${cl.map(x=>`<button type="button" data-empcli="${esc(x.id)}" aria-pressed="${x.id===E.cli}">${esc(x.nome)}</button>`).join("")}<button type="button" data-empcli="" aria-pressed="${!E.cli}">Sem cliente</button></div>`:""}
+    <div class="empF"><input type="search" id="empQ" placeholder="Digite uma cidade, empresa ou setor" list="empSug" autocomplete="off" value="${esc(E.q)}" aria-label="Buscar empresa">
+      ${c?"":`<select id="empUf" aria-label="Estado"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${E.uf===u?"selected":""}>${u}</option>`).join("")}</select>`}
+      <select id="empSo" aria-label="Sinal de lucro real"><option value="">Todos os sinais</option><option value="ro" ${E.so==="ro"?"selected":""}>Já incentivou a Rouanet</option><option value="su" ${E.so==="su"?"selected":""}>Incentivo da SUDENE</option></select></div>
+    <datalist id="empSug">${empSugere(base)}</datalist>
+    ${(E.q||E.setor||E.so)?`<div class="empAtivo">Filtrando: ${E.q?`<button type="button" data-emplimpa="q">“${esc(E.q)}” ✕</button>`:""}${E.setor?`<button type="button" data-emplimpa="setor">Setor: ${esc(E.setor)} ✕</button>`:""}${E.so?`<button type="button" data-emplimpa="so">${E.so==="ro"?"Já incentivou a Rouanet":"Incentivo da SUDENE"} ✕</button>`:""}</div>`:""}
     <div class="empKs">
       <div><b>${L.length.toLocaleString("pt-BR")}</b><span>empresas ${cu?"em "+esc(cu):"no Brasil"}${E.setor?" · "+esc(E.setor):""}</span></div>
       ${c?`<div class="dest"><b>${naCid.length}</b><span>na cidade do cliente (${esc(tc(c.cidade||""))})</span></div>`:""}
@@ -5374,37 +5406,57 @@ function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const E=st
       <section class="empBox"><h3>Onde estão</h3><div id="empMapa" class="empMapa"><p class="sub">Carregando o mapa…</p></div><p class="plNota">Cada bolinha é uma cidade; quanto maior, mais empresas. ${c?"O anel vermelho é a cidade do cliente. ":""}Passe o mouse para ver os nomes.</p></section>
       <section class="empBox"><h3>Setores</h3><p class="plNota" style="margin-top:0">Toque num setor para filtrar.</p>${S.map(([k,n])=>`<button type="button" class="empBar${E.setor===k?" on":""}" data-empsetor="${esc(k)}"><span class="t">${esc(k)}</span><span class="b"><i style="width:${(n/sMax*100).toFixed(1)}%"></i></span><b>${n}</b></button>`).join("")}${E.setor?`<button type="button" class="iniMais" data-empsetor="">Todos os setores</button>`:""}</section></div>
     <div class="empGr">
-      <section class="empBox"><h3>Quanto uma empresa pode destinar</h3><p class="plNota" style="margin-top:0">Digite o Imposto de Renda que a empresa paga por ano. ${as.length?"Em destaque, o que combina com a área do cliente.":""}</p>
-        <label class="empIr">IR devido por ano <input type="text" inputmode="numeric" id="empIr" value="${ir.toLocaleString("pt-BR")}" aria-label="Imposto de Renda devido por ano"></label>
-        ${EMP_LEIS.map(([n,p,a,cor])=>`<div class="empLei${as.includes(a)?" sim":""}"><span class="t">${n} <small>${(p*100).toLocaleString("pt-BR")}%</small></span><span class="b"><i style="width:${p/.04*100}%;background:${cor}"></i></span><b>${fmtE(ir*p)}</b></div>`).join("")}
-        <p class="empTot">Somando tudo, até <b>${fmtE(ir*.10)}</b> por ano (cerca de 10% do imposto), sem custo para a empresa.</p></section>
+      <section class="empBox"><h3>Quanto uma empresa pode destinar</h3>${empCalc(as)}</section>
       <section class="empBox"><h3>Quem mais já incentivou ${cu?"em "+esc(cu):""}</h3><p class="plNota" style="margin-top:0">Pela Lei Rouanet, valor somado desde 1992.</p>${top.length?top.map(e=>`<div class="empBar sem"><span class="t">${esc(e.nome.length>34?e.nome.slice(0,32)+"…":e.nome)}<small>${esc(tc(e.municipio||""))}</small></span><span class="b"><i style="width:${(e.rouanet/tMax*100).toFixed(1)}%;background:#1F3FA0"></i></span><b>${fmtE(e.rouanet)}</b></div>`).join(""):`<p class="empty">Nenhuma empresa desta base incentivou a Rouanet ${cu?"em "+esc(cu):""}.</p>`}</section></div>
-    <div class="empF"><input type="search" id="empQ" placeholder="Buscar empresa, cidade ou setor" value="${esc(E.q)}" aria-label="Buscar empresa">
-      ${c?"":`<select id="empUf" aria-label="Estado"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${E.uf===u?"selected":""}>${u}</option>`).join("")}</select>`}
-      <select id="empSo" aria-label="Sinal de lucro real"><option value="">Todos os sinais</option><option value="ro" ${E.so==="ro"?"selected":""}>Já incentivou a Rouanet</option><option value="su" ${E.so==="su"?"selected":""}>Incentivo da SUDENE</option></select></div>
+
     ${L.length?(c?lista(`Na cidade (${esc(tc(c.cidade||""))})`,naCid)+lista(`No estado (${esc(cu)})`,L.filter(e=>!mesma(e.municipio,c.cidade))):lista("Empresas",L)):`<p class="empty">Nenhuma empresa com sinal público de lucro real ${cu?"em "+esc(cu):""} nesta base. Ela cobre a área da SUDENE (Nordeste, norte de Minas e Espírito Santo) e quem já incentivou a Rouanet.</p>`}
-    <p class="calNota">Fontes públicas: SUDENE (incentivos aprovados, atualizada todo dia), SALIC (empresas que já incentivaram a Rouanet) e cadastro público de CNPJ. Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. Os percentuais são os limites legais sobre o IR devido; o valor real depende da apuração de cada empresa. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
+    <p class="calNota">Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. Os percentuais são os limites legais sobre o IR devido; o valor real depende da apuração de cada empresa. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
   const qi=$("empQ");if(qi)qi.addEventListener("input",()=>{E.q=qi.value;E.lim=12;clearTimeout(E.t);E.t=setTimeout(()=>{renderEmp();const n=$("empQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},300)});
   const ii=$("empIr");if(ii)ii.addEventListener("input",()=>{E.ir=+ii.value.replace(/\D/g,"")||0;clearTimeout(E.ti);E.ti=setTimeout(()=>{const p=ii.selectionStart;renderEmp();const n=$("empIr");if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(x){}}},500)});
-  empMapa(L,c);
+  const qc=E.q&&[...new Set(base.map(e=>e.municipio))].find(m=>nrm(m)===nrm(E.q));
+  empMapa(L,c,qc);
 }
-async function empMapa(L,c){const B=$("empMapa");if(!B)return;const d=st.emp.d,co=d.coords||{};let M;try{M=await malhaBR()}catch(e){B.innerHTML=`<p class="sub">Não consegui carregar o mapa do IBGE agora.</p>`;return}
+
+function empSugere(base){const c={};base.forEach(e=>{if(e.municipio)c[e.municipio]=(c[e.municipio]||0)+1});
+  const cid=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,60).map(([m,n])=>`<option value="${esc(tc(m))}">${n} empresa${n===1?"":"s"}</option>`);
+  const set=[...new Set(base.map(e=>e.setor).filter(Boolean))].slice(0,30).map(x=>`<option value="${esc(x)}">setor</option>`);
+  const nom=base.slice().sort((a,b)=>b.rouanet-a.rouanet).slice(0,40).map(e=>`<option value="${esc(e.nome)}">${esc(tc(e.municipio||""))}</option>`);
+  return cid.concat(nom,set).join("")}
+const EMP_GEN=new Set(["BANCO","COMPANHIA","CIA","INDUSTRIA","INDUSTRIAS","COMERCIO","EMPRESA","GRUPO","SERVICOS","BRASIL","BRASILEIRA","NACIONAL","CENTRAL","SOCIEDADE","DISTRIBUIDORA","ENERGIA","GERACAO","TRANSPORTES","ALIMENTOS","AGRO","SAO","SANTA","NORDESTE","CEARA","BAHIA","PERNAMBUCO"]);
+function empFin(e){const L=st.fin&&st.fin.d&&st.fin.d.lista;if(!L)return null;const w=nrm(e.nome).replace(/[^A-Z ]/g," ").split(/\s+/).filter(x=>x.length>=4&&!EMP_GEN.has(x))[0];if(!w)return null;
+  return L.find(f=>new RegExp("\\b"+w+"\\b").test(nrm(f.nome)))||null}
+function empCalc(as){const Ld=st.emp.leis,E=st.emp,ir=Math.max(0,+E.ir||0);if(!Ld)return `<p class="sub">Não consegui ler os limites das leis agora.</p>`;
+  const anos=Object.keys(Ld.anos);if(!anos.includes(E.ano))E.ano=anos.includes(String(new Date().getFullYear()))?String(new Date().getFullYear()):anos[anos.length-1];
+  const tot=Ld.leis.reduce((s,l)=>s+ir*l.efetivo[E.ano],0);
+  const cf=Ld.conferido.split("/").reverse().join("-"),dias=(Date.now()-new Date(cf))/864e5,adm=EU&&EU.perfil==="admin"&&!CLI_MODO;
+  return `<div class="empAnos" role="group" aria-label="Ano">${anos.map(a=>`<button type="button" data-empano="${a}" aria-pressed="${a===E.ano}">${a}</button>`).join("")}</div>
+    <label class="empIr">IR devido por ano <input type="text" inputmode="numeric" id="empIr" value="${ir.toLocaleString("pt-BR")}" aria-label="Imposto de Renda devido por ano"></label>
+    ${Ld.leis.map(l=>{const p=l.efetivo[E.ano];return `<div class="empLei${as.includes(l.area)?" sim":""}"><span class="t">${esc(l.nome)} <small>${(p*100).toLocaleString("pt-BR",{maximumFractionDigits:1})}%${l.confirmado[E.ano]?"":" · a confirmar"}</small></span><span class="b"><i style="width:${p/.04*100}%;background:${l.cor}"></i></span><b>${fmtE(ir*p)}</b></div>`}).join("")}
+    <p class="empTot">Somando tudo, até <b>${fmtE(tot)}</b> em ${E.ano}, sem custo para a empresa: é imposto que ela já pagaria.</p>
+    <p class="plNota">${esc(Ld.anos[E.ano].nota)} Limites conferidos em ${esc(Ld.conferido)}.</p>
+    ${adm&&dias>300?`<p class="empRev">Os limites foram conferidos há mais de 10 meses. ${esc(Ld.revisar)}</p>`:""}`}
+async function empMapa(L,c,qc){const B=$("empMapa");if(!B)return;const d=st.emp.d,co=d.coords||{};let M;try{M=await malhaBR()}catch(e){B.innerHTML=`<p class="sub">Não consegui carregar o mapa do IBGE agora.</p>`;return}
   const cid={};L.forEach(e=>{const k=empK(e.municipio,e.uf);if(!co[k])return;const x=cid[k]||(cid[k]={n:0,ro:0,nm:[],m:e.municipio,u:e.uf});x.n++;x.ro+=e.rouanet||0;if(x.nm.length<4)x.nm.push(e.nome)});
   const ck=c?empK(c.cidade,String(c.uf||"").toUpperCase()):"",pts=Object.entries(cid).sort((a,b)=>b[1].n-a[1].n),mx=Math.max(1,...pts.map(p=>p[1].n)),T=st.pl.tips=st.pl.tips||{};
   const uf=c?String(c.uf||"").toUpperCase():st.emp.uf;
   pts.forEach(([k,x],i)=>{T["e"+i]=`<b>${esc(tc(x.m))}/${esc(x.u)}</b><span>${x.n} empresa${x.n===1?"":"s"}${x.ro?" · "+fmtE(x.ro)+" já na Rouanet":""}</span><span class="mt">${x.nm.map(esc).join("<br>")}${x.n>4?"<br>e mais "+(x.n-4):""}</span>`});
   let vb=`0 0 ${M.W} ${M.H.toFixed(0)}`;const fe=uf&&M.feats.find(f=>f.uf===uf);
   if(fe){const xs=[],ys=[];fe.d.replace(/([\d.]+) ([\d.]+)/g,(m,a,b)=>{xs.push(+a);ys.push(+b)});const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),p=Math.max(x1-x0,y1-y0)*.12;vb=`${(x0-p).toFixed(1)} ${(y0-p).toFixed(1)} ${(x1-x0+2*p).toFixed(1)} ${(y1-y0+2*p).toFixed(1)}`}
-  const k0=fe?M.W/(+vb.split(" ")[2]):1;
+  const qk=qc?empK(qc,(L.find(e=>e.municipio===qc)||{}).uf||uf):"";
+  if(qk&&co[qk]){const [la,lo]=co[qk],[px,py]=M.proj(lo,la),w=M.W/9;vb=`${(px-w/2).toFixed(1)} ${(py-w/2).toFixed(1)} ${w.toFixed(1)} ${w.toFixed(1)}`}
+  const k0=(fe||qk)?M.W/(+vb.split(" ")[2]):1;
   B.innerHTML=`<div class="mapZ"><svg class="plSvg" viewBox="${vb}" data-vb="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa das empresas por cidade" style="width:100%;max-height:380px;touch-action:pan-y">
     ${M.feats.map(f=>`<path d="${f.d}" fill="${f.uf===uf?"#E8EEFF":"#F1F4F9"}" stroke="${f.uf===uf?"#1F3FA0":"#fff"}" stroke-width="${f.uf===uf?1.6:1}" vector-effect="non-scaling-stroke"></path>`).join("")}
     ${pts.map((p,i)=>[p,i]).reverse().map(([[k,x],i])=>{const [la,lo]=co[k],[px,py]=M.proj(lo,la),r=(2+Math.sqrt(x.n/mx)*12)/Math.pow(k0,.75);
-      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(2)}" data-r="${(r*Math.pow(k0,.75)).toFixed(2)}" data-tip="e${i}" fill="${x.ro?"rgba(31,63,160,.62)":"rgba(240,140,0,.62)"}" stroke="${k===ck?"#E3262E":"#fff"}" stroke-width="${k===ck?2.5:.8}" vector-effect="non-scaling-stroke"></circle>`}).join("")}</svg>
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(2)}" data-r="${(r*Math.pow(k0,.75)).toFixed(2)}" data-tip="e${i}" fill="${x.ro?"rgba(31,63,160,.62)":"rgba(240,140,0,.62)"}" stroke="${k===ck||k===qk?"#E3262E":"#fff"}" stroke-width="${k===ck||k===qk?2.5:.8}" vector-effect="non-scaling-stroke"></circle>`}).join("")}</svg>
     <div class="mapZb"><button type="button" data-mapz="1" aria-label="Aproximar">+</button><button type="button" data-mapz="-1" aria-label="Afastar">−</button><button type="button" data-mapz="0" aria-label="Ver o Brasil inteiro" title="Brasil inteiro">⤢</button></div><div class="mapTip" hidden></div></div>
+    ${qk&&co[qk]?(()=>{const i=pts.findIndex(p=>p[0]===qk);return i>=0?`<div class="empFala">${T["e"+i]}</div>`:""})():""}
     <div class="plMapL"><span><i style="background:rgba(31,63,160,.62);border-radius:50%"></i>Tem empresa que já incentivou a Rouanet</span><span><i style="background:rgba(240,140,0,.62);border-radius:50%"></i>Só incentivo da SUDENE</span></div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-empcli]");if(b){st.emp.cli=b.dataset.empcli;st.emp.setor="";st.emp.lim=12;renderEmp();return}
   const s=e.target.closest("[data-empsetor]");if(s){st.emp.setor=st.emp.setor===s.dataset.empsetor?"":s.dataset.empsetor;st.emp.lim=12;renderEmp();return}
-  if(e.target.closest("[data-empmais]")){st.emp.lim+=12;renderEmp()}});
+  if(e.target.closest("[data-empmais]")){st.emp.lim+=12;renderEmp();return}
+  const an=e.target.closest("[data-empano]");if(an){st.emp.ano=an.dataset.empano;renderEmp();return}
+  const lp=e.target.closest("[data-emplimpa]");if(lp){st.emp[lp.dataset.emplimpa]="";st.emp.lim=12;renderEmp()}});
 document.addEventListener("change",e=>{if(e.target.id==="empUf"){st.emp.uf=e.target.value;st.emp.setor="";st.emp.lim=12;renderEmp()}if(e.target.id==="empSo"){st.emp.so=e.target.value;st.emp.lim=12;renderEmp()}});
 
 
@@ -5440,12 +5492,14 @@ function finStatus(f){const s=String(f.status||"");
   if(/^erro/.test(s)) return ["bl","O site não abriu na última varredura"];
   if(/^ok/.test(s)) return f.nAchados?["ok",`${f.nAchados} link${f.nAchados>1?"s":""} de edital no site${f.check?" (lido em "+f.check+")":""}`]:["vz",`Nenhum edital aberto no site${f.check?" (lido em "+f.check+")":""}`];
   return ["vz","Ainda não verificado"]}
+// v16.31: link de edital com ano antigo no endereço não aparece; prazo lido pelo motor na página do edital
+function finAchVivos(f){const a=new Date().getFullYear();return (f.achados||[]).filter(([t,u])=>{const m=String(u).match(/\/(20\d{2})\//);return !(m&&+m[1]<a)})}
 function finCard(f){const [cls,txt]=finStatus(f),tp=FIN_COMO[f.tipo]?f.tipo:"_",nv=f.novidades&&f.novidades.itens||[];
   return `<article class="finC ${nv.length?"nov":""}">
     <div class="finT">${finLogo(f)}<div><h4>${esc(f.nome)}</h4><span>${esc(f.tipo||"tipo a confirmar")}</span></div></div>
     ${nv.length?`<div class="finNov"><b>Novo desde ${esc(f.novidades.data)}</b>${nv.slice(0,3).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>`:""}
     <p class="finSt ${cls}"><i></i>${esc(txt)}</p>
-    ${f.achados&&f.achados.length?`<ul class="finAch">${f.achados.slice(0,3).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>`:""}
+    ${finAchVivos(f).length?`<ul class="finAch">${finAchVivos(f).slice(0,3).map(([t,u,p])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><small class="finPz ${p?"ok":""}">${p?"Inscrições até "+esc(p):"Prazo a conferir no site"}</small></li>`).join("")}</ul>`:""}
     ${f.rouanet?`<p class="finRou">Indício: empresas com nome parecido já incentivaram <b>${fmtBRL(f.rouanet.total)}</b> pela Lei Rouanet (${esc(f.rouanet.nomes.join("; "))}${f.rouanet.n>3?"…":""}). Confira se é o mesmo grupo.</p>`:""}
     ${f.obs?`<p class="finObs">${esc(f.obs)}</p>`:""}
     <div class="finA">${f.site?`<a href="${esc(f.site)}" target="_blank" rel="noopener">Site ↗</a>`:`<a href="https://www.google.com/search?q=${encodeURIComponent(f.nome+" site oficial investimento social")}" target="_blank" rel="noopener">Procurar o site ↗</a>`}${f.editais?`<a href="${esc(f.editais)}" target="_blank" rel="noopener">Página de editais ↗</a>`:""}</div>
@@ -5506,7 +5560,7 @@ function rouCmpHtml(r){
 function renderRou(){
   const B=$("rouBody"),d=st.rou.d; if(!B||!d) return;
   if(d.vazio||(!d.nInc&&!d.nProj)){B.innerHTML=`<div class="calVazio"><b>A base da Rouanet ainda não foi importada.</b><p>${EU&&EU.perfil==="admin"&&!CLI_MODO?"Suba no Google Drive os arquivos baixados do SALICNet (os nomes começam com <code>grid_</code>, por exemplo grid_Incentivadores.xlsx) e, no Apps Script, rode <code>importarSalic</code>. Dá para importar mais arquivos depois: o motor junta tudo.":"A Otimistas está montando esta base. Volte em breve."}</p></div>`;return}
-  const T=[["vit","Vitrine de projetos"],["cmp","Comparar meu projeto"],["inc","Quem incentiva"],["como","Como captar"]];
+  const T=[["vit","Vitrine de projetos"],["cmp","Comparar meu projeto"],["inc","Quem incentiva ›"],["como","Como captar"]];
   let h=`<div class="opTabs" role="tablist">${T.map(([id,t])=>`<button role="tab" type="button" data-routab="${id}" aria-selected="${st.rou.tab===id}">${t}</button>`).join("")}</div>`;
   if(st.rou.tab==="vit"){ B.innerHTML=h+`<div id="rouVit"></div>`; rouVitrine(false); return }
   if(st.rou.tab==="cmp"){
@@ -5516,18 +5570,12 @@ function renderRou(){
       <label>UF<select id="rouUf"><option value="">Qualquer</option>${Object.values(UFS).map(u=>`<option ${st.rou.uf===u?"selected":""}>${u}</option>`).join("")}</select></label>
       <button type="button" class="btn" id="rouIr">Comparar</button></div><p class="rouMsg" id="rouMsg" role="status"></p></div>${rouCmpHtml(st.rou.cmp)}`;
   } else if(st.rou.tab==="inc"){
-    const q=nrm(st.rou.q), I=(d.inc||[]).filter(r=>(!st.rou.tipo||r[1]===st.rou.tipo)&&(!q||nrm(r[0]).includes(q)));
-    const max=Math.max(1,...I.slice(0,1).map(r=>r[3]));
-    h+=`<div class="calK"><button type="button" aria-pressed="false" disabled><b>${d.nInc.toLocaleString("pt-BR")}</b><span>incentivadores no arquivo</span></button><button type="button" aria-pressed="false" disabled><b>${fmtBRL(d.somaInc)}</b><span>incentivados (soma do arquivo)</span></button><button type="button" data-rout="Empresa" aria-pressed="${st.rou.tipo==="Empresa"}"><b>${d.nPJ.toLocaleString("pt-BR")}</b><span>empresas</span></button><button type="button" data-rout="Pessoa física" aria-pressed="${st.rou.tipo==="Pessoa física"}"><b>${(d.nInc-d.nPJ).toLocaleString("pt-BR")}</b><span>pessoas físicas</span></button></div>
-      <div class="finF"><input id="rouQ" type="search" placeholder="Buscar incentivador (ex.: Votorantim, banco, energia)" value="${esc(st.rou.q)}" aria-label="Buscar incentivador"></div>
-      <ol class="rouInc">${I.slice(0,st.rou.lim).map(r=>`<li><span class="n">${esc(r[0])}<small>${esc(r[1])}${r[1]==="Empresa"&&r[2]?" · "+esc(r[2]):""}</small></span><span class="b"><i style="width:${Math.max(1,r[3]/max*100)}%"></i></span><b>${fmtBRL(r[3])}</b></li>`).join("")}</ol>
-      ${I.length>st.rou.lim?`<button type="button" class="opMais" id="rouMais">Mostrar mais (${I.length-st.rou.lim})</button>`:""}
-      <p class="calNota">Valores totais incentivados pela Lei Rouanet segundo o arquivo do SALICNet${d.importado?` importado em ${esc(d.importado)}`:""}. CPF de pessoa física fica mascarado. Empresa que já incentiva tem verba e processo: é a lista mais quente para prospectar, cruzando com a área do projeto e a região onde a empresa atua.</p>`;
+    h+=`<div class="calVazio"><b>As empresas que incentivam agora ficam em “Empresas que podem incentivar”.</b><p>Lá estão as que já patrocinaram pela Rouanet e as de lucro real com incentivo da SUDENE, perto de cada cliente, com mapa, setores, ranking e a calculadora de quanto cada uma pode destinar.</p><button type="button" class="btn" data-ir="emp">Abrir Empresas que podem incentivar</button></div>`;
   } else {
     h+=`<div class="rouComo"><h4>Como captar pela Lei Rouanet</h4><ol>
       <li><b>Projeto aprovado e autorizado a captar.</b> Sem a publicação da autorização no Diário Oficial, não há o que oferecer ao incentivador. Acompanhe no SALIC.</li>
       <li><b>Quem pode deduzir.</b> Empresa tributada pelo <b>lucro real</b> (até 4% do imposto de renda devido) e pessoa física que faz a declaração completa (até 6%). Empresa do lucro presumido ou do Simples não deduz.</li>
-      <li><b>Onde procurar.</b> Use a aba “Quem incentiva”: quem já incentivou tem verba e caminho interno. Priorize empresas da região do projeto e de setores ligados ao público.</li>
+      <li><b>Onde procurar.</b> Use a tela “Empresas que podem incentivar”: quem já incentivou tem verba e caminho interno. Priorize empresas da região do projeto e de setores ligados ao público.</li>
       <li><b>Quando.</b> A decisão costuma sair no segundo semestre, com base na estimativa do imposto do ano. Chegue entre março e agosto com o projeto pronto.</li>
       <li><b>Com quem falar.</b> Sustentabilidade/ESG, marketing ou comunicação; o tributário confirma o limite. Leve contrapartidas claras (marca, ingressos, ações para colaboradores, relatório).</li>
       <li><b>Pessoa física.</b> Campanha com conselheiros, associados e rede: valores menores, mas somam. O recibo de mecenato sai pelo SALIC.</li></ol>

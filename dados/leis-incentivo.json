@@ -1,0 +1,16 @@
+{
+ "conferido": "17/12/2026",
+ "revisar": "Todo ano em dezembro: conferir limites, redutores e leis novas antes de 1º de janeiro.",
+ "anos": {
+  "2026": {"nota": "Em 2026 a LC 224/2025 reduziu em 10% o aproveitamento de incentivos federais: a Rouanet rende 3,6% e o Esporte 1,8% do IR devido. Para os fundos da criança e do idoso, PRONON e PRONAS, confirme com o contador se o mesmo redutor se aplica."},
+  "2027": {"nota": "A partir de 1º/1/2027, a LC 239/2026 reduz o aproveitamento do incentivo ao Esporte para 80% (R$ 80 a cada R$ 100). Para Rouanet, fundos, PRONON e PRONAS, o redutor de 2027 ainda precisa ser confirmado no texto da lei. Em 2028 o limite do Esporte sobe de 2% para 3% (LC 222/2025)."}
+ },
+ "leis": [
+  {"nome": "Rouanet (cultura)", "area": "Cultura", "cor": "#7C4DFF", "legal": 0.04, "efetivo": {"2026": 0.036, "2027": 0.036}, "confirmado": {"2026": true, "2027": false}},
+  {"nome": "Esporte", "area": "Esporte", "cor": "#F08C00", "legal": 0.02, "efetivo": {"2026": 0.018, "2027": 0.016}, "confirmado": {"2026": true, "2027": true}, "obs": "até 4% em projetos de inclusão social"},
+  {"nome": "Fundo da Criança", "area": "Assistência social", "cor": "#00A35C", "legal": 0.01, "efetivo": {"2026": 0.01, "2027": 0.01}, "confirmado": {"2026": false, "2027": false}},
+  {"nome": "Fundo da Pessoa Idosa", "area": "Assistência social", "cor": "#0E9F9A", "legal": 0.01, "efetivo": {"2026": 0.01, "2027": 0.01}, "confirmado": {"2026": false, "2027": false}},
+  {"nome": "PRONON (câncer)", "area": "Saúde", "cor": "#E3262E", "legal": 0.01, "efetivo": {"2026": 0.01, "2027": 0.01}, "confirmado": {"2026": false, "2027": false}},
+  {"nome": "PRONAS/PCD", "area": "Saúde", "cor": "#D6336C", "legal": 0.01, "efetivo": {"2026": 0.01, "2027": 0.01}, "confirmado": {"2026": false, "2027": false}}
+ ]
+}

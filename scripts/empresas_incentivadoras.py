@@ -15,7 +15,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "dados")
 SUDENE_URL = "https://sibf.sudene.gov.br/dados_abertos/pleitos.json"
 CACHE = os.path.join(DADOS, "cnpj-cache.json")
-MAX_CONSULTAS = int(os.environ.get("MAX_CONSULTAS", "800"))
+MAX_CONSULTAS = int(os.environ.get("MAX_CONSULTAS", "1500"))
 UA = {"User-Agent": "painel-otimistas/1.0 (dados publicos)"}
 avisos = []
 
@@ -72,16 +72,42 @@ def le_sudene():
 
 
 # ---------- 2. Rouanet + localização do CNPJ ----------
+def fone(t):
+    d = re.sub(r"\D", "", str(t or ""))
+    if len(d) < 10:
+        return ""
+    return f"({d[:2]}) {d[2:-4]}-{d[-4:]}"
+
+
+def completa_contatos(cnpjs, cache):
+    """Telefone e e-mail do cadastro público, para quem ainda não tem (Rouanet primeiro, depois SUDENE)."""
+    novas = falhas = 0
+    for c in cnpjs:
+        if novas >= MAX_CONSULTAS:
+            break
+        v = cache.get(c)
+        if v and len(v) >= 7:
+            continue
+        novas += 1
+        info = consulta_cnpj(c)
+        if info:
+            cache[c] = info
+        else:
+            falhas += 1
+        time.sleep(0.3)
+    return novas, falhas
+
+
 def consulta_cnpj(c):
     for url, f in (
-        (f"https://minhareceita.org/{c}", lambda j: (j.get("uf"), j.get("municipio"), j.get("cnae_fiscal_descricao"), j.get("porte"), j.get("descricao_situacao_cadastral"))),
-        (f"https://brasilapi.com.br/api/cnpj/v1/{c}", lambda j: (j.get("uf"), j.get("municipio"), j.get("cnae_fiscal_descricao"), j.get("porte"), j.get("descricao_situacao_cadastral"))),
+        (f"https://minhareceita.org/{c}", None),
+        (f"https://brasilapi.com.br/api/cnpj/v1/{c}", None),
     ):
         try:
             j = json.loads(baixa(url, 30))
-            uf, mun, cnae, porte, sit = f(j)
-            if uf:
-                return [str(uf).upper(), titulo(mun).title(), titulo(cnae), titulo(porte), titulo(sit)]
+            if j.get("uf"):
+                return [str(j.get("uf")).upper(), titulo(j.get("municipio")).title(), titulo(j.get("cnae_fiscal_descricao")), titulo(j.get("porte")),
+                        titulo(j.get("descricao_situacao_cadastral")), titulo(j.get("email")).lower(), fone(j.get("ddd_telefone_1"))]
         except Exception as e:
             ultimo = str(e)
             continue
@@ -102,7 +128,7 @@ def le_rouanet():
     rows.sort(key=lambda r: -num(r["valor_incentivado"]))
     for r in rows:
         c = r["cnpj"]
-        if c not in cache and novas < MAX_CONSULTAS:
+        if (c not in cache or len(cache[c]) < 7) and novas < MAX_CONSULTAS:
             novas += 1
             info = consulta_cnpj(c)
             if info:
@@ -141,10 +167,13 @@ def posicoes(linhas):
 def main():
     su, ro = le_sudene(), le_rouanet()
     cache = json.load(open(CACHE, encoding="utf-8")) if os.path.exists(CACHE) else {}
+    n, f = completa_contatos(sorted(su, key=lambda c: -su[c]["emp"]), cache)
+    json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Contatos SUDENE: {n} consultas ({f} sem resposta)")
     linhas = []
     for c in sorted(set(su) | set(ro)):
         s, r = su.get(c), ro.get(c)
-        loc = (r or {}).get("loc") or cache.get(c)
+        loc = cache.get(c) or (r or {}).get("loc")
         uf = (s and s["uf"]) or (loc and loc[0]) or ""
         mun = (s and s["mun"]) or (loc and loc[1]) or ""
         nome = (s and s["nome"]) or (r and r["nome"]) or ""
@@ -156,12 +185,14 @@ def main():
             s["ano"] if s else 0,                                  # ano mais recente do incentivo SUDENE
             s["emp"] if s else 0,                                  # empregos diretos informados à SUDENE
             (loc[3] if loc and len(loc) > 3 else ""),              # porte (Receita)
+            (loc[5] if loc and len(loc) > 5 else ""),              # e-mail do cadastro
+            (loc[6] if loc and len(loc) > 6 else ""),              # telefone do cadastro
         ])
     saida = {
         "gerado": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).strftime("%d/%m/%Y %H:%M"),
         "fontes": {"sudene": SUDENE_URL, "rouanet": "SALICNet (exportação pública de incentivadores)", "cnpj": "minhareceita.org / BrasilAPI"},
         "avisos": avisos,
-        "campos": ["cnpj", "nome", "uf", "municipio", "setor", "rouanet", "sudene", "sudene_ano", "empregos", "porte"],
+        "campos": ["cnpj", "nome", "uf", "municipio", "setor", "rouanet", "sudene", "sudene_ano", "empregos", "porte", "email", "tel"],
         "lista": linhas,
     }
     saida["coords"] = posicoes(saida["lista"])

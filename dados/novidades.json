@@ -4,6 +4,24 @@
   {
    "data": "17/12/2026",
    "para": "todos",
+   "titulo": "Empresas: busca no topo, cidade no mapa e calculadora por ano",
+   "texto": "A busca de empresa, cidade ou setor subiu para o topo e sugere nomes enquanto você digita. O filtro em uso aparece em vermelho, com um toque para limpar. Ao escolher uma cidade, o mapa aproxima e mostra as empresas dela. A calculadora agora tem 2026 e 2027, já com os redutores das leis complementares 224/2025 e 239/2026, e marca o que ainda precisa ser confirmado. Cada empresa ganha telefone e e-mail do cadastro público, aos poucos, a cada atualização."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
+   "titulo": "Financiadores: prazo lido na página do edital",
+   "texto": "O painel agora abre a página de cada edital achado no site do financiador e lê o prazo de inscrição. Edital vencido sai da lista e os demais mostram \"Inscrições até\" ou \"Prazo a conferir\"."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "equipe",
+   "titulo": "Previstas dentro de Abertas e fontes em lugar próprio",
+   "texto": "As oportunidades previstas passaram a aparecer no fim da lista de Abertas, sem aba separada. As fontes de cada informação saíram das telas e ficam em Gestão › Fontes de dados, só para a administração. A aba Quem incentiva da Lei Rouanet leva para Empresas que podem incentivar, para não repetir conteúdo."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
    "titulo": "Entrada mais segura e senha com olhinho",
    "texto": "Sem sessão aberta, o painel não aparece nem por um instante: a tela de entrada surge na hora. O campo de senha ganhou o olhinho para mostrar ou esconder o que foi digitado."
   },
