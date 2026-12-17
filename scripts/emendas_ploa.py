@@ -78,6 +78,17 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     autores, orgaos = lista('autores'), lista('orgaos')
     print('autores: %d · órgãos: %d' % (len(autores), len(orgaos)), file=sys.stderr)
+    if os.environ.get('DIAG') == '3':   # como achar o codPL de cada ano
+        for y in ('2025', '2026', '2027', '2028'):
+            try:
+                h = pega(BASE + 'emendas?ano=' + y)
+                print('DIAG ano', y, len(h), sorted(set(re.findall(r'codPL["\'=:\s]+(\d+)', h)))[:10], sorted(set(re.findall(r'(?:data-[a-z-]*pl[a-z-]*|name=.?codPL.?)[^>]{0,80}', h)))[:5])
+                for t in ('codPL', 'momentos', 'emendas-loa/'):
+                    i = h.find(t); print('DIAG  ', t, i, repr(h[max(0, i - 150):i + 200]) if i >= 0 else '')
+                ms = pega(BASE + 'emendas-loa/momentos?ano=' + y); print('DIAG momentos', y, ms[:300])
+            except Exception as ex:
+                print('DIAG ano', y, 'erro', ex)
+        return
     if os.environ.get('DIAG') == '2':   # etapas da tramitação que já têm dados
         ms = json.loads(pega(BASE + 'emendas-loa/momentos?' + urllib.parse.urlencode({'ano': ANO})))
         print('DIAG momentos', json.dumps(ms, ensure_ascii=False)[:1500])
