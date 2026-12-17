@@ -4296,8 +4296,8 @@ function itensSemanaIni(){
   cal.forEach(i=>{const x=calFase(i,hoje);
     if(x.f==="aberta"&&(x.n<=15||(i.prazo&&x.n<=30))) it.push({k:"em",d:x.n,q:i.prazo?(x.n===0?"Prazo hoje":`Prazo em ${pl(x.n,"dia")}`):x.n===0?"Fecha hoje":x.n===1?"Fecha amanhã":`Fecha em ${pl(x.n,"dia")}`,qs:i.fim?"até "+i.fim:"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Ver prazo"});
     else if(x.f==="breve"&&x.n<=14) it.push({k:"em",d:x.n,q:x.n===1?"Abre amanhã":`Abre em ${pl(x.n,"dia")}`,qs:i.ini||"",t:i.etapa,s:[i.tipo,i.resp].filter(Boolean).join(" · "),ir:"cal",go:"Preparar"});});
-  opListaIni().forEach(o=>{const dd=diasAte(o.prazo); if(dd==null||dd<0||dd>7||o.situacao==="Previsto") return;
-    const sv=cl.filter(c=>serveOp(o,c)); if(!sv.length) return;
+  agrupaOp(opListaIni()).forEach(o=>{const dd=diasAte(o.prazo); if(dd==null||dd<0||dd>7||o.situacao==="Previsto") return;
+    const sv=cl.filter(c=>serveG(o,c)); if(!sv.length) return;
     it.push({k:"ed",d:dd,q:dd===0?"Fecha hoje":dd===1?"Fecha amanhã":`Fecha em ${pl(dd,"dia")}`,qs:o.prazo,t:o.titulo,s:"Serve para "+sv.slice(0,3).map(c=>c.nome).join(", ")+(sv.length>3?` e mais ${sv.length-3}`:""),ir:"op",tab:"cl",go:"Abrir edital"})});
   const sd=st.ini.sem||(st.sem.semana===0?st.sem.d:null);
   if(sd){
@@ -4326,7 +4326,7 @@ function renderSemanaIni(){
     :`<div class="iniVazio"><b>Nada urgente nesta semana</b><p>Bom momento para abrir relacionamento e preparar documentos antes da próxima janela.</p><div class="bts"><button data-ir="cal">Próximas janelas de emenda</button><button data-ir="op" data-iroptab="pv">Editais previstos</button><button data-ir="rg">Quem pode mandar emenda</button></div></div>`;
   // números do topo: o que importa para a captação
   const opL=opListaIni(), cl=getCli(), hoje=new Date(); hoje.setHours(0,0,0,0);
-  const opCli=opL.filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveOp(o,c))).length;
+  const opCli=agrupaOp(opL).filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveG(o,c))).length;
   const jan=(st.cal.d&&st.cal.d.itens||[]).filter(i=>calFase(i,hoje).f==="aberta").length;
   const sd=st.ini.sem||(st.sem.semana===0?st.sem.d:null), reun=sd?(sd.eventos||[]).filter(e=>e.clientes&&e.clientes.length).length:null;
   const S=st.status||{}, nCli=S.clientes||cl.length;
@@ -4872,10 +4872,10 @@ document.addEventListener("click",e=>{
 function renderAtencoes(itens){
   const box=$("iniAtn"); if(!box) return; const at=[];
   let op=null; try{op=st.op&&st.op.dados||JSON.parse(store.get("otm-op2")||"null")}catch(e){}
-  if(op&&op.lista){const L=op.lista.map(a=>Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a), cl=getCli();
-    const fecha=L.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7&&o.situacao!=="Previsto"}), fcli=fecha.filter(o=>cl.some(c=>serveOp(o,c)));
+  if(op&&op.lista){const L=agrupaOp(op.lista.map(a=>Array.isArray(a)?Object.fromEntries((op.campos||[]).map((k,i)=>[k,a[i]])):a)), cl=getCli();
+    const fecha=L.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7&&o.situacao!=="Previsto"}), fcli=fecha.filter(o=>cl.some(c=>serveG(o,c)));
     if(fcli.length) at.push(["#E3262E",fcli.length,`oportunidades fecham em até 7 dias e servem aos seus clientes`,fcli.slice(0,2).map(o=>o.titulo.slice(0,70)).join(" · "),"op","ab"]);
-    const sv=L.filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveOp(o,c)));
+    const sv=L.filter(o=>o.situacao==="Aberto"&&cl.some(c=>serveG(o,c)));
     if(sv.length) at.push(["#00A35C",sv.length,`oportunidades abertas para a sua carteira`,"Veja por cliente o que vale apresentar","op","cl"]);
     const pv=L.filter(o=>o.situacao==="Previsto"); if(pv.length) at.push(["#B07800",pv.length,"oportunidades previstas para as próximas semanas","Prepare documentos antes de abrir","op","pv"]);}
   else if(EU&&EU.perfil==="admin") at.push(["#2F7BFF","→","Ative as oportunidades","No Apps Script, rode instalarOportunidades","op","ab"]);
@@ -4885,7 +4885,7 @@ function renderAtencoes(itens){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-iroptab]");if(b&&st.op)st.op.tab=b.dataset.iroptab},true);
 
 // ======== OPORTUNIDADES ========
-st.op={tab:"ab",area:"",dados:null,lim:40,kpi:""};
+st.op={tab:"ab",area:"",dados:null,lim:20,kpi:""};
 const OP_COR={"Saúde":"#E3262E","Cultura":"#8B5CF6","Esporte":"#00A35C","Assistência social":"#F08C00","Educação":"#2F7BFF","Meio ambiente":"#0E9F8E","Ciência e inovação":"#0EA5E9","Direitos humanos":"#D946EF","Trabalho e renda":"#B07800","Projetos sociais (várias áreas)":"#1F3FA0","Outras":"#8A94A8"};
 const OP_IC={"Saúde":"🩺","Cultura":"🎭","Esporte":"🏅","Assistência social":"🤝","Educação":"📚","Meio ambiente":"🌱","Ciência e inovação":"🔬","Direitos humanos":"⚖️","Trabalho e renda":"💼","Projetos sociais (várias áreas)":"🧩","Outras":"📌"};
 function marcaOpSb(){document.querySelectorAll('#sb [data-optab]').forEach(b=>b.setAttribute("aria-current",VIEW==="op"&&b.dataset.optab===st.op.tab?"page":"false"))}
@@ -4902,12 +4902,19 @@ const OP_AREA_RX=[["Saúde",/SAUD|HOSPIT|ONCO|CANCER|MEDIC/],["Cultura",/CULTUR|
 function areasDoTema(t){const n=nrm(t);return OP_AREA_RX.filter(([,rx])=>rx.test(n)).map(([a])=>a)}
 function serveOp(o,c){const cu=String(c.uf||"").toUpperCase();if(o.uf==="ND"||(o.uf!=="BR"&&o.uf!==cu))return false;
   if(o.municipio&&nrm(o.municipio).replace(/[^A-Z]/g,"")!==nrm(c.cidade).replace(/[^A-Z]/g,""))return false;
-  const as=areasDoTema(c.tema||"");return !as.length||o.area==="Outras"||/^Projetos sociais/.test(o.area)||as.includes(o.area)}
+  const as=areasDoTema(c.tema||"");if(!as.length||as.includes(o.area)||/^Projetos sociais/.test(o.area))return true;
+  // v16.24: "Outras" só serve se o título ou o resumo falar da área do cliente (antes entrava tudo, até notícia de loteria)
+  if(o.area!=="Outras")return false;const tx=nrm(o.titulo+" "+(o.trecho||""));return as.some(a=>OP_PAL[a]&&OP_PAL[a].test(tx))}
+var OP_PAL={"Saúde":/SAUDE|HOSPITA|SANTA CASA|\bSUS\b|MEDIC|CANCER|ONCOLOG|PACIENT|DOENC|FILANTROP|ENFERM/,"Cultura":/CULTUR|\bARTES?\b|ARTIST|MUSIC|TEATRO|DANCA|CINEMA|AUDIOVISU|PATRIMONIO|MUSEU|BIBLIOTEC|LEITURA/,"Educação":/EDUCA|ESCOLA|ENSINO|ALFABETIZ|PROFESSOR|ESTUDANT/,"Assistência social":/ASSISTENCIA SOCIAL|SUAS\b|\bIDOS|CRIANCA|ADOLESC|VULNERAB|POBREZA|FOME|POPULACAO DE RUA|DEFICIENCIA/,"Esporte":/ESPORT|ATLET|PARADESPORT/,"Meio ambiente":/AMBIENT|CLIMA|FLORESTA|BIOECONOM|SUSTENTAB|RECICLA|AGUA/,"Direitos humanos":/DIREITOS HUMANOS|MULHER|RACIAL|LGBT|INDIGEN|QUILOMBOL/,"Trabalho e renda":/TRABALHO|RENDA|EMPREG|ECONOMIA SOLIDARIA|QUALIFICACAO PROFISSIONAL/,"Ciência e inovação":/CIENCIA|PESQUISA|INOVACA|TECNOLOG/};
+// v16.24: o mesmo programa vinha repetido uma vez por estado; agora vira um cartão só, com os estados dentro
+function agrupaOp(L){const m=new Map();L.forEach(o=>{const k=nrm(o.titulo)+"|"+nrm(o.orgao||"")+"|"+o.situacao;const g=m.get(k);if(g){g._g.push(o);if(o.uf&&!g._ufs.includes(o.uf))g._ufs.push(o.uf)}else m.set(k,Object.assign({},o,{_g:[o],_ufs:o.uf?[o.uf]:[]}))});
+  return [...m.values()].map(g=>{g._ufs.sort();if(g._g.length>1){const ps=g._g.map(x=>x.prazo).filter(Boolean);if(ps.length)g.prazo=ps.sort((a,b)=>(diasAte(a)??999)-(diasAte(b)??999))[0]}return g})}
+var serveG=(o,c)=>(o._g||[o]).some(x=>serveOp(x,c));
 async function abreOp(){
   if(!$("opUf").options.length){$("opUf").innerHTML=`<option value="">Todo o Brasil</option><option value="BR">Só nacionais</option><option value="ND">Estado não identificado</option>`+Object.values(UFS).map(u=>`<option value="${u}">${u}</option>`).join("");
     const cl=getCli();$("opCli").innerHTML=`<option value="">Clientes</option>`+cl.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("");
     $("opAr").innerHTML=`<option value="">Áreas</option>`+Object.keys(OP_COR).map(a=>`<option value="${esc(a)}">${OP_IC[a]||""} ${esc(a)}</option>`).join("");
-    ["opQ","opUf","opTp","opCli","opAr"].forEach(id=>$(id).addEventListener(id==="opQ"?"input":"change",()=>{st.op.lim=40;
+    ["opQ","opUf","opTp","opCli","opAr"].forEach(id=>$(id).addEventListener(id==="opQ"?"input":"change",()=>{st.op.lim=20;
       if(id==="opCli"&&st.op.tab==="cl"&&$("opCli").value){st.op.cli=$("opCli").value;store.set("otm-opcli",st.op.cli);$("opCli").value=""}renderOp()}))}
   marcaOpSb();
   if(!st.op.dados){try{const c=JSON.parse(store.get("otm-op2")||"null");if(c&&c.lista){c.lista.forEach(ufCorrigeOp_);st.op.dados=c;renderOp()}}catch(e){}}
@@ -4930,15 +4937,15 @@ function cardOp(o,cls){
   const pz=o.prazo&&dd!=null&&dd>=0?barraPrazo(o.prazo,sit==="Previsto"?o.abertura:(o.abertura||""),""):o.prazo?`<div class="pz ${dd!=null&&dd<=7?"q":""}">⏳ ${dd===0?"Fecha hoje":dd===1?"Fecha amanhã":dd>1?`Faltam ${dd} dias`:"Prazo"} · ${esc(o.prazo)}</div>`:(sit==="Previsto"&&o.abertura?`<div class="pz">📅 Abre em ${esc(o.abertura)}</div>`:"");
   return `<article class="opC" style="--cor:${cor}"><div class="tg"><span class="opT ${sc}"><i></i>${esc(sit==="Anunciado"?"Anunciado · confirmar prazo":sit)}</span><span class="opT">${OP_IC[o.area]||""} ${esc(o.area)}</span><span class="opT">${esc(lugar)}</span><span class="opT">${esc(String(o.tipo).replace("Programa Transferegov – ","Transferegov · "))}</span></div>
     <h4>${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.titulo)}</a>`:esc(o.titulo)}</h4>
-    <div class="m">${esc(o.orgao&&o.orgao!==o.fonte?tc(o.orgao)+" · ":"")}${esc(o.fonte||"")}${o.encontrado?(/^Página oficial/.test(o.tipo)?" · na lista desde ":" · publicado em ")+esc(o.encontrado):""}</div>${(()=>{const p=dPubOp(o),dd2=p?Math.round((Date.now()-p)/864e5):null;return !o.prazo&&o.situacao!=="Previsto"&&dd2!=null&&dd2>20?`<div class="m" style="color:var(--loss,#C2410C)"><b>Publicado há ${dd2} dias e sem prazo confirmado.</b> Confira no edital antes de indicar ao cliente.</div>`:""})()}
+    ${o._g&&o._g.length>1?`<div class="m"><b>Um programa só, aberto em ${o._ufs.length} estados.</b> Antes aparecia ${o._g.length} vezes.</div>`:""}<div class="m">${esc(o.orgao&&o.orgao!==o.fonte?tc(o.orgao)+" · ":"")}${esc(o.fonte||"")}${o.encontrado?(/^Página oficial/.test(o.tipo)?" · na lista desde ":" · publicado em ")+esc(o.encontrado):""}</div>${(()=>{const p=dPubOp(o),dd2=p?Math.round((Date.now()-p)/864e5):null;return !o.prazo&&o.situacao!=="Previsto"&&dd2!=null&&dd2>20?`<div class="m" style="color:var(--loss,#C2410C)"><b>Publicado há ${dd2} dias e sem prazo confirmado.</b> Confira no edital antes de indicar ao cliente.</div>`:""})()}
     ${(()=>{const m=String(o.trecho||"").match(/^Público: ([^·]+)(?:· )?([\s\S]*)$/);return (m?`<div class="m"><b style="color:var(--win)">✓ Aberto a OSC</b> · ${esc(m[1].trim())}</div>`+(m[2]?`<div class="m">${esc(m[2])}</div>`:""):(o.trecho?`<div class="m">${esc(o.trecho)}</div>`:""))})()}${pz}
     ${cls.length?`<div class="sv">Serve para: ${cls.slice(0,4).map(c=>`<span>${esc(c.nome)}</span>`).join("")}${cls.length>4?` +${cls.length-4}`:""}</div>`:""}
     <div class="ac">${o.link?`<a href="${esc(o.link)}" target="_blank" rel="noopener">${/transferegov/.test(o.link)?"Abrir Transferegov ↗":/news\.google/.test(o.link)?"Abrir notícia ↗":"Abrir edital ↗"}</a>`:""}<button data-opcopia="${esc(o.id)}">Copiar resumo</button></div></article>`;
 }
 function renderOp(){
   const d=st.op.dados;if(!d)return;
-  if(st.op.tab==="cl"&&$("opCli")&&$("opCli").value){st.op.cli=$("opCli").value;store.set("otm-opcli",st.op.cli);$("opCli").value=""}const cl=getCli(),todos=filtraOp();
-  const serve=o=>cl.filter(c=>serveOp(o,c));
+  if(st.op.tab==="cl"&&$("opCli")&&$("opCli").value){st.op.cli=$("opCli").value;store.set("otm-opcli",st.op.cli);$("opCli").value=""}const cl=getCli(),todos=agrupaOp(filtraOp());
+  const serve=o=>cl.filter(c=>serveG(o,c));
   const ab=todos.filter(o=>o.situacao!=="Previsto"),pv=todos.filter(o=>o.situacao==="Previsto"),fecha=ab.filter(o=>{const x=diasAte(o.prazo);return x!=null&&x>=0&&x<=7}),pcli=ab.filter(o=>serve(o).length);
   $("opSub").textContent=`${d.lista.filter(o=>!opVelha(o)).length.toLocaleString("pt-BR")} oportunidades abertas a OSCs e entidades sem fins lucrativos${d.ultima?` · atualizado em ${d.ultima}`:""}. Busca diária às 6h; resumo no seu e-mail às segundas, 8h.`;
   const T=Math.max(1,todos.length),k=[["ab","📣",ab.length,"Abertas e anunciadas","#2F7BFF",ab.length/T],["fe","⏳",fecha.length,"Fecham em 7 dias","#E3262E",fecha.length/Math.max(1,ab.length)],["pv","📅",pv.length,"Previstas","#B07800",pv.length/T],["cl","🎯",pcli.length,"Servem aos clientes","#00A35C",pcli.length/Math.max(1,ab.length)]];
@@ -4969,10 +4976,10 @@ function renderOp(){
 }
 document.addEventListener("click",e=>{
   const t=e.target;
-  const tb=t.closest("#opTabs [data-tab]");if(tb){st.op.tab=tb.dataset.tab;st.op.kpi="";st.op.area="";st.op.lim=40;renderOp();marcaOpSb();return}
-  const k=t.closest("[data-opk]");if(k){const id=k.dataset.opk;st.op.kpi=st.op.kpi===id||id==="ab"?"":id;if(id==="pv"){st.op.tab="pv";st.op.kpi=""}else if(st.op.tab!=="ab")st.op.tab="ab";st.op.area="";st.op.lim=40;renderOp();marcaOpSb();return}
-  const a=t.closest("[data-oparea]");if(a){st.op.area=a.dataset.oparea;st.op.lim=40;renderOp();return}
-  if(t.closest("#opMais")){st.op.lim+=40;renderOp();return}
+  const tb=t.closest("#opTabs [data-tab]");if(tb){st.op.tab=tb.dataset.tab;st.op.kpi="";st.op.area="";st.op.lim=20;renderOp();marcaOpSb();return}
+  const k=t.closest("[data-opk]");if(k){const id=k.dataset.opk;st.op.kpi=st.op.kpi===id||id==="ab"?"":id;if(id==="pv"){st.op.tab="pv";st.op.kpi=""}else if(st.op.tab!=="ab")st.op.tab="ab";st.op.area="";st.op.lim=20;renderOp();marcaOpSb();return}
+  const a=t.closest("[data-oparea]");if(a){st.op.area=a.dataset.oparea;st.op.lim=20;renderOp();return}
+  if(t.closest("#opMais")){st.op.lim+=20;renderOp();return}
   const vc=t.closest("[data-opverc]");if(vc){st.op.cli=vc.dataset.opverc;st.op.tab="cl";renderOp();marcaOpSb();return}
   const cp=t.closest("[data-opcopia]");if(cp){const o=st.op.dados.lista.find(x=>x.id===cp.dataset.opcopia);if(!o)return;
     const txt=`${o.titulo}\n${o.area} · ${o.uf==="BR"?"Nacional":(o.municipio?o.municipio+"/":"")+o.uf} · ${o.situacao}${o.prazo?" · prazo "+o.prazo:""}\nFonte: ${o.fonte}\n${o.link}`;
@@ -5200,7 +5207,7 @@ function ufCorrigeOp_(o) {
 function fmtBRL(v){v=Number(v)||0;const a=Math.abs(v);return a>=1e9?"R$ "+(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" bi":a>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":a>=1e3?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":"R$ "+Math.round(v).toLocaleString("pt-BR")}
 async function postLeitura(body){const r=await fetch(apiBase(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...body,t:tok()})});
   const j=await r.json(); if(j.erro==="LOGIN"){sessaoCaiu();throw new Error("Entre de novo para continuar.")} if(j.erro) throw new Error(j.erro); return j}
-function lugarOp(o){return o.uf==="BR"?(o.tipo==="Financiador privado"?"Financiador privado":"Nacional"):o.uf==="ND"?"Estado não identificado":(o.municipio?tc(o.municipio)+"/":"")+o.uf+(/estado deduzido/.test(o.trecho||"")?" (a confirmar)":"")}
+function lugarOp(o){if(o._ufs&&o._ufs.length>1)return o._ufs.length>=26?"Todos os estados":o._ufs.length+" estados: "+o._ufs.slice(0,6).join(", ")+(o._ufs.length>6?"…":"");return o.uf==="BR"?(o.tipo==="Financiador privado"?"Financiador privado":"Nacional"):o.uf==="ND"?"Estado não identificado":(o.municipio?tc(o.municipio)+"/":"")+o.uf+(/estado deduzido/.test(o.trecho||"")?" (a confirmar)":"")}
 // ---- por que serve para este cliente
 function nexoOp(o,c){const cu=String(c.uf||"").toUpperCase(),r=[];
   if(o.municipio) r.push(`na cidade do cliente (${tc(o.municipio)})`);
@@ -5220,8 +5227,8 @@ function itemOpCli(o,c){const dd=diasAte(o.prazo);
 function renderOpCli(cl,ab,pv){
   let id=st.op.cli||store.get("otm-opcli")||""; if(!cl.some(c=>c.id===id)) id=cl[0].id; st.op.cli=id;
   const c=cl.find(x=>x.id===id), ord=(a,b)=>{const x=diasAte(a.prazo),y=diasAte(b.prazo);return (a.situacao==="Aberto"?0:1)-(b.situacao==="Aberto"?0:1)||(x==null?999:x)-(y==null?999:y)||String(b.encontrado).split("/").reverse().join("").localeCompare(String(a.encontrado).split("/").reverse().join(""))};
-  const conta=cl.map(x=>ab.filter(o=>serveOp(o,x)).length);
-  const L=ab.filter(o=>serveOp(o,c)).sort(ord), P=pv.filter(o=>serveOp(o,c)).sort(ord), cu=String(c.uf||"").toUpperCase();
+  const conta=cl.map(x=>ab.filter(o=>serveG(o,x)).length);
+  const L=ab.filter(o=>serveG(o,c)).sort(ord), P=pv.filter(o=>serveG(o,c)).sort(ord), cu=String(c.uf||"").toUpperCase();
   const G=[["cid",`Na cidade (${tc(c.cidade||"")})`,"#00A35C"],["uf",`No estado (${cu})`,"#2F7BFF"],["br","Federais: valem para todo o país","#1F3FA0"],["priv","Financiadores privados","#B07800"],["conf","Estado só pela busca: confirmar","#8A94A8"]];
   const por={};L.forEach(o=>{const g=grupoOpCli(o);(por[g]=por[g]||[]).push(o)});
   const tot=Math.max(1,L.length);
@@ -5238,7 +5245,7 @@ function renderOpCli(cl,ab,pv){
 document.addEventListener("click",e=>{const b=e.target.closest("[data-opcli]");if(!b)return;st.op.cli=b.dataset.opcli;store.set("otm-opcli",st.op.cli);if($("opCli"))$("opCli").value="";renderOp()});
 
 // ======== FINANCIADORES PRIVADOS ========
-st.fin={d:null,tipo:"",q:"",so:"",lim:60,carregando:false};
+st.fin={d:null,tipo:"",q:"",so:"",lim:20,carregando:false};
 const FIN_COMO={
   "Empresarial":["Instituto ou fundação de empresa","<p>Costuma abrir <b>edital próprio</b> uma vez por ano ou apoiar por convite. Pesa muito o <b>território onde a empresa atua</b> (fábricas, lojas, agências, áreas de concessão).</p><ol><li>Abra a página de editais e anote o ciclo (quando abre, valores, quem pode).</li><li>Sem edital aberto: identifique quem cuida de investimento social ou sustentabilidade e peça uma conversa curta.</li><li>Leve um projeto com metas, orçamento e a ligação clara com a causa e o território da empresa.</li><li>A empresa-mãe, se for lucro real, também pode patrocinar pelas leis de incentivo: vale ter projeto aprovado (Rouanet, Esporte, fundos da criança e do idoso, PRONON/PRONAS).</li></ol>"],
   "Empresa":["Empresa","<p>Duas portas: <b>doação ou patrocínio incentivado</b> e <b>patrocínio direto</b> (marketing, ESG).</p><ol><li>Incentivo fiscal só funciona para empresa no <b>lucro real</b>: confirme antes de gastar energia.</li><li>Tenha o projeto <b>já aprovado e autorizado a captar</b> (Rouanet, Lei de Incentivo ao Esporte, FIA, Fundo do Idoso, PRONON/PRONAS). Sem isso, não há o que oferecer.</li><li>Chegue cedo: a decisão da destinação costuma sair no segundo semestre, antes do fechamento do imposto do ano.</li><li>Fale com sustentabilidade/ESG, marketing ou tributário. Mostre contrapartidas (marca, relatório, visita) e o território onde a empresa atua.</li><li>Veja na aba Lei Rouanet se a empresa (ou o grupo) já incentiva: é o melhor sinal de que há verba e processo.</li></ol>"],
@@ -5296,14 +5303,14 @@ function renderFin(){
       <li><b>Cooperativas</b>: o edital é da cooperativa local, não da central. Procure a agência da cidade do cliente.</li>
       <li>Toda segunda chega por e-mail o que mudou nos sites. Novidade aparece aqui com o selo verde.</li></ol></details>
     <div class="finG">${base.slice(0,st.fin.lim).map(finCard).join("")||`<p class="empty">Nada com esses filtros.</p>`}</div>
-    ${base.length>st.fin.lim?`<button type="button" class="opMais" id="finMais" style="margin-top:10px">Mostrar mais (${base.length-st.fin.lim})</button>`:""}
+    ${base.length>st.fin.lim?`<button type="button" class="opMais" id="finMais" style="margin-top:10px">Mostrar mais 20 de ${base.length-st.fin.lim}</button>`:""}
     <p class="calNota">Financiadores mapeados pela Otimistas, atualizados toda semana${d.ultima?` (última atualização em ${esc(d.ultima)})`:""}. Link de edital achado no site não é garantia de que esteja aberto ou de que a instituição seja elegível: abra e confira.</p>`;
-  const qi=$("finQ"); if(qi){qi.addEventListener("input",()=>{st.fin.q=qi.value;st.fin.lim=60;clearTimeout(st.fin.tq);st.fin.tq=setTimeout(()=>{renderFin();const n=$("finQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)})}
+  const qi=$("finQ"); if(qi){qi.addEventListener("input",()=>{st.fin.q=qi.value;st.fin.lim=20;clearTimeout(st.fin.tq);st.fin.tq=setTimeout(()=>{renderFin();const n=$("finQ");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},250)})}
 }
 document.addEventListener("click",e=>{
-  const k=e.target.closest("[data-fink]"); if(k){st.fin.so=st.fin.so===k.dataset.fink?"":k.dataset.fink;st.fin.lim=60;renderFin();return}
-  const t=e.target.closest("[data-fint]"); if(t){st.fin.tipo=t.dataset.fint;st.fin.lim=60;renderFin();return}
-  if(e.target.closest("#finMais")){st.fin.lim+=60;renderFin();return}
+  const k=e.target.closest("[data-fink]"); if(k){st.fin.so=st.fin.so===k.dataset.fink?"":k.dataset.fink;st.fin.lim=20;renderFin();return}
+  const t=e.target.closest("[data-fint]"); if(t){st.fin.tipo=t.dataset.fint;st.fin.lim=20;renderFin();return}
+  if(e.target.closest("#finMais")){st.fin.lim+=20;renderFin();return}
 });
 
 // ======== LEI ROUANET: incentivadores e comparador de projeto ========
@@ -5487,8 +5494,9 @@ addEventListener("scroll",()=>{const p=$("gloPop"); if(p&&!p.hidden&&Math.abs(sc
 try{montaMenuSb();gloObserva();if(typeof VIEW!=="undefined")abreGrpSb(VIEW)}catch(e){console.warn("v16.6",e)}
 
 // ================= v16.6.3: GABINETES E CONTATOS (deputados e senadores em exercício, atualizados toda segunda) =================
-st.gab={d:null,ctg:null,q:"",casa:"",uf:"",so:"",lim:60,carregando:false};
+st.gab={d:null,ctg:null,q:"",casa:"",uf:"",so:"",lim:20,carregando:false};
 async function abreGab(forca){
+  if(!st.gab.ini){st.gab.ini=1;try{if(getCli().length&&!CLI_MODO)st.gab.so="cli"}catch(e){}}   // v16.24: abre nas bancadas dos clientes
   const B=$("gabBody"); if(!B) return;
   if((!st.gab.d||forca)&&!st.gab.carregando){ st.gab.carregando=true; if(!st.gab.d) B.innerHTML=`<div class="skel"></div><div class="skel" style="margin-top:8px"></div>`;
     try{ const [g,c]=await Promise.allSettled([api({acao:"gabinetes"}),api({acao:"contatosGabinete"})]);
@@ -5522,16 +5530,16 @@ function renderGab(){
     <div class="gbTop"><input type="search" id="gbQ" placeholder="Nome, partido, estado ou sala" value="${esc(G.q)}" aria-label="Buscar parlamentar"><select id="gbCasa" aria-label="Casa"><option value="">Câmara e Senado</option><option ${G.casa==="Câmara"?"selected":""}>Câmara</option><option ${G.casa==="Senado"?"selected":""}>Senado</option></select><select id="gbUf" aria-label="Estado"><option value="">Todos os estados</option>${ufs.map(u=>`<option ${G.uf===u?"selected":""}>${u}</option>`).join("")}</select><button type="button" class="btn ghost sm" id="gbCsv">Baixar lista (CSV)</button></div>
     <p class="sub" id="gbN" style="margin:0 0 8px">${F.length} ${F.length===1?"parlamentar":"parlamentares"}${G.so==="sup"?" · só suplentes em exercício":G.so==="cli"?" · só bancadas dos estados dos clientes":""}</p>
     <div class="gbGrid">${F.slice(0,G.lim).map(card).join("")||`<p class="empty">Ninguém com esse filtro.</p>`}</div>
-    ${F.length>G.lim?`<button type="button" class="btn ghost gbMais" data-gbmais>Mostrar mais ${Math.min(60,F.length-G.lim)} de ${F.length-G.lim}</button>`:""}`;
+    ${F.length>G.lim?`<button type="button" class="btn ghost gbMais" data-gbmais>Mostrar mais ${Math.min(20,F.length-G.lim)} de ${F.length-G.lim}</button>`:""}`;
 }
-document.addEventListener("input",e=>{if(e.target.id==="gbQ"){st.gab.q=e.target.value;st.gab.lim=60;clearTimeout(st.gab.t);st.gab.t=setTimeout(()=>{const pos=e.target.selectionStart;renderGab();const q=$("gbQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},250)}});
-document.addEventListener("change",e=>{if(e.target.id==="gbCasa"){st.gab.casa=e.target.value;st.gab.lim=60;renderGab()} if(e.target.id==="gbUf"){st.gab.uf=e.target.value;st.gab.lim=60;renderGab()}});
+document.addEventListener("input",e=>{if(e.target.id==="gbQ"){st.gab.q=e.target.value;st.gab.lim=20;clearTimeout(st.gab.t);st.gab.t=setTimeout(()=>{const pos=e.target.selectionStart;renderGab();const q=$("gbQ");if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}},250)}});
+document.addEventListener("change",e=>{if(e.target.id==="gbCasa"){st.gab.casa=e.target.value;st.gab.lim=20;renderGab()} if(e.target.id==="gbUf"){st.gab.uf=e.target.value;st.gab.lim=20;renderGab()}});
 document.addEventListener("click",async e=>{
   const t=e.target; if(!t.closest||!t.closest("#gabBody")) return;
-  const so=t.closest("[data-gbso]"); if(so){st.gab.so=st.gab.so===so.dataset.gbso?"":so.dataset.gbso;st.gab.lim=60;renderGab();return}
+  const so=t.closest("[data-gbso]"); if(so){st.gab.so=st.gab.so===so.dataset.gbso?"":so.dataset.gbso;st.gab.lim=20;renderGab();return}
   if(t.closest("[data-gbmud]")){const m=$("gbMud");if(m){m.open=true;m.scrollIntoView({behavior:"smooth",block:"start"})}return}
   if(t.closest("[data-gbmudtodas]")){st.gab.mudTodas=true;renderGab();return}
-  if(t.closest("[data-gbmais]")){st.gab.lim+=60;renderGab();return}
+  if(t.closest("[data-gbmais]")){st.gab.lim+=20;renderGab();return}
   const cp=t.closest("[data-gbcopia]"); if(cp){try{await navigator.clipboard.writeText(cp.dataset.gbcopia);aviso("E-mail copiado")}catch(x){prompt("Copie o e-mail:",cp.dataset.gbcopia)}return}
   if(t.id==="gbCsv"){const F=gabFiltra(),c=s=>`"${String(s??"").replace(/"/g,'""')}"`;
     const csv="﻿"+[["Casa","Nome","Nome civil","Partido","UF","Condição","Gabinete","Telefone","E-mail","Assessores"].map(c).join(";")].concat(F.map(p=>[p.casa,p.nome,p.civil,p.partido,p.uf,p.cond,p.gab,p.tel,p.email,gabAss(p).map(a=>`${a.contato} <${a.email}>`).join(", ")].map(c).join(";"))).join("\r\n");
