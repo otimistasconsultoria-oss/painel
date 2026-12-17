@@ -1363,6 +1363,8 @@ body.vendoComo{padding-top:40px}
 .plNota{font-size:12px;color:var(--mut);margin:6px 0 0}
 .plGrp{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:var(--panel)}.plGrp summary{display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap}.plGrp summary i{width:10px;height:10px;border-radius:50%}.plGrp summary span{margin-left:auto;font-size:13px;color:var(--mut)}
 .plRodape{margin:0}
+.plSel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.plSel label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.plSel select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.plEt{display:flex;flex-wrap:wrap;gap:4px}.plEt button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:6px 12px;cursor:pointer}.plEt button[aria-selected="true"]{background:#0F1E45;border-color:#0F1E45;color:#fff}
 .plCabe{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel)}
 .pcR{padding:8px 0;border-top:1px solid var(--line)}.pcT b{display:block;font-size:14px}.pcT small{font-size:12px;color:var(--mut)}
 .pcN{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:4px 0}.pcX{color:#E3262E;font-weight:800}.pcOk{color:#1E9E6A;font-weight:800}
@@ -1512,7 +1514,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
   <div class="sbGrp"><p class="sbG">Emendas parlamentares</p>
     <button data-view="rg">Quem pode mandar emenda<small>Régua por cidade e área do cliente</small></button>
     <button data-view="dos">Raio-X do parlamentar<small>Todas as emendas de um nome</small></button>
-    <button data-view="pl">Emendas ao Orçamento 2027<small>O que cada parlamentar pediu, por área, ministério e cidade</small></button>
+    <button data-view="pl">Emendas ao Orçamento<small>O que cada parlamentar pediu e o que ficou, por área, ministério e cidade</small></button>
     <button data-view="cal">Calendário de emendas<small>Prazos de indicação e impedimentos</small></button>
     <button data-view="pj">Projetos que já receberam emenda<small>Modelos aprovados no TransfereGov</small></button></div>
   <div class="sbGrp sbCong"><p class="sbG">Congresso</p>
@@ -3862,20 +3864,30 @@ const PL_UFN={AC:"Acre",AL:"Alagoas",AP:"Amapá",AM:"Amazonas",BA:"Bahia",CE:"Ce
 const plUf=e=>{const L=String(e[5]||"");if(/Distrito Federal/i.test(L))return "DF";const m=L.match(/ - ([A-Z]{2})$/)||L.match(/^([A-Z]{2})$/);if(m)return m[1];
   const t=nrm(L);const x=Object.entries(PL_UFN).sort((a,b)=>b[1].length-a[1].length).find(([,n])=>t.endsWith("ESTADO DE "+nrm(n))||t.endsWith("ESTADO DO "+nrm(n))||t.endsWith("ESTADO DA "+nrm(n)));return x?x[0]:(/nacional/i.test(L)?"BR":"")};
 async function plCarrega(){ if(st.pl.d) return st.pl.d; if(st.pl.p) return st.pl.p;
-  st.pl.p=dfJson("emendas-ploa-2027.json").then(j=>{ j.emendas.forEach(e=>{e.A=plArea(e);e.U=plUf(e);e.N=nrm(e[4]+" "+e[5])}); st.pl.d=j; return j }).finally(()=>{st.pl.p=null}); return st.pl.p }
+  st.pl.p=(async()=>{
+    if(!st.pl.anos){ try{ st.pl.anos=(await dfJson("emendas-ploa-anos.json")).anos }catch(e){ st.pl.anos=[{ano:"2027",arquivo:"emendas-ploa-2027.json",etapas:[{etapa:"10",nome:"Emendas Apresentadas"}]}] } }
+    const A=st.pl.anos.find(a=>a.ano===st.pl.ano)||st.pl.anos[0]; st.pl.ano=A.ano;
+    const j=await dfJson(A.arquivo); j.raw=j.emendas; j.raw.forEach(e=>{e.A=plArea(e);e.U=plUf(e);e.N=nrm(e[4]+" "+e[5])});
+    j.etapas=j.etapas||[{etapa:"10",nome:"Emendas Apresentadas"}]; if(st.pl.et==null||st.pl.et>=j.etapas.length) st.pl.et=j.etapas.length-1;
+    plAplicaEtapa(j); st.pl.d=j; return j })().finally(()=>{st.pl.p=null}); return st.pl.p }
+// v16.20: ano e etapa da tramitação escolhíveis; valores de cada emenda na etapa escolhida
+const plValEt=(e,k)=>Array.isArray(e[12])?e[12][k]:(k===0?e[10]:null);
+function plAplicaEtapa(j){ const k=st.pl.et||0; j.emendas=j.raw.map(e=>{const v=plValEt(e,k); if(!v) return null; const x=e.slice(); x[10]=v; x.A=e.A; x.U=e.U; x.N=e.N; x.v0=plValEt(e,0)||e[10]; return x}).filter(Boolean); j.corA=null }
+const plEtNome=(j,k)=>{const n=((j.etapas||[])[k]||{}).nome||"Emendas Apresentadas"; return /apresent/i.test(n)?"Apresentadas":n.replace(/^Fase /,"").replace(/^Redação Final - /,"")};
+const plEhPedido=()=>(st.pl.et||0)===0;
 function plAutor(j,nome){ const k=kk(nome); if(!k) return null; const L=Object.entries(j.autores);
   let a=L.find(([c])=>kk(plAut(j,c)[0])===k); if(!a) a=L.find(([c])=>{const x=kk(plAut(j,c)[0]);return x.length>5&&(k.startsWith(x)||x.startsWith(k))}); return a?a[0]:null }
 async function rxPl(R){ const B=$("rxPl"); if(!B) return;
-  let j; try{ j=await plCarrega() }catch(e){ B.innerHTML=`<p class="sub">${e.message==="semdados"?"A base do Orçamento 2027 ainda está sendo gerada.":"Não consegui ler agora."}</p>`; return }
-  if(!st.rx||st.rx!==R) return; const cod=plAutor(j,R.nm)||plAutor(j,R.nome);
-  if(!cod){ B.innerHTML=`<p class="sub">Nenhuma emenda deste nome entre as apresentadas ao Orçamento 2027 (o nome na Câmara pode ser diferente; veja em Emendas ao Orçamento 2027).</p>`; return }
+  let j; try{ j=await plCarrega() }catch(e){ B.innerHTML=`<p class="sub">${e.message==="semdados"?"A base do Orçamento ainda está sendo gerada.":"Não consegui ler agora."}</p>`; return }
+  if(!st.rx||st.rx!==R) return; const cod=plAutor(j,R.nm)||plAutor(j,R.nome); try{$("rxPlTit").textContent="Emendas ao Orçamento "+(j.ano||"")+" · "+plEtNome(j,st.pl.et||0)}catch(x){}
+  if(!cod){ B.innerHTML=`<p class="sub">Nenhuma emenda deste nome no Orçamento ${esc(j.ano||"")} (o nome na Câmara pode ser diferente; veja em Emendas ao Orçamento 2027).</p>`; return }
   const E=j.emendas.filter(e=>e[1]===cod), tot=E.reduce((a,e)=>a+e[10],0), g={}; E.forEach(e=>{g[e.A]=(g[e.A]||0)+e[10]});
   const ar=Object.entries(g).sort((a,b)=>b[1]-a[1]), mx=ar.length?ar[0][1]:1;
   B.innerHTML=`<div class="k3"><div><b>${fmtR(tot)}</b><span>pedido em ${E.length} emenda${E.length===1?"":"s"}</span></div><div><b>${esc(ar[0]?ar[0][0]:"—")}</b><span>maior área</span></div><div><b>${E.filter(e=>e[2]==="28").length}</b><span>transferências especiais (Pix)</span></div></div>
     <div class="plBar">${ar.slice(0,8).map(([k,v])=>`<button type="button" data-plgo="${esc(cod)}" data-plarea="${esc(k)}"><span>${esc(k)}</span><i style="width:${Math.max(2,v/mx*100)}%"></i><b>${fmtR(v)}</b></button>`).join("")}</div>
     <div id="rxPlMap"><p class="sub">Carregando o mapa…</p></div>
     <ul class="plE">${E.slice().sort((a,b)=>b[10]-a[10]).slice(0,8).map(plLi).join("")}</ul>
-    <p class="plAviso">Apresentada é o pedido do parlamentar no projeto do Orçamento 2027: ainda pode ser cortada ou mudada até a lei ser aprovada. Não é recurso garantido. <button type="button" class="linkBtn" data-plgo="${esc(cod)}">Ver todas</button></p>`;
+    <p class="plAviso">Valores da etapa ${esc(plEtNome(j,st.pl.et||0))} do Orçamento ${esc(j.ano||"")}${j.lei&&(st.pl.et||0)===j.etapas.length-1?": aprovado na lei, ainda depende de empenho e pagamento.":": não é recurso garantido."} <button type="button" class="linkBtn" data-plgo="${esc(cod)}">Ver todas</button></p>`;
   try{ const h=await plMapaHtml(E,{alto:300,raio:11,top:8,semSigla:true}); const M2=$("rxPlMap"); if(M2&&st.rx===R) M2.innerHTML=h }catch(e){ const M2=$("rxPlMap"); if(M2) M2.innerHTML="" } }
 const plLi=e=>`<li><div class="t"><span>${esc(e[4]||"—")}</span><b>${fmtR(e[10])}</b></div><small>${esc([e.A,(st.pl.d&&st.pl.d.orgaos[e[11]])||"",e[5],"emenda "+(PL_RP[e[8]]||"RP "+e[8]),"nº "+e[0]].filter(Boolean).join(" · "))}</small></li>`;
 // ======== v16.18 · Emendas ao Orçamento 2027: navegação em camadas (visão geral → área → parlamentar → destino), com Voltar ========
@@ -3888,19 +3900,21 @@ function plVai(c,trocaAba){ const cur=st.pl.c||{}; const novo=Object.assign({},t
   if(!trocaAba) st.pl.hist.push(cur); st.pl.c=novo; st.pl.lim=15; renderPl(); const B=$("plCard"); if(B&&!trocaAba) try{B.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){} }
 function plVolta(){ st.pl.c=st.pl.hist.pop()||{}; st.pl.lim=15; renderPl() }
 function plGeral(){ st.pl.hist=[]; st.pl.c={}; st.pl.lim=15; renderPl() }
-// v16.19: espaço oficial para emendas em 2027 (relatório preliminar aprovado na CMO; Raio-X do Orçamento da CONOF/Câmara; Agência Câmara). Atualizar quando sair o relatório final.
-const PL_TETO={ind:28.58e9,banc:16.27e9,com:12.7e9,dep:43.2e6,sen:79.4e6,uf:602.7e6,fonte:"relatório preliminar do Orçamento 2027 aprovado na Comissão Mista de Orçamento (dez/2026)"};
+// v16.20: tetos e espaço calculados pela ação do GitHub a partir dos dados de cada etapa (nada digitado à mão)
 const plTipoAut=(j,k)=>{const n=plAut(j,k)[0];return /^Bancada/i.test(n)?"banc":/^(Comiss|Com\.)/i.test(n)?"com":/^(Relat|Mesa)/i.test(n)?"out":"ind"};
 const fmtBi=v=>v>=1e9?"R$ "+(v/1e9).toLocaleString("pt-BR",{maximumFractionDigits:1})+" bi":fmtR(v);
-function plCabe(j){ const p={ind:0,banc:0,com:0}; j.emendas.forEach(e=>{const t=plTipoAut(j,e[1]); if(p[t]!=null)p[t]+=e[10]});
-  const L=[["Individuais (deputados e senadores)","ind",`R$ 43,2 mi por deputado · R$ 79,4 mi por senador · metade para a saúde`],["Bancadas estaduais","banc",`R$ 602,7 mi por estado e DF`],["Comissões","com",`não é obrigatória; o espaço sai de cortes no Orçamento`]];
-  const tot=PL_TETO.ind+PL_TETO.banc+PL_TETO.com;
-  return `<section class="plSec plCabe"><h4>Quanto cabe e quanto foi pedido</h4>
-    <p class="plNota" style="margin:0 0 8px">Espaço para emendas em 2027: <b>${fmtBi(tot)}</b>. Pedido nas emendas apresentadas: <b>${fmtBi(p.ind+p.banc+p.com)}</b>. O que passar do espaço será cortado pelos relatores.</p>
-    ${L.map(([t,k,obs])=>{const r=p[k]/PL_TETO[k];return `<div class="pcR"><div class="pcT"><b>${t}</b><small>${obs}</small></div>
-      <div class="pcN"><span>Espaço <b>${fmtBi(PL_TETO[k])}</b></span><span>Pedido <b>${fmtBi(p[k])}</b></span><span class="${r>1.05?"pcX":"pcOk"}">${r>1.05?(r>=2?Math.round(r)+"× o espaço":"+"+Math.round((r-1)*100)+"% acima"):"dentro do espaço"}</span></div>
-      <div class="pcB"><i style="width:${Math.min(100,100/Math.max(1,r)).toFixed(1)}%"></i></div></div>`}).join("")}
-    <p class="plNota">Fonte do espaço: ${PL_TETO.fonte}. Valores podem mudar no relatório final. A barra azul é a parte do pedido que cabe no espaço.</p></section>` }
+function plCabe(j){ const T=j.tetos||[]; if(!T.length) return ""; const k=st.pl.et||0, P0=T[0].pedido, Tk=T[k], Tl=T[T.length-1];
+  const fx=v=>fmtBi(v);
+  const L=[["Individuais (deputados e senadores)","ind",Tk.dep?`cota de ${fmtR(Tk.dep)} por deputado${Tk.sen?" e "+fmtR(Tk.sen)+" por senador":""} · metade para a saúde`:"cota por parlamentar"],
+    ["Bancadas estaduais","banc",Tk.uf?`até ${fmtR(Tk.uf)} por estado e DF`:"cota por estado"],["Comissões","com","não é obrigatória; o espaço sai de cortes no Orçamento"]];
+  const esp=key=>k>0?Tk.pedido[key]:(key==="com"?(T.length>1?Tl.pedido.com:null):Tk[key]);
+  const rot=k>0?`Na etapa ${esc(plEtNome(j,k))}`:"Espaço";
+  return `<section class="plSec plCabe"><h4>${k>0?"Quanto foi pedido e quanto ficou":"Quanto cabe e quanto foi pedido"}</h4>
+    <p class="plNota" style="margin:0 0 8px">Pedido nas emendas apresentadas: <b>${fx(P0.ind+P0.banc+P0.com)}</b>.${k>0?` Na etapa ${esc(plEtNome(j,k))}: <b>${fx(Tk.pedido.ind+Tk.pedido.banc+Tk.pedido.com)}</b>.`:" O que passar do espaço é cortado pelos relatores."}</p>
+    ${L.map(([t,key,obs])=>{const e=esp(key), r=e?P0[key]/e:0;return `<div class="pcR"><div class="pcT"><b>${t}</b><small>${obs}</small></div>
+      <div class="pcN"><span>Pedido <b>${fx(P0[key])}</b></span><span>${rot} <b>${e==null?"a definir pelos relatores":fx(e)}</b></span>${e?`<span class="${r>1.05?"pcX":"pcOk"}">${r>1.05?(r>=2?Math.round(r)+"× "+(k>0?"o que ficou":"o espaço"):"+"+Math.round((r-1)*100)+"% acima"):(k>0?"quase tudo mantido":"dentro do espaço")}</span>`:""}</div>
+      ${e?`<div class="pcB"><i style="width:${Math.min(100,100/Math.max(1,r)).toFixed(1)}%"></i></div>`:""}</div>`}).join("")}
+    <p class="plNota">Calculado dos próprios dados da Câmara: a cota é o valor que a maioria dos parlamentares (ou das bancadas) usou${k>0?"; o que ficou é a soma das emendas que seguiram nesta etapa":""}. A barra azul é a parte do pedido que ${k>0?"ficou":"cabe no espaço"}.</p></section>` }
 const plColetivo=(j,k)=>/^(Comiss|Com\.|Bancada|Relat|Mesa)/i.test(plAut(j,k)[0]);
 const plFiltra=(j,c)=>j.emendas.filter(e=>(!c.area||e.A===c.area)&&(!c.autor||e[1]===c.autor)&&(!c.uf||e.U===c.uf)&&(!c.cid||plCid(e)===c.cid));
 const plSoma=(E,fk)=>{const g={};E.forEach(e=>{const k=fk(e);if(k==null)return;const x=g[k]||(g[k]={v:0,n:0,E:[]});x.v+=e[10];x.n++;x.E.push(e)});return Object.entries(g).sort((a,b)=>b[1].v-a[1].v)};
@@ -3921,7 +3935,7 @@ function plEmendas(E){ const G=plSoma(E,e=>e.A);
   return G.map(([a,x])=>`<details class="plGrp"><summary><i style="background:${plCorArea(a)}"></i><b>${esc(a)}</b><span>${x.n} emenda${x.n===1?"":"s"} · ${fmtR(x.v)}</span></summary>
     <ul class="plE">${x.E.slice().sort((p,q)=>q[10]-p[10]).map(e=>`<li><div class="t"><span>${esc(e[4]||"—")}</span><b>${fmtR(e[10])}</b></div><small>${esc([plDestNome(plDest(e)),(st.pl.d.orgaos[e[11]])||"","emenda "+(PL_RP[e[8]]||"RP "+e[8]),"nº "+e[0]].filter(Boolean).join(" · "))}</small></li>`).join("")}</ul></details>`).join("") }
 function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
-  if(!j){ B.innerHTML=`<p class="empty">${P.erro==="semdados"?"A base do Orçamento 2027 ainda está sendo gerada. Volte em alguns minutos.":"Não consegui ler a base agora. Tente de novo em instantes."}</p>`; return }
+  if(!j){ B.innerHTML=`<p class="empty">${P.erro==="semdados"?"A base do Orçamento ainda está sendo gerada. Volte em alguns minutos.":"Não consegui ler a base agora. Tente de novo em instantes."}</p>`; return }
   const c=P.c||{}, E=plFiltra(j,c), tot=E.reduce((a,e)=>a+e[10],0), lim=P.lim||15;
   const aut=c.autor?plAut(j,c.autor):null, cidN=c.cid?c.cid.replace("|","/"):"";
   // trilha
@@ -3932,16 +3946,19 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
     <div class="plBusca"><input type="search" data-plbusca placeholder="Buscar parlamentar, cidade ou área" autocomplete="off" value="${esc(P.bq||"")}"><div class="plSug" id="plSug"></div></div>`;
   // cabeçalho
   const nAut=new Set(E.map(e=>e[1])).size;
-  const tit=aut?esc(aut[0]):c.cid?esc(cidN):c.uf?esc(PL_UFN[c.uf]||"Nacional"):c.area?esc(c.area):"Todas as emendas ao Orçamento 2027";
+  const tit=aut?esc(aut[0]):c.cid?esc(cidN):c.uf?esc(PL_UFN[c.uf]||"Nacional"):c.area?esc(c.area):"Emendas ao Orçamento "+(j.ano||"");
   const sub=aut?esc([[aut[1],aut[2]].filter(Boolean).join("/"),c.area?"só "+c.area:"",c.cid?"para "+cidN:"",c.uf?"para "+(PL_UFN[c.uf]||"nacional"):""].filter(Boolean).join(" · ")):`${E.length.toLocaleString("pt-BR")} emendas · ${nAut} autores`;
   const ger=String(j.gerado||"").slice(0,10).split("-").reverse().join("/");
-  let html=nav+`<div class="plHero" ${c.area?`style="--ac:${plCorArea(c.area)}"`:""}><div><p class="plTit">${tit}</p><p class="plSub">${sub}</p></div><div class="plTot"><b>${fmtR(tot)}</b><span>pedido no Orçamento 2027</span></div></div>
-    <details class="plInfo"><summary>O que é isso?</summary><p>São as emendas que cada parlamentar <b>apresentou</b> ao projeto do Orçamento 2027: o “guarda-chuva” (área, ministério e lugar). É pedido: pode ser cortado ou mudado até a lei ser votada e <b>não é recurso garantido</b>. Quem vai receber (o beneficiário) só aparece na próxima fase, a indicação de beneficiários, em 2027. Fonte: Câmara dos Deputados, atualizada em ${esc(ger)}.</p></details>`;
+  let html=nav+`<div class="plHero" ${c.area?`style="--ac:${plCorArea(c.area)}"`:""}><div><p class="plTit">${tit}</p><p class="plSub">${sub}</p></div><div class="plTot"><b>${fmtR(tot)}</b><span>${plEhPedido()?"pedido":"na etapa "+esc(plEtNome(j,P.et))} · Orçamento ${esc(j.ano||P.ano)}</span></div></div>
+    <div class="plSel">${(P.anos||[]).length>1?`<label>Orçamento<select data-plano>${P.anos.map(a=>`<option value="${esc(a.ano)}" ${a.ano===P.ano?"selected":""}>${esc(a.ano)}${a.lei?" (lei)":""}</option>`).join("")}</select></label>`:""}
+      <div class="plEt" role="tablist" aria-label="Etapa da tramitação">${j.etapas.map((x,i)=>`<button type="button" data-plet="${i}" aria-selected="${i===P.et}">${i?"› ":""}${esc(plEtNome(j,i))}</button>`).join("")}</div></div>
+    <details class="plInfo"><summary>O que é isso?</summary><p>São as emendas de deputados, senadores, bancadas e comissões ao Orçamento ${esc(j.ano||"")}: o “guarda-chuva” (área, ministério e lugar). As etapas seguem a tramitação na Câmara: <b>Apresentadas</b> é o pedido; nas relatorias os valores são cortados ou ajustados; no <b>Autógrafo</b> vira lei. Valor de emenda ${j.lei&&P.et===j.etapas.length-1?"aprovado na lei ainda não é dinheiro na conta: depende de empenho e pagamento":"nesta etapa <b>não é recurso garantido</b>"}. O beneficiário só aparece depois, na indicação de beneficiários. Fonte: Câmara dos Deputados, atualizada em ${esc(ger)}; novas etapas e o Orçamento de cada ano entram sozinhos.</p></details>`;
   if(!E.length){ B.innerHTML=html+`<p class="empty">Nada aqui. <button type="button" class="linkBtn" data-plgeral>Voltar à visão geral</button></p>`; return }
   if(aut){ // ---- visão do parlamentar ----
     const tAll=plFiltra(j,{autor:c.autor}).reduce((a,e)=>a+e[10],0), A=plSoma(c.area?plFiltra(j,{autor:c.autor}):E,e=>e.A);
-    if(plTipoAut(j,c.autor)==="ind"){ const iv=plFiltra(j,{autor:c.autor}).reduce((a,e)=>a+e[10],0), sen=iv>PL_TETO.dep*1.02, tt=sen?PL_TETO.sen:PL_TETO.dep;
-      html+=`<section class="plSec plCota"><div><b>Cota individual 2027</b><small>${fmtR(iv)} indicados de ${fmtR(tt)} (${sen?"teto de senador":"teto de deputado"})</small></div><div class="pcB"><i style="width:${Math.min(100,iv/tt*100).toFixed(1)}%"></i></div></section>` }
+    const TT=(j.tetos||[])[P.et]||(j.tetos||[])[0];
+    if(TT&&TT.dep&&plTipoAut(j,c.autor)==="ind"){ const iv=plFiltra(j,{autor:c.autor}).filter(e=>e[8]==="6").reduce((a,e)=>a+e[10],0), sen=TT.sen&&iv>TT.dep*1.02, tt=sen?TT.sen:TT.dep;
+      html+=`<section class="plSec plCota"><div><b>Cota individual ${esc(j.ano||"")}</b><small>${fmtR(iv)} indicados de ${fmtR(tt)} (${sen?"teto de senador":"teto de deputado"})</small></div><div class="pcB"><i style="width:${Math.min(100,iv/tt*100).toFixed(1)}%"></i></div></section>` }
     html+=`<section class="plSec"><h4>Para quais áreas ele pediu</h4><div class="plDon">${plRosca(A,c.area?tAll:tot)}
       ${plBarras(A,{cor:plCorArea,ico:a=>`<i class="pqDot" style="background:${plCorArea(a)}"></i>`,sub:(a,x)=>`${x.n} emenda${x.n===1?"":"s"} · ${Math.round(x.v/(c.area?tAll:tot)*100)}% do total dele`,attr:a=>`data-plir='${esc(JSON.stringify({autor:c.autor,area:c.area===a?"":a}))}' ${c.area===a?'aria-pressed="true"':""}`})}</div>
       ${c.area?`<p class="plNota">${esc(c.area)}: <b>${fmtR(tot)}</b> de ${fmtR(tAll)} que ele pediu no total. Toque de novo na área para ver tudo.</p>`:`<p class="plNota">Toque numa área para ver só as emendas dela.</p>`}</section>
@@ -3989,10 +4006,12 @@ function plSugere(q){ const S=$("plSug"), j=st.pl.d; if(!S||!j) return; const t=
 document.addEventListener("click",e=>{
   const ir=e.target.closest("[data-plir]"); if(ir&&ir.closest("#plBody")){ e.preventDefault(); let c={}; try{c=JSON.parse(ir.dataset.plir)}catch(x){} Object.keys(c).forEach(k=>{if(!c[k])delete c[k]}); st.pl.bq=""; plVai(c); return }
   if(e.target.closest("[data-plvolta]")){ plVolta(); return }
+  const et=e.target.closest("[data-plet]"); if(et&&st.pl.d){ st.pl.et=+et.dataset.plet; plAplicaEtapa(st.pl.d); renderPl(); return }
   const cl=e.target.closest("[data-plcol]"); if(cl){ st.pl.col=cl.dataset.plcol; st.pl.lim=15; renderPl(); return } if(e.target.closest("[data-plgeral]")){ plGeral(); return }
   const ab=e.target.closest("[data-plaba]"); if(ab){ plVai({tab:ab.dataset.plaba},true); return }
   if(e.target.closest("#plBody [data-plmais]")){ st.pl.lim=(st.pl.lim||15)+15; renderPl(); return }
   const g=e.target.closest("[data-plgo]"); if(g){ st.pl.hist=[]; st.pl.c={autor:g.dataset.plgo}; if(g.dataset.plarea) st.pl.c.area=g.dataset.plarea; st.pl.lim=15; try{const d=$("dlg");if(d&&d.open)d.close()}catch(x){} irPara("pl"); return } });
+document.addEventListener("change",e=>{const s=e.target.closest("select[data-plano]");if(!s)return; st.pl.ano=s.value; st.pl.d=null; st.pl.et=null; st.pl.hist=[]; st.pl.c={}; abrePl()});
 document.addEventListener("input",e=>{const s=e.target.closest("input[data-plbusca]");if(!s)return;st.pl.bq=s.value;clearTimeout(st.pl.t);st.pl.t=setTimeout(()=>plSugere(s.value),200)});
 
 // ===== RAIO-X DE EMENDAS: abre de qualquer nome e vai descendo (área → estado → cidade → emenda → quem recebeu)
@@ -4023,7 +4042,7 @@ function renderRx(){
   box.innerHTML=`<div class="pf"><div class="top2"><button class="zoomPh" data-zoom="${esc(R.foto||"")}" data-zoomnm="${esc(R.nm)}" aria-label="Ampliar foto"><span class="ph">${esc(iniciais(R.nm))}${R.foto?`<img alt="" src="${esc(R.foto)}" onerror="fotoErr(this)">`:""}</span></button>
       <div><h3 id="dlgNome">${esc(R.nm)}</h3><p class="sub" style="margin:2px 0 0">Emendas federais desde 2023${R.autor&&kk(R.autor)!==kk(R.nm)?` · no Portal como “${esc(R.autor)}”`:""}</p></div></div>
     ${crumbs}
-    <h4>Pedidos ao Orçamento 2027</h4><div id="rxPl"><p class="sub">Buscando…</p></div>
+    <h4 id="rxPlTit">Emendas ao Orçamento</h4><div id="rxPl"><p class="sub">Buscando…</p></div>
     ${!R.itens.length?`<p class="empty">Nenhuma emenda encontrada para esse nome desde 2023. Se for novo na Câmara, é esperado; se não, o nome no Portal pode ser diferente.</p>`:`
     <div class="k3"><div><b>${fmtR(tot)}</b><span>empenhado</span></div><div><b>${fmtR(pago)}</b><span>pago (${tot?Math.round(pago/tot*100):0}%)</span></div><div><b>${its.length}</b><span>emendas · ${esc(anos.join(", "))}</span></div></div>
     <p class="sub" style="margin:6px 0 0">Toque em qualquer barra para descer um nível. O caminho acima volta para onde você estava.</p>
@@ -4247,7 +4266,7 @@ const VIEWS={ini:["capt","Início",""],
   qq:["capt","Quem é quem","Presidentes da Câmara e do Senado, Mesas, líderes, comando das comissões e da CMO, coordenadores das frentes das áreas dos clientes. Com foto, telefone, e-mail e gabinete."],
   cal:["capt","Calendário de emendas","Prazos oficiais do ano: indicação de beneficiários, cadastro de propostas, impedimentos técnicos, ajustes e empenho. O motor confere todo dia e avisa por e-mail quando muda."],
   op:["capt","Editais e chamamentos","Editais, chamamentos e programas que OSCs podem disputar, por estado e área. Busca diária em ministérios, diários oficiais, notícias e curadorias."],
-  pl:["capt","Emendas ao Orçamento 2027","Emendas que deputados, senadores, bancadas e comissões apresentaram ao projeto do Orçamento de 2027. É o pedido do parlamentar: ainda pode ser cortado ou mudado até a lei ser aprovada, e não é recurso garantido."],
+  pl:["capt","Emendas ao Orçamento","Emendas de deputados, senadores, bancadas e comissões ao Orçamento da União, em cada etapa: o que foi pedido, o que as relatorias mantiveram e o que virou lei. Atualiza sozinho todo dia e a cada ano."],
   tg:["capt","Programas do TransfereGov","Programas federais com janela aberta para proposta voluntária, emenda ou beneficiário específico, com quem pode pleitear, prazo e as propostas que outras instituições já enviaram. Atualizado todo dia a partir dos dados abertos do TransfereGov."],
   fin:["capt","Financiadores privados","Institutos, fundações, empresas e cooperativas que apoiam OSCs: mapeados pela Otimistas, com site, página de editais, o que está aberto e como captar com cada tipo. Atualizado toda semana."],
   rou:["capt","Lei Rouanet","Quem mais incentiva pela Rouanet desde 1992 e um comparador: cole o resumo do seu projeto e veja os parecidos da base do SALIC, o que eles trazem e o que ajustar."],
@@ -5301,7 +5320,7 @@ document.addEventListener("click",e=>{
 
 
 // ================= v16.6: menu em grupos que abrem e fecham, com busca =================
-const SB_CHAVES={pl:"orçamento 2027 ploa loa emendas apresentadas ministério cultura minc esporte assistência saúde pedido",rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
+const SB_CHAVES={pl:"orçamento ploa loa emendas apresentadas relatoria autógrafo aprovadas ministério cultura minc esporte assistência saúde pedido",rg:"régua potencial deputado senador cidade cliente quem manda",dos:"raio-x parlamentar deputado senador emendas histórico nome",cal:"prazo prazos calendário indicação beneficiário impedimento rp6 rp7 rp8 janela",pj:"projeto modelo transferegov aprovado proposta",
   sem:"agenda congresso câmara senado comissão reunião audiência semana visita",qq:"quem é quem presidente líder comissão cmo contato telefone",gab:"gabinete gabinetes contato telefone e-mail email suplente titular deputado senador assessor sala anexo mandato",op:"edital editais chamamento chamada pública oportunidade",fin:"financiador instituto fundação empresa privado gife",rou:"rouanet cultura incentivo salic",
   ap:"resultado eleição eleitos apuração turno",vt:"votos cidade mapa brasília df região",pt:"partido bancada",cli:"cliente instituição cadastro portal ofício envio",usr:"acesso usuário senha aprovar",con:"motor dados planilha conexão teste",tg:"transferegov programa programas convênio convenio proposta voluntária termo de fomento colaboração siconv discricionária",est:"estadual estaduais deputado deputada assembleia alesp almg ales base eleitoral cidade cliente distrital",saude:"saúde motor rotina atualizando parado erro lento demora tempo gatilho"};
 function montaMenuSb(){
