@@ -1386,6 +1386,10 @@ body.vendoComo{padding-top:40px}
 <style id="v1617">
 /* v16.17 · mapa das emendas ao Orçamento 2027 */
 .plMap{margin:4px 0 14px}.plMapW{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--panel)}
+.mapZ{position:relative;overflow:hidden;border-radius:12px;background:#F6F8FD;cursor:grab}.mapZ:active{cursor:grabbing}
+.mapZb{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}.mapZb button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--brand);font:800 20px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(15,30,69,.12)}
+.mapTip{position:absolute;z-index:5;max-width:260px;pointer-events:none;background:#0F1E45;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.35;box-shadow:0 6px 18px rgba(15,30,69,.3)}
+.mapTip b{display:block;font-size:13px}.mapTip span{display:block}.mapTip .mt{opacity:.8;margin-top:4px}
 .plMapL{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:6px}.plMapL i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
 .plMapL i.q{background:#4A6BDB;border-radius:2px}.plMapL i.c{background:rgba(227,38,46,.6);border-radius:50%}
 .plMapK{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}.plMapK div{background:var(--soft,#EEF3FF);border-radius:10px;padding:8px 10px}.plMapK b{display:block}.plMapK span{font-size:12px;color:var(--mut)}
@@ -3998,17 +4002,55 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
   B.innerHTML=html; if(tab==="mapa") setTimeout(()=>plMapaDesenha(E,{sel:c.uf,clic:true}),0) }
 // mapa (cor do estado = valor pedido para o estado e as cidades dele; ponto = cidade citada)
 const plCid=e=>{const m=String(e[5]||"").match(/^.*[Mm]unic[ií]pio de (.+?) - ([A-Z]{2})$/);return m?m[1]+"|"+m[2]:""};
-async function plMapaHtml(E,o){ o=o||{}; const j=st.pl.d, M=await malhaBR(), uf={}, cid={}; let nac=0;
-  E.forEach(e=>{ const u=e.U; if(u==="BR") nac+=e[10]; else if(u) uf[u]=(uf[u]||0)+e[10];
-    const c=plCid(e); if(c&&j.coords&&j.coords[c]){const x=cid[c]||(cid[c]={v:0,n:0,a:new Set()});x.v+=e[10];x.n++;x.a.add(e[1])} });
+async function plMapaHtml(E,o){ o=o||{}; const j=st.pl.d, M=await malhaBR(), uf={}, ufn={}, cid={}; let nac=0;
+  E.forEach(e=>{ const u=e.U; if(u==="BR") nac+=e[10]; else if(u){ uf[u]=(uf[u]||0)+e[10]; ufn[u]=(ufn[u]||0)+1 }
+    const c=plCid(e); if(c&&j.coords&&j.coords[c]){const x=cid[c]||(cid[c]={v:0,n:0,a:{},ar:{}});x.v+=e[10];x.n++;x.a[e[1]]=(x.a[e[1]]||0)+e[10];x.ar[e.A]=(x.ar[e.A]||0)+e[10]} });
   const mx=Math.max(1,...Object.values(uf)), mc=Math.max(1,...Object.values(cid).map(x=>x.v));
   const cor=v=>!v?"#EEF1F7":["#D6E1FF","#A9BEFF","#7896F2","#4A6BDB","#1F3FA0"][Math.min(4,Math.floor(Math.sqrt(v/mx)*4.999))];
-  const pts=Object.entries(cid).sort((a,b)=>b[1].v-a[1].v);
-  const svg=`<svg viewBox="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa do Brasil com as emendas apresentadas" style="width:100%;max-height:${o.alto||460}px">
-    ${M.feats.map(f=>`<path d="${f.d}" fill="${cor(uf[f.uf]||0)}" stroke="${f.uf===o.sel?"#E3262E":"#fff"}" stroke-width="${f.uf===o.sel?2.4:1}" ${o.clic&&uf[f.uf]?`data-plir='${esc(JSON.stringify({area:(st.pl.c||{}).area||"",uf:f.uf,tab:"parl"}))}' style="cursor:pointer"`:""}><title>${PL_UFN[f.uf]||f.uf}: ${fmtR(uf[f.uf]||0)}</title></path>`).join("")}
-    ${pts.slice().reverse().map(([c,x])=>{const [la,lo]=j.coords[c],[px,py]=M.proj(lo,la),r=2.4+Math.sqrt(x.v/mc)*(o.raio||13),[nm,u]=c.split("|");
-      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="rgba(227,38,46,.6)" stroke="#fff" stroke-width=".8" ${o.clic?`data-plir='${esc(JSON.stringify({area:(st.pl.c||{}).area||"",cid:c,tab:"parl"}))}' style="cursor:pointer"`:""}><title>${esc(nm)}/${u}: ${fmtR(x.v)} · ${x.a.size} autor${x.a.size===1?"":"es"}</title></circle>`}).join("")}</svg>`;
-  return `<div class="plMapW">${svg}<div class="plMapL"><span><i class="q"></i>Estado: valor pedido para ele e as cidades dele</span><span><i class="c"></i>Cidade citada na emenda</span>${nac?`<span>Nacional, sem local: <b>${fmtR(nac)}</b></span>`:""}</div></div>` }
+  const pts=Object.entries(cid).sort((a,b)=>b[1].v-a[1].v), T=st.pl.tips={};
+  M.feats.forEach(f=>{ if(uf[f.uf]) T["u"+f.uf]=`<b>${esc(PL_UFN[f.uf]||f.uf)}</b><span>${fmtR(uf[f.uf])} em ${ufn[f.uf]} emenda${ufn[f.uf]===1?"":"s"} (estado e cidades)</span>` });
+  pts.forEach(([c,x],i)=>{ const [nm,u]=c.split("|"), au=Object.entries(x.a).sort((p,q)=>q[1]-p[1]), ar=Object.entries(x.ar).sort((p,q)=>q[1]-p[1]);
+    T["c"+i]=`<b>${esc(nm)}/${u}</b><span>${fmtR(x.v)} em ${x.n} emenda${x.n===1?"":"s"}</span><span class="mt">${ar.slice(0,3).map(([k,v])=>esc(k)+" "+fmtR(v)).join(" · ")}</span><span class="mt">${au.slice(0,4).map(([k,v])=>esc(plAut(j,k)[0])+" "+fmtR(v)).join("<br>")}${au.length>4?`<br>e mais ${au.length-4}`:""}</span>` });
+  const svg=`<svg class="plSvg" viewBox="0 0 ${M.W} ${M.H.toFixed(0)}" data-vb="0 0 ${M.W} ${M.H.toFixed(0)}" role="img" aria-label="Mapa do Brasil com as emendas" style="width:100%;max-height:${o.alto||460}px;touch-action:pan-y">
+    ${M.feats.map(f=>`<path d="${f.d}" fill="${cor(uf[f.uf]||0)}" stroke="${f.uf===o.sel?"#E3262E":"#fff"}" stroke-width="${f.uf===o.sel?2.4:1}" vector-effect="non-scaling-stroke" ${uf[f.uf]?`data-tip="u${f.uf}"`:""} ${o.clic&&uf[f.uf]?`data-plir='${esc(JSON.stringify({area:(st.pl.c||{}).area||"",uf:f.uf,tab:"parl"}))}' style="cursor:pointer"`:""}></path>`).join("")}
+    ${pts.map((p,i)=>[p,i]).reverse().map(([[c,x],i])=>{const [la,lo]=j.coords[c],[px,py]=M.proj(lo,la),r=2.4+Math.sqrt(x.v/mc)*(o.raio||13);
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" data-r="${r.toFixed(1)}" data-tip="c${i}" fill="rgba(227,38,46,.6)" stroke="#fff" stroke-width=".8" vector-effect="non-scaling-stroke" ${o.clic?`data-plir='${esc(JSON.stringify({area:(st.pl.c||{}).area||"",cid:c,tab:"parl"}))}' style="cursor:pointer"`:""}></circle>`}).join("")}</svg>`;
+  return `<div class="plMapW"><div class="mapZ">${svg}<div class="mapZb"><button type="button" data-mapz="1" aria-label="Aproximar">+</button><button type="button" data-mapz="-1" aria-label="Afastar">−</button><button type="button" data-mapz="0" aria-label="Ver o Brasil inteiro" title="Brasil inteiro">⤢</button></div><div class="mapTip" hidden></div></div>
+    <p class="plNota" style="margin:6px 0 0">Use + e −, a rodinha do mouse ou o movimento de pinça para aproximar; arraste para mover. Passe o mouse num ponto para ver a cidade.</p>
+    <div class="plMapL"><span><i class="q"></i>Estado: valor pedido para ele e as cidades dele</span><span><i class="c"></i>Cidade citada na emenda</span>${nac?`<span>Nacional, sem local: <b>${fmtR(nac)}</b></span>`:""}</div></div>` }
+// v16.22: aproximar, afastar e arrastar o mapa (botões, rodinha, pinça) e balão com a cidade ao passar o mouse
+const MAPZ_MAX=24;
+function mapZAplica(svg,vb){ const b=svg.dataset.vb.split(" ").map(Number); vb[2]=Math.min(b[2],Math.max(b[2]/MAPZ_MAX,vb[2])); vb[3]=vb[2]*b[3]/b[2];
+  vb[0]=Math.min(b[0]+b[2]-vb[2],Math.max(b[0],vb[0])); vb[1]=Math.min(b[1]+b[3]-vb[3],Math.max(b[1],vb[1]));
+  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(2)).join(" ")); const k=b[2]/vb[2];
+  svg.style.touchAction=k>1.01?"none":"pan-y";   /* no celular: sem zoom o dedo rola a página; com zoom, arrasta o mapa */
+  svg.querySelectorAll("circle[data-r]").forEach(c=>c.setAttribute("r",(c.dataset.r/Math.pow(k,.75)).toFixed(2))); }
+function mapZPonto(svg,cx,cy){ const r=svg.getBoundingClientRect(), vb=svg.getAttribute("viewBox").split(" ").map(Number); const s=Math.min(r.width/vb[2],r.height/vb[3]), ox=(r.width-vb[2]*s)/2, oy=(r.height-vb[3]*s)/2;
+  return [vb[0]+(cx-r.left-ox)/s, vb[1]+(cy-r.top-oy)/s, s] }
+function mapZoom(svg,f,cx,cy){ const vb=svg.getAttribute("viewBox").split(" ").map(Number); let px,py;
+  if(cx==null){ px=vb[0]+vb[2]/2; py=vb[1]+vb[3]/2 } else [px,py]=mapZPonto(svg,cx,cy);
+  const w=vb[2]/f, h=vb[3]/f; mapZAplica(svg,[px-(px-vb[0])/f, py-(py-vb[1])/f, w, h]) }
+document.addEventListener("click",e=>{ const z=e.target.closest("[data-mapz]"); if(!z) return; const svg=z.closest(".mapZ").querySelector("svg"); const v=+z.dataset.mapz;
+  if(v===0) mapZAplica(svg,svg.dataset.vb.split(" ").map(Number)); else mapZoom(svg,v>0?1.6:1/1.6) });
+document.addEventListener("wheel",e=>{ const svg=e.target.closest&&e.target.closest("svg.plSvg"); if(!svg) return; e.preventDefault(); mapZoom(svg,e.deltaY<0?1.25:1/1.25,e.clientX,e.clientY) },{passive:false});
+(function(){ const P=new Map(); let svg=null, ini=null, moveu=false, pinca=null;
+  document.addEventListener("pointerdown",e=>{ const s=e.target.closest&&e.target.closest("svg.plSvg"); if(!s) return; svg=s; P.set(e.pointerId,[e.clientX,e.clientY]); moveu=false;
+    ini={vb:s.getAttribute("viewBox").split(" ").map(Number),x:e.clientX,y:e.clientY}; if(P.size===2){ const [a,b]=[...P.values()]; pinca={d:Math.hypot(a[0]-b[0],a[1]-b[1]),vb:ini.vb} } });
+  document.addEventListener("pointermove",e=>{ if(!svg||!P.has(e.pointerId)) return; P.set(e.pointerId,[e.clientX,e.clientY]);
+    if(P.size===2&&pinca){ const [a,b]=[...P.values()], d=Math.hypot(a[0]-b[0],a[1]-b[1]); if(d>0){ svg.setAttribute("viewBox",pinca.vb.join(" ")); mapZoom(svg,d/pinca.d,(a[0]+b[0])/2,(a[1]+b[1])/2) } moveu=true; return }
+    const dx=e.clientX-ini.x, dy=e.clientY-ini.y; if(!moveu&&Math.hypot(dx,dy)<6) return; moveu=true;
+    const s=mapZPonto(svg,0,0)[2]; mapZAplica(svg,[ini.vb[0]-dx/s, ini.vb[1]-dy/s, ini.vb[2], ini.vb[3]]) });
+  const fim=e=>{ P.delete(e.pointerId); if(P.size<2) pinca=null; if(!P.size){ if(moveu){ const s=svg; setTimeout(()=>{ if(s) s.dataset.arrastou="" },0); if(s) s.dataset.arrastou="1" } svg=null } };
+  document.addEventListener("pointerup",fim); document.addEventListener("pointercancel",fim);
+  document.addEventListener("click",e=>{ const s=e.target.closest&&e.target.closest("svg.plSvg"); if(s&&s.dataset.arrastou==="1"){ e.stopImmediatePropagation(); e.preventDefault() } },true);
+  // balão
+  document.addEventListener("mouseover",e=>{ const t=e.target.closest&&e.target.closest("svg.plSvg [data-tip]"); const box=e.target.closest&&e.target.closest(".mapZ"); if(!box) return; const tip=box.querySelector(".mapTip");
+    if(!t||!st.pl.tips||!st.pl.tips[t.dataset.tip]){ tip.hidden=true; return } tip.innerHTML=st.pl.tips[t.dataset.tip]; tip.hidden=false });
+  document.addEventListener("mousemove",e=>{ const box=e.target.closest&&e.target.closest(".mapZ"); if(!box) return; const tip=box.querySelector(".mapTip"); if(tip.hidden) return;
+    const r=box.getBoundingClientRect(); let x=e.clientX-r.left+14, y=e.clientY-r.top+14; if(x+tip.offsetWidth>r.width) x=e.clientX-r.left-tip.offsetWidth-14; if(y+tip.offsetHeight>r.height) y=Math.max(0,e.clientY-r.top-tip.offsetHeight-14);
+    tip.style.left=x+"px"; tip.style.top=y+"px" });
+  document.addEventListener("mouseout",e=>{ const box=e.target.closest&&e.target.closest(".mapZ"); if(box&&!box.contains(e.relatedTarget)) box.querySelector(".mapTip").hidden=true });
+})();
 async function plMapaDesenha(E,o){ const B=$("plMap"); if(!B) return; const n=B.dataset.n;
   try{ const h=await plMapaHtml(E,o); const B2=$("plMap"); if(B2&&B2.dataset.n===n) B2.innerHTML=h }catch(e){ const B2=$("plMap"); if(B2) B2.innerHTML=`<p class="sub">Não consegui carregar o mapa agora.</p>` } }
 function plSugere(q){ const S=$("plSug"), j=st.pl.d; if(!S||!j) return; const t=nrm(q.trim()); if(t.length<2){ S.innerHTML=""; return }
