@@ -1,0 +1,30 @@
+{
+ "http://api.salic.cultura.gov.br/doc/": [
+  "erro",
+  "HTTP Error 404: Not Found"
+ ],
+ "http://api.salic.cultura.gov.br/v1/": [
+  "erro",
+  "HTTP Error 404: Not Found"
+ ],
+ "http://api.salic.cultura.gov.br/v1/incentivadores/?limit=2": [
+  "erro",
+  "HTTP Error 503: Service Unavailable"
+ ],
+ "http://api.salic.cultura.gov.br/v1/incentivadores/?limit=2&cgccpf=33000167000101": [
+  "erro",
+  "HTTP Error 503: Service Unavailable"
+ ],
+ "https://api.salic.cultura.gov.br/v1/incentivadores/?limit=2": [
+  "erro",
+  "HTTP Error 503: Service Unavailable"
+ ],
+ "http://api.salic.cultura.gov.br/v1/projetos/?limit=1": [
+  "erro",
+  "HTTP Error 503: Service Unavailable"
+ ],
+ "https://versalic.cultura.gov.br/": [
+  200,
+  "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>Serviço em migração - Versalic</title>\n  <style>\n    :root {\n      --govbr-blue: #0056a2;\n      --govbr-blue-dark: #003f7d;\n      --govbr-light: #f5f8fb;\n      --govbr-gray: #4f5d6c;\n      --govbr-border: #d8e2ea;\n      --govbr-bg: #ffffff;\n      --govbr-radius: 8px;\n    }\n\n    * { box-sizing: border-box; }\n    body {\n      margin: 0;\n      min-height: 100vh;\n      display: flex;\n      align-items: center;\n      justify-content: center;\n      font-family: \"Inter\", \"Segoe UI\", Roboto, Arial, sans-serif;\n      background: #f0f4f8;\n      color: #1a1a1a;\n      padding: 20px;\n    }\n\n    .page {\n      width: min(840px, 100%);\n      margin: 0;\n      padding: 0;\n    }\n\n    .header {\n      background: var(--govbr-blue);\n      color: #fff;\n      border-radius: var(--govbr-radius);\n      padding: 22px;\n    }\n\n    .header h1 {\n      margin: 0 0 8px;\n      font-size: 1.6rem;\n      line-height: 1.2;\n    }\n\n    .header p {\n      margin: 0;\n      color: #e6f2ff;\n      font-size: 1rem;\n      line-height: 1.5;\n    }\n\n    .card {\n      background: var(--govbr-bg);\n      border: 1px solid var(--govbr-border);\n      border-radius: var(--govbr-radius);\n      margin-top: 18px;\n      padding: 22px;\n      box-shadow: 0 1px 2px rgba(0,0,0,.08);\n    }\n\n    .card p { margin: 14px 0; color: var(--govbr-gray); line-height: 1.6; }\n\n    .button {\n      "
+ ]
+}
