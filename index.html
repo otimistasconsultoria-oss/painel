@@ -1363,6 +1363,7 @@ body.vendoComo{padding-top:40px}
 .plNota{font-size:12px;color:var(--mut);margin:6px 0 0}
 .plGrp{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:0 0 6px;background:var(--panel)}.plGrp summary{display:flex;align-items:center;gap:8px;cursor:pointer;flex-wrap:wrap}.plGrp summary i{width:10px;height:10px;border-radius:50%}.plGrp summary span{margin-left:auto;font-size:13px;color:var(--mut)}
 .plRodape{margin:0}
+.plAlerta{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#FFF4E0;color:#7A4A00;font-size:13px;line-height:1.45}
 .plSel{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}.plSel label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.plSel select{font:inherit;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
 .plEt{display:flex;flex-wrap:wrap;gap:4px}.plEt button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:6px 12px;cursor:pointer}.plEt button[aria-selected="true"]{background:#0F1E45;border-color:#0F1E45;color:#fff}
 .plCabe{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--panel)}
@@ -3868,13 +3869,14 @@ async function plCarrega(){ if(st.pl.d) return st.pl.d; if(st.pl.p) return st.pl
     if(!st.pl.anos){ try{ st.pl.anos=(await dfJson("emendas-ploa-anos.json")).anos }catch(e){ st.pl.anos=[{ano:"2027",arquivo:"emendas-ploa-2027.json",etapas:[{etapa:"10",nome:"Emendas Apresentadas"}]}] } }
     const A=st.pl.anos.find(a=>a.ano===st.pl.ano)||st.pl.anos[0]; st.pl.ano=A.ano;
     const j=await dfJson(A.arquivo); j.raw=j.emendas; j.raw.forEach(e=>{e.A=plArea(e);e.U=plUf(e);e.N=nrm(e[4]+" "+e[5])});
-    j.etapas=j.etapas||[{etapa:"10",nome:"Emendas Apresentadas"}]; if(st.pl.et==null||st.pl.et>=j.etapas.length) st.pl.et=j.etapas.length-1;
+    j.etapas=j.etapas||[{etapa:"10",nome:"Emendas Apresentadas"}]; if(st.pl.et==null||st.pl.et>=j.etapas.length) st.pl.et=j.lei?j.etapas.length-1:0;   // Orçamento ainda em votação: abre no pedido completo; a etapa em curso fica marcada
     plAplicaEtapa(j); st.pl.d=j; return j })().finally(()=>{st.pl.p=null}); return st.pl.p }
 // v16.20: ano e etapa da tramitação escolhíveis; valores de cada emenda na etapa escolhida
 const plValEt=(e,k)=>Array.isArray(e[12])?e[12][k]:(k===0?e[10]:null);
-function plAplicaEtapa(j){ const k=st.pl.et||0; j.emendas=j.raw.map(e=>{const v=plValEt(e,k); if(!v) return null; const x=e.slice(); x[10]=v; x.A=e.A; x.U=e.U; x.N=e.N; x.v0=plValEt(e,0)||e[10]; return x}).filter(Boolean); j.corA=null }
+function plAplicaEtapa(j){ const k=st.pl.et||0; j.emendas=j.raw.map(e=>{const v=plValEt(e,k); if(!v||plTipoAut(j,e[1])==="out") return null; /* emendas de relator: ajuste técnico do Orçamento, não indicação de parlamentar */ const x=e.slice(); x[10]=v; x.A=e.A; x.U=e.U; x.N=e.N; x.v0=plValEt(e,0)||e[10]; return x}).filter(Boolean); j.corA=null }
 const plEtNome=(j,k)=>{const n=((j.etapas||[])[k]||{}).nome||"Emendas Apresentadas"; return /apresent/i.test(n)?"Apresentadas":n.replace(/^Fase /,"").replace(/^Redação Final - /,"")};
 const plEhPedido=()=>(st.pl.et||0)===0;
+const plEmCurso=(j,k)=>!j.lei&&k>0&&k===j.etapas.length-1;
 function plAutor(j,nome){ const k=kk(nome); if(!k) return null; const L=Object.entries(j.autores);
   let a=L.find(([c])=>kk(plAut(j,c)[0])===k); if(!a) a=L.find(([c])=>{const x=kk(plAut(j,c)[0]);return x.length>5&&(k.startsWith(x)||x.startsWith(k))}); return a?a[0]:null }
 async function rxPl(R){ const B=$("rxPl"); if(!B) return;
@@ -3910,10 +3912,12 @@ function plCabe(j){ const T=j.tetos||[]; if(!T.length) return ""; const k=st.pl.
   const esp=key=>k>0?Tk.pedido[key]:(key==="com"?(T.length>1?Tl.pedido.com:null):Tk[key]);
   const rot=k>0?`Na etapa ${esc(plEtNome(j,k))}`:"Espaço";
   return `<section class="plSec plCabe"><h4>${k>0?"Quanto foi pedido e quanto ficou":"Quanto cabe e quanto foi pedido"}</h4>
+    ${plEmCurso(j,k)?`<p class="plAlerta">Esta etapa ainda está em andamento na Câmara: só parte das áreas foi votada, então os valores abaixo ainda vão subir. Para ver o pedido completo, toque em <b>Apresentadas</b>.</p>`:""}
     <p class="plNota" style="margin:0 0 8px">Pedido nas emendas apresentadas: <b>${fx(P0.ind+P0.banc+P0.com)}</b>.${k>0?` Na etapa ${esc(plEtNome(j,k))}: <b>${fx(Tk.pedido.ind+Tk.pedido.banc+Tk.pedido.com)}</b>.`:" O que passar do espaço é cortado pelos relatores."}</p>
     ${L.map(([t,key,obs])=>{const e=esp(key), r=e?P0[key]/e:0;return `<div class="pcR"><div class="pcT"><b>${t}</b><small>${obs}</small></div>
-      <div class="pcN"><span>Pedido <b>${fx(P0[key])}</b></span><span>${rot} <b>${e==null?"a definir pelos relatores":fx(e)}</b></span>${e?`<span class="${r>1.05?"pcX":"pcOk"}">${r>1.05?(r>=2?Math.round(r)+"× "+(k>0?"o que ficou":"o espaço"):"+"+Math.round((r-1)*100)+"% acima"):(k>0?"quase tudo mantido":"dentro do espaço")}</span>`:""}</div>
+      <div class="pcN"><span>Pedido <b>${fx(P0[key])}</b></span><span>${rot} <b>${e==null?"a definir pelos relatores":fx(e)}</b></span>${e?`<span class="${r>1.05?"pcX":"pcOk"}">${r>1.05?(r>=2?Math.round(r)+"× "+(k>0?(plEmCurso(j,k)?"o que ficou até agora":"o que ficou"):"o espaço"):"+"+Math.round((r-1)*100)+"% acima"):(k>0?(plEmCurso(j,k)?"até agora":"quase tudo mantido"):"dentro do espaço")}</span>`:""}</div>
       ${e?`<div class="pcB"><i style="width:${Math.min(100,100/Math.max(1,r)).toFixed(1)}%"></i></div>`:""}</div>`}).join("")}
+    ${/aut[óo]grafo/i.test(plEtNome(j,k))?`<p class="plNota">Autógrafo é o texto aprovado pelo Congresso, antes dos vetos e remanejamentos do Executivo; o valor em vigor pode ser menor.</p>`:""}
     <p class="plNota">Calculado dos próprios dados da Câmara: a cota é o valor que a maioria dos parlamentares (ou das bancadas) usou${k>0?"; o que ficou é a soma das emendas que seguiram nesta etapa":""}. A barra azul é a parte do pedido que ${k>0?"ficou":"cabe no espaço"}.</p></section>` }
 const plColetivo=(j,k)=>/^(Comiss|Com\.|Bancada|Relat|Mesa)/i.test(plAut(j,k)[0]);
 const plFiltra=(j,c)=>j.emendas.filter(e=>(!c.area||e.A===c.area)&&(!c.autor||e[1]===c.autor)&&(!c.uf||e.U===c.uf)&&(!c.cid||plCid(e)===c.cid));
@@ -3951,8 +3955,8 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
   const ger=String(j.gerado||"").slice(0,10).split("-").reverse().join("/");
   let html=nav+`<div class="plHero" ${c.area?`style="--ac:${plCorArea(c.area)}"`:""}><div><p class="plTit">${tit}</p><p class="plSub">${sub}</p></div><div class="plTot"><b>${fmtR(tot)}</b><span>${plEhPedido()?"pedido":"na etapa "+esc(plEtNome(j,P.et))} · Orçamento ${esc(j.ano||P.ano)}</span></div></div>
     <div class="plSel">${(P.anos||[]).length>1?`<label>Orçamento<select data-plano>${P.anos.map(a=>`<option value="${esc(a.ano)}" ${a.ano===P.ano?"selected":""}>${esc(a.ano)}${a.lei?" (lei)":""}</option>`).join("")}</select></label>`:""}
-      <div class="plEt" role="tablist" aria-label="Etapa da tramitação">${j.etapas.map((x,i)=>`<button type="button" data-plet="${i}" aria-selected="${i===P.et}">${i?"› ":""}${esc(plEtNome(j,i))}</button>`).join("")}</div></div>
-    <details class="plInfo"><summary>O que é isso?</summary><p>São as emendas de deputados, senadores, bancadas e comissões ao Orçamento ${esc(j.ano||"")}: o “guarda-chuva” (área, ministério e lugar). As etapas seguem a tramitação na Câmara: <b>Apresentadas</b> é o pedido; nas relatorias os valores são cortados ou ajustados; no <b>Autógrafo</b> vira lei. Valor de emenda ${j.lei&&P.et===j.etapas.length-1?"aprovado na lei ainda não é dinheiro na conta: depende de empenho e pagamento":"nesta etapa <b>não é recurso garantido</b>"}. O beneficiário só aparece depois, na indicação de beneficiários. Fonte: Câmara dos Deputados, atualizada em ${esc(ger)}; novas etapas e o Orçamento de cada ano entram sozinhos.</p></details>`;
+      <div class="plEt" role="tablist" aria-label="Etapa da tramitação">${j.etapas.map((x,i)=>`<button type="button" data-plet="${i}" aria-selected="${i===P.et}">${i?"› ":""}${esc(plEtNome(j,i))}${plEmCurso(j,i)?" (em andamento)":""}</button>`).join("")}</div></div>
+    <details class="plInfo"><summary>O que é isso?</summary><p>São as emendas de deputados, senadores, bancadas e comissões ao Orçamento ${esc(j.ano||"")}: o “guarda-chuva” (área, ministério e lugar). As etapas seguem a tramitação na Câmara: <b>Apresentadas</b> é o pedido; nas relatorias os valores são cortados ou ajustados; no <b>Autógrafo</b> vira lei. Valor de emenda ${j.lei&&P.et===j.etapas.length-1?"aprovado na lei ainda não é dinheiro na conta: depende de empenho e pagamento":"nesta etapa <b>não é recurso garantido</b>"}. O beneficiário só aparece depois, na indicação de beneficiários. As emendas dos relatores (ajustes técnicos de receita e despesa, que passam de R$ 100 bi em alguns anos) ficam de fora. Fonte: Câmara dos Deputados, atualizada em ${esc(ger)}; novas etapas e o Orçamento de cada ano entram sozinhos.</p></details>`;
   if(!E.length){ B.innerHTML=html+`<p class="empty">Nada aqui. <button type="button" class="linkBtn" data-plgeral>Voltar à visão geral</button></p>`; return }
   if(aut){ // ---- visão do parlamentar ----
     const tAll=plFiltra(j,{autor:c.autor}).reduce((a,e)=>a+e[10],0), A=plSoma(c.area?plFiltra(j,{autor:c.autor}):E,e=>e.A);
