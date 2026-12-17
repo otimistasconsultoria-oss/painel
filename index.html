@@ -1407,6 +1407,11 @@ body.modoCli [data-envios]{display:none!important}
 .vcBar[hidden]{display:none}.vcBar button{flex:none;font:inherit;font-size:12px;font-weight:800;border:0;border-radius:99px;padding:4px 10px;background:#fff;color:#E3262E;cursor:pointer}
 body.vendoComo{padding-top:var(--barTopo,30px)}body.vendoComo.vcMin{padding-top:0}
 /* v16.36: depois de alguns segundos a faixa vira uma bolinha na lateral; tocar nela mostra o aviso de novo */
+.tgTipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+.tgTipos button{text-align:left;border:1.5px solid var(--line,#dfe3ec);background:var(--card,#fff);border-radius:12px;padding:12px 14px;cursor:pointer;color:inherit;font:inherit}
+.tgTipos button[aria-pressed="true"]{border-color:var(--brand,#1E40AF);box-shadow:0 0 0 3px rgba(30,64,175,.12)}
+.tgTipos b{display:block;font-size:26px;line-height:1}.tgTipos span{display:block;font-weight:700;margin-top:4px}.tgTipos small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.tgExpl{font-size:13px;margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#EEF4FF}.tgExpl.emenda,.tgExpl.especifico{background:#FFF4E5;color:#7A4A00}
 .vcBar.min{left:auto;right:12px;top:auto;bottom:96px;width:46px;height:46px;padding:0;border-radius:50%;box-shadow:0 6px 18px rgba(227,38,46,.45);cursor:pointer;animation:vcEntra .45s ease-out}
 .vcBar.min span,.vcBar.min button{display:none}
 .vcBar.min::before{content:"";width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.35)}
@@ -5937,7 +5942,10 @@ document.addEventListener("input",e=>{const t=e.target;if(!t.matches||!t.matches
 // ---- Programas do TransfereGov (arquivo gerado pela ação do GitHub "Programas TransfereGov") ----
 st.tg={d:null,carregando:false,erro:"",q:"",f:{quem:"osc",tipo:"",mod:"",org:"",uf:""},ord:"prazo",kpi:"",lim:30,ab:null,pUf:""};
 try{const s=JSON.parse(store.get("otm-tgf")||"null");if(s)Object.assign(st.tg.f,s)}catch(e){}
+// v16.37: auditoria — "aberto" misturava três coisas diferentes. Agora a tela abre no que é edital de verdade (proposta voluntária)
+if(!store.get("otm-tg-v37")){st.tg.f.tipo="voluntaria";store.set("otm-tg-v37","1")}
 const TG_TIPO={voluntaria:"Proposta voluntária",emenda:"Emenda parlamentar",especifico:"Beneficiário específico"};
+const TG_EXPL={voluntaria:"Edital aberto: qualquer entidade que cumpra as regras pode enviar proposta.",emenda:"Não é edital: só envia proposta quem já foi indicado numa emenda de parlamentar.",especifico:"Não é edital: só para a entidade já nomeada pelo ministério."};
 const tgMi=v=>{v=Number(v)||0;return v>=1e6?"R$ "+(v/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":v>=1e3?"R$ "+Math.round(v/1e3).toLocaleString("pt-BR")+" mil":v?"R$ "+Math.round(v).toLocaleString("pt-BR"):"—"};
 function tgPrep(p){const h=new Date();h.setHours(0,0,0,0);const n=nrm(p.nome+" "+p.orgao),a=OP_AREA_RX.find(([,rx])=>rx.test(n));p.area=a?a[0]:"Outras";
   const ab=p.jan.filter(j=>{const i=dBR(j[1]),f=dBR(j[2]);return f&&f>=h&&(!i||i<=h)}),pv=p.jan.filter(j=>{const i=dBR(j[1]);return i&&i>h});
@@ -5956,7 +5964,8 @@ function tgSitCurta(s){const n=nrm(s);return /APROVAD/.test(n)?"Aprovada":/CELEB
 function tgSituacao(s){const n=nrm(s);return /APROVAD|CELEBRAD|ASSINAD|EM EXECUC/.test(n)?"vd":/REJEIT|CANCEL|ANULAD|DESIST|ARQUIV/.test(n)?"vm":/ANALISE|ENVIAD/.test(n)?"az":"am"}
 function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(EU&&EU.perfil==="cliente");
   if(st.tg.erro){B.innerHTML=st.tg.erro==="semdados"?`<div class="calVazio"><b>Os programas do TransfereGov ainda não foram gerados.</b><p>A lista é montada por uma rotina diária do site (6h20), que baixa os arquivos do TransfereGov. Enquanto ela não rodar com sucesso, esta tela fica vazia: não adianta esperar aqui.</p></div>`:`<p class="empty">Não consegui ler os programas: ${esc(st.tg.erro)}</p>`;return}
-  const d=st.tg.d;if(!d)return;const cl=getCli(),f=st.tg.f,todos=d.programas,base=todos.filter(p=>f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true);
+  const d=st.tg.d;if(!d)return;const cl=getCli(),f=st.tg.f,todos=d.programas,base0=todos.filter(p=>f.quem==="osc"?p.osc:f.quem==="pub"?!p.osc:true),base=base0.filter(p=>!f.tipo||p.jan.some(j=>j[0]===f.tipo));
+  const tAb=k=>base0.filter(p=>p.aberto&&p.jan.some(j=>j[0]===k)).length;
   const nAb=base.filter(p=>p.aberto).length,nFe=base.filter(p=>p.aberto&&p.dias<=15).length,nPv=base.filter(p=>!p.aberto).length,nCl=base.filter(p=>cl.some(c=>tgServe(p,c))).length;
   const L=tgFiltra().sort(st.tg.ord==="rec"?(a,b)=>(dBR(b.disp)||0)-(dBR(a.disp)||0):st.tg.ord==="props"?(a,b)=>b.qtd-a.qtd:(a,b)=>(a.aberto?0:1)-(b.aberto?0:1)||(a.dias??999)-(b.dias??999));
   const nF=["tipo","mod","org","uf"].filter(k=>f[k]).length+(f.quem!=="osc"?1:0),quem={osc:"Abertos a OSC",pub:"Só órgãos públicos","":"Quem pode: todos"}[f.quem];
@@ -5964,6 +5973,7 @@ function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(E
   const rn=(k,l,n,s,c)=>`<button type="button" class="rn" data-tgk="${k}" aria-pressed="${st.tg.kpi===k}" style="--c:${c}"><span class="l">${l}</span><span class="n">${n.toLocaleString("pt-BR")}</span><span class="s">${s}</span></button>`;
   B.innerHTML=`<p class="sub" style="margin-top:0">Programas com janela aberta ou que abre em até 60 dias, com as propostas que outras instituições já enviaram a cada um. ${esc(d.fonte||"")}${ger?" · atualizado em "+esc(ger):""}.</p>
     ${(d.avisos||[]).length&&equipe?`<p class="sdAviso">${d.avisos.map(esc).join(" · ")}</p>`:""}
+    <div class="tgTipos" role="group" aria-label="Tipo de janela">${["voluntaria","emenda","especifico"].map(k=>`<button type="button" data-tgtipo="${k}" aria-pressed="${f.tipo===k}"><b>${tAb(k)}</b><span>${k==="voluntaria"?"Editais abertos":k==="emenda"?"Só com emenda":"Só entidade indicada"}</span><small>${esc(TG_EXPL[k])}</small></button>`).join("")}</div>
     <div class="rnG">${rn("","Abertos agora",nAb,f.quem==="osc"?"a OSC e entidades sem fins lucrativos":"com janela aberta","var(--brand)")}${rn("fe","Fecham em 15 dias",nFe,"prazo mais perto primeiro","var(--accent)")}${rn("pv","Previstos",nPv,"abrem em até 60 dias","var(--sup)")}${cl.length?rn("cl","Servem aos clientes",nCl,CLI_MODO?"para a sua instituição":"pelo estado e pela área","var(--win)"):""}</div>
     <div class="tgBar"><input type="search" id="tgQ" placeholder="Buscar programa, órgão, código ou ação" value="${esc(st.tg.q)}" aria-label="Buscar programa"><button type="button" class="btn ghost" id="tgFil">Filtros${nF?` · ${nF} ativo${nF>1?"s":""}`:""}</button>
       <select id="tgOrd" aria-label="Ordenar"><option value="prazo"${st.tg.ord==="prazo"?" selected":""}>Prazo mais perto</option><option value="rec"${st.tg.ord==="rec"?" selected":""}>Mais recentes</option><option value="props"${st.tg.ord==="props"?" selected":""}>Mais propostas enviadas</option></select></div>
@@ -5973,6 +5983,7 @@ function renderTg(){const B=$("tgBody");if(!B)return;const equipe=!CLI_MODO&&!(E
 function tgCard(p,cl){const sv=cl.filter(c=>tgServe(p,c)),ab=st.tg.ab===p.id;
   return `<article class="tgC${ab?" ab":""}"><div class="tgTop"><span class="selo az">${esc(tc(p.mod||"Programa"))}</span>${p.qtd?`<span class="selo am">${p.qtd.toLocaleString("pt-BR")} ${p.qtd===1?"proposta enviada":"propostas enviadas"}</span>`:`<span class="selo vd">Nenhuma proposta ainda</span>`}</div>
     <h4>${esc(p.nome)}</h4><div class="m">🏛 ${esc(tc(p.orgao))} · Cód. ${esc(p.cod)} · ${esc(p.jan.map(j=>TG_TIPO[j[0]]).filter((x,i,a)=>a.indexOf(x)===i).join(", "))}${p.osc?"":" · só órgãos públicos"}</div>
+    <p class="tgExpl ${p.jp[0]}">${esc(TG_EXPL[p.jp[0]]||"")}</p>
     ${barraPrazo(p.jp[2],p.jp[1],TG_TIPO[p.jp[0]])}
     ${sv.length?`<div class="sv">Serve para: ${sv.slice(0,4).map(c=>`<span>${esc(c.nome)}</span>`).join("")}${sv.length>4?` +${sv.length-4}`:""}</div>`:""}
     <div class="tgAc"><button type="button" class="btn ghost sm" data-tgab="${esc(p.id)}" aria-expanded="${ab}">${ab?"Fechar detalhes":"Ver detalhes e propostas"}</button><button type="button" class="btn ghost sm" data-tgcod="${esc(p.cod)}">Copiar código</button></div>
@@ -6006,6 +6017,7 @@ function tgFiltros(){const d=st.tg.d,f=st.tg.f,P=d.programas,cnt=(fn)=>{const o=
 document.addEventListener("click",e=>{const t=e.target;if(!t.closest||!t.closest("#tgBody"))return;
   if(t.closest("#tgFil")){tgFiltros();return}
   if(t.closest("#tgMais")){st.tg.lim+=30;renderTg();return}
+  const ty=t.closest("[data-tgtipo]");if(ty){st.tg.f.tipo=st.tg.f.tipo===ty.dataset.tgtipo?"":ty.dataset.tgtipo;st.tg.lim=30;store.set("otm-tgf",JSON.stringify(st.tg.f));renderTg();return}
   const k=t.closest("[data-tgk]");if(k){st.tg.kpi=st.tg.kpi===k.dataset.tgk?"":k.dataset.tgk;st.tg.lim=30;renderTg();return}
   const x=t.closest("[data-tgtira]");if(x){st.tg.f[x.dataset.tgtira]="";store.set("otm-tgf",JSON.stringify(st.tg.f));renderTg();return}
   const a=t.closest("[data-tgab]");if(a){st.tg.ab=st.tg.ab===a.dataset.tgab?null:a.dataset.tgab;st.tg.pUf="";renderTg();return}

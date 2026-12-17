@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "admin",
+   "titulo": "TransfereGov: edital de verdade separado de janela de emenda",
+   "texto": "A contagem de 'abertos' misturava três coisas: editais abertos a qualquer OSC (5), programas que só aceitam quem foi indicado em emenda de parlamentar (57) e programas só para entidade já nomeada (34). Agora a tela abre nos editais de verdade, e cada cartão diz em uma linha quem pode enviar proposta."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "admin",
    "titulo": "Ver como: aviso vira bolinha na lateral",
    "texto": "Ao entrar no Ver como, a faixa vermelha aparece por 3 segundos e depois desliza para a lateral, virando uma bolinha. A tela fica livre para navegar. Tocar na bolinha mostra o aviso de novo, com o botão Sair da visão, por 5 segundos."
   },
