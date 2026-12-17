@@ -1338,6 +1338,16 @@ body.vendoComo{padding-top:40px}
 @media print{.wm{opacity:.12;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .usrX{display:block;font-size:12px;color:var(--muted)}
 </style>
+<style id="v1621">
+/* v16.21 · dobras */
+.dobH{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;margin:4px 0 0!important;border-top:1px solid var(--line);user-select:none}
+.dobH::after{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.dobH[aria-expanded="false"]::after{transform:rotate(-45deg);margin-bottom:0}
+.dobH:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.dobCorpo{padding:2px 0 8px}
+.dobTudo{display:flex;justify-content:flex-end;gap:6px;margin:0 0 6px}.dobTudo button{font:inherit;font-size:12px;font-weight:700;background:none;border:0;color:var(--brand);cursor:pointer;padding:4px 6px}
+@media (prefers-reduced-motion:reduce){.dobH::after{transition:none}}
+</style>
 <style id="v1618">
 /* v16.18 · Emendas 2027 em camadas */
 .plNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
@@ -3963,7 +3973,7 @@ function renderPl(){ const B=$("plBody"); if(!B) return; const P=st.pl, j=P.d;
     const TT=(j.tetos||[])[P.et]||(j.tetos||[])[0];
     if(TT&&TT.dep&&plTipoAut(j,c.autor)==="ind"){ const iv=plFiltra(j,{autor:c.autor}).filter(e=>e[8]==="6").reduce((a,e)=>a+e[10],0), sen=TT.sen&&iv>TT.dep*1.02, tt=sen?TT.sen:TT.dep;
       html+=`<section class="plSec plCota"><div><b>Cota individual ${esc(j.ano||"")}</b><small>${fmtR(iv)} indicados de ${fmtR(tt)} (${sen?"teto de senador":"teto de deputado"})</small></div><div class="pcB"><i style="width:${Math.min(100,iv/tt*100).toFixed(1)}%"></i></div></section>` }
-    html+=`<section class="plSec"><h4>Para quais áreas ele pediu</h4><div class="plDon">${plRosca(A,c.area?tAll:tot)}
+    html+=`<section class="plSec"><h4>Para quais áreas pediu</h4><div class="plDon">${plRosca(A,c.area?tAll:tot)}
       ${plBarras(A,{cor:plCorArea,ico:a=>`<i class="pqDot" style="background:${plCorArea(a)}"></i>`,sub:(a,x)=>`${x.n} emenda${x.n===1?"":"s"} · ${Math.round(x.v/(c.area?tAll:tot)*100)}% do total dele`,attr:a=>`data-plir='${esc(JSON.stringify({autor:c.autor,area:c.area===a?"":a}))}' ${c.area===a?'aria-pressed="true"':""}`})}</div>
       ${c.area?`<p class="plNota">${esc(c.area)}: <b>${fmtR(tot)}</b> de ${fmtR(tAll)} que ele pediu no total. Toque de novo na área para ver tudo.</p>`:`<p class="plNota">Toque numa área para ver só as emendas dela.</p>`}</section>
       <section class="plSec"><h4>Em quais ministérios</h4>${plBarras(plSoma(E,e=>e[11]),{nome:k=>j.orgaos[k]||"Órgão não identificado",sub:(k,x)=>`${x.n} emenda${x.n===1?"":"s"}`})}</section>
@@ -4018,6 +4028,28 @@ document.addEventListener("click",e=>{
 document.addEventListener("change",e=>{const s=e.target.closest("select[data-plano]");if(!s)return; st.pl.ano=s.value; st.pl.d=null; st.pl.et=null; st.pl.hist=[]; st.pl.c={}; abrePl()});
 document.addEventListener("input",e=>{const s=e.target.closest("input[data-plbusca]");if(!s)return;st.pl.bq=s.value;clearTimeout(st.pl.t);st.pl.t=setTimeout(()=>plSugere(s.value),200)});
 
+
+// ======== v16.21 · Dobras: cada bloco das telas abre e fecha ao toque; o painel lembra o que ficou aberto ========
+const DOB_TELAS="#plBody,#tgBody,#finBody,#rouBody,#semBody,#qqBody,#estBody,#saudeBody,#gabBody,#calBody,#opCard,#rxBox,#estRx,#iniBox,#dlgIn";
+let DOB={}; try{DOB=JSON.parse(localStorage.getItem("otm-dob")||"{}")}catch(e){}
+const dobGrava=()=>{try{localStorage.setItem("otm-dob",JSON.stringify(DOB))}catch(e){}};
+function dobChave(raiz,h){ return (raiz.id||"x")+":"+String(h.textContent||"").replace(/[\d.,R$%()·]+/g,"").trim().slice(0,40) }
+function dobAplica(raiz){ if(!raiz||raiz.dataset.dobOcupado) return; raiz.dataset.dobOcupado="1";
+  try{ const hs=[...raiz.querySelectorAll("h3,h4")].filter(h=>!h.dataset.dob&&!h.closest("summary,.plHero,.lgn,.modal header,[data-semdobra]")&&h.parentElement&&h.nextElementSibling&&!/^dlgNome$/.test(h.id));
+    let n=0; hs.forEach(h=>{ const tag=h.tagName, corpo=document.createElement("div"); corpo.className="dobCorpo";
+      let x=h.nextElementSibling; const pega=[]; while(x&&!(x.tagName===tag||(tag==="H4"&&x.tagName==="H3"))&&!x.matches("h2")){ pega.push(x); x=x.nextElementSibling }
+      if(!pega.length) return; pega.forEach(el=>corpo.appendChild(el)); h.after(corpo);
+      const k=dobChave(raiz,h), aberto=k in DOB?DOB[k]:n===0; n++;
+      h.dataset.dob=k; h.classList.add("dobH"); h.setAttribute("role","button"); h.tabIndex=0; h.setAttribute("aria-expanded",String(aberto)); corpo.hidden=!aberto; });
+    if(n>2&&!raiz.querySelector(":scope > .dobTudo")){ const b=document.createElement("div"); b.className="dobTudo"; b.innerHTML=`<button type="button" data-dobtudo="1">Abrir tudo</button><button type="button" data-dobtudo="0">Fechar tudo</button>`; raiz.prepend(b) }
+  } finally { delete raiz.dataset.dobOcupado } }
+function dobTroca(h,v){ const c=h.nextElementSibling; if(!c||!c.classList.contains("dobCorpo")) return; const ab=v==null?c.hidden:v; c.hidden=!ab; h.setAttribute("aria-expanded",String(ab)); DOB[h.dataset.dob]=ab; }
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-dobtudo]"); if(t){ const r=t.closest(DOB_TELAS)||document; r.querySelectorAll("h3[data-dob],h4[data-dob]").forEach(h=>dobTroca(h,t.dataset.dobtudo==="1")); dobGrava(); return }
+  const h=e.target.closest("h3[data-dob],h4[data-dob]"); if(h&&!e.target.closest("a,button,input,select")){ dobTroca(h); dobGrava() } });
+document.addEventListener("keydown",e=>{ const h=e.target.closest&&e.target.closest("h3[data-dob],h4[data-dob]"); if(h&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); dobTroca(h); dobGrava() } });
+(function(){ let t; const mo=new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(()=>document.querySelectorAll(DOB_TELAS).forEach(dobAplica),60) });
+  const go=()=>{ mo.observe(document.body,{childList:true,subtree:true}); document.querySelectorAll(DOB_TELAS).forEach(dobAplica) };
+  if(document.body) go(); else document.addEventListener("DOMContentLoaded",go) })();
 // ===== RAIO-X DE EMENDAS: abre de qualquer nome e vai descendo (área → estado → cidade → emenda → quem recebeu)
 st.rx=null;
 async function abreRaioX(nome,foto,nm,meta){ store.set("otm-ultparl",nome); foto=https_(foto||fotoPorNome(nome)||fotoPorNome(nm));
