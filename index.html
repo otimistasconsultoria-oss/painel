@@ -5040,7 +5040,7 @@ function dPubOp(o){const a=dataUrlOp(o.link),b=dBR(o.encontrado);return a&&b?(a<
 function opNaoEdital(o){return /Transferegov\s*[–-]\s*(emenda|benefici)/i.test(String(o.tipo||""))}
 function opPista(o){return o.situacao==="Anunciado"}
 function opVePistas(){return !!(EU&&!CLI_MODO&&EU.perfil==="admin"&&!EU.verComo)}
-function opVelha(o){if(/^Calend/.test(String(o.tipo||"")))return false;const dp=diasAte(o.prazo);if(dp!=null)return dp<0;
+function opVelha(o){if(/^Calend/.test(String(o.tipo||"")))return false;const at0=anoTituloOp(o.titulo);if(at0&&at0<new Date().getFullYear()-0&&!/Transferegov/i.test(String(o.tipo||"")))return true;const dp=diasAte(o.prazo);if(dp!=null)return dp<0;
   if(o.situacao==="Previsto")return false;const du=dataUrlOp(o.link);if(du&&(Date.now()-du)>40*864e5)return true;const at=anoTituloOp(o.titulo);return !!(at&&at<new Date().getFullYear())}
 function diasAte(s){const d=dBR(s);if(!d)return null;const h=new Date();h.setHours(0,0,0,0);return Math.round((d-h)/864e5)}
 function nrm(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase()}
