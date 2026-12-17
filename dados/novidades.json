@@ -4,6 +4,12 @@
   {
    "data": "17/12/2026",
    "para": "todos",
+   "titulo": "Grandes incentivadoras com edital próprio",
+   "texto": "Em Empresas que podem incentivar, as grandes incentivadoras (Petrobras, Vale, Banco do Brasil, BNDES, Itaú, Cielo, Cemig e outras) agora mostram o site oficial e o canal por onde recebem projetos, com a lei usada em cada um. Esses canais entraram na varredura semanal dos financiadores privados: quando um edital abre, ele aparece marcado na empresa e em Oportunidades."
+  },
+  {
+   "data": "17/12/2026",
+   "para": "todos",
    "titulo": "Entrar com Google e verificação contra robôs",
    "texto": "A tela de entrada ganhou o botão Entrar com Google: mais rápido e sem senha para lembrar. Continua entrando só quem tem acesso liberado pela Otimistas. A entrada, o cadastro e o esqueci a senha agora passam por uma verificação contra robôs da Cloudflare, que quase sempre se resolve sozinha."
   },

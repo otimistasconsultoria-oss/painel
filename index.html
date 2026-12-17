@@ -1299,6 +1299,10 @@ body.modoCli [data-envios]{display:none!important}
 .empAnos button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:999px;padding:6px 14px;background:none;color:var(--ink);cursor:pointer}.empAnos button[aria-pressed=true]{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .empRev{margin:8px 0 0;background:#FFF3D6;color:#7A4B00;border-radius:10px;padding:8px 10px;font-size:13px}
 .empCt{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:14px;color:var(--ink)}.empCt small{flex-basis:100%;color:var(--muted);font-size:12px}
+.empCan{margin-top:8px;font-size:13px;background:#EEF4FF;border-radius:8px;padding:8px 10px}.empCan a{font-weight:600}
+.empCanL{margin:6px 0 0;padding-left:18px}.empCanL li{margin:4px 0}.empCanL small{color:var(--muted)}.empCanL p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.empAb{display:inline-block;background:#0F7F3D;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:600}.empAb a{color:#fff;text-decoration:underline}
+.empGrp{margin-top:14px}.empGd{border-top:1px solid var(--line,#e5e7eb);padding:10px 0}.empGd summary{cursor:pointer;font-size:15px}.empGd summary small{color:var(--muted);font-weight:400}
 .empFin{margin-top:8px;font-size:13px;background:rgba(0,163,92,.08);border-radius:8px;padding:6px 10px}
 .empKs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 14px}
 .empKs div{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
@@ -5384,6 +5388,7 @@ const empSet=x=>String(x||"").split(/ e Ind[uú]stria|, Ind[uú]stria/)[0].repla
 const empK=(m,u)=>String(m||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")+"|"+u;
 async function abreEmp(){const B=$("empBody");if(!B)return;
   if(!st.emp.leis){try{st.emp.leis=await dfJson("leis-incentivo.json")}catch(e){st.emp.leis=null}}
+  if(st.emp.gr===undefined){try{const g=await dfJson("incentivadoras-grupos.json");g.grupos.forEach(x=>x.rx=new RegExp(x.casa));st.emp.gr=g}catch(e){st.emp.gr=null}}
   if(!st.fin.d&&!CLI_MODO&&EU&&/^(admin|equipe)$/.test(EU.perfil||"")){api({acao:"financiadores"}).then(r=>{st.fin.d=r;if(VIEW==="emp")renderEmp()}).catch(()=>{})}
   if(!st.emp.d){try{const r=await dfJson("empresas-incentivadoras.json");const C=r.campos;r.lista=r.lista.map(a=>Object.fromEntries(C.map((k,i)=>[k,a[i]])));st.emp.d=r}catch(e){B.innerHTML=`<p class="empty">${e.message==="semdados"?"A base de empresas está sendo montada. Volte em alguns minutos.":"Não consegui ler a base de empresas agora."}</p>`;return}}
   renderEmp()}
@@ -5402,7 +5407,7 @@ function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const E=st
   const card=e=>`<article class="empC"><h4>${esc(e.nome)}</h4><div class="m">${esc(tc(e.municipio||""))}${e.uf?"/"+esc(e.uf):""}${e.setor?" · "+esc(empSet(e.setor)):""}${e.porte?" · "+esc(/DEMAIS/i.test(e.porte)?"não é ME nem EPP":/EPP|PEQUENO/i.test(e.porte)?"pequeno porte":/ME\b|MICRO/i.test(e.porte)?"microempresa":e.porte):""}</div>
     <div class="tg">${e.rouanet>0?`<span class="ro">Já incentivou a Rouanet: ${fmtE(e.rouanet)}</span>`:""}${e.sudene?`<span class="su">SUDENE: ${esc(e.sudene)}${e.sudene_ano?" ("+e.sudene_ano+")":""}</span>`:""}${e.empregos?`<span>${e.empregos.toLocaleString("pt-BR")} empregos diretos</span>`:""}</div>
     ${e.email||e.tel?`<div class="empCt">${e.tel?`<span>☎ ${esc(e.tel)}</span>`:""}${e.email?`<span>✉ ${esc(String(e.email).toLowerCase())}</span>`:""}<small>contato do cadastro da empresa; pode ser do escritório de contabilidade</small></div>`:""}
-    ${(()=>{const f=empFin(e);return f?`<div class="empFin">Possível ligação com um financiador mapeado: <b>${esc(f.nome)}</b>${f.editais||f.site?` · <a href="${esc(f.editais||f.site)}" target="_blank" rel="noopener">página ↗</a>`:""}</div>`:""})()}
+    ${(()=>{const g=empGrupo(e);if(g)return `<div class="empCan"><b>Tem canal próprio para projetos</b> · <a href="${esc(g.site)}" target="_blank" rel="noopener">site da ${esc(g.nome)} ↗</a>${empCanais(g,true)}</div>`;const f=empFin(e);return f?`<div class="empFin">Possível ligação com um financiador mapeado: <b>${esc(f.nome)}</b>${f.editais||f.site?` · <a href="${esc(f.editais||f.site)}" target="_blank" rel="noopener">página ↗</a>`:""}</div>`:""})()}
     <div class="m" style="margin-top:6px">CNPJ ${esc(String(e.cnpj).replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,"$1.$2.$3/$4-$5"))}</div></article>`;
   const lista=(T,arr,k)=>arr.length?`<h3 class="empH">${T} <small>${arr.length}</small></h3><div class="empL">${arr.slice(0,E.lim).map(card).join("")}</div>${arr.length>E.lim?`<button type="button" class="opMais" data-empmais style="margin-top:10px">Mostrar mais 12 de ${arr.length-E.lim}</button>`:""}`:"";
   B.innerHTML=`${cl.length?`<div class="empCli" role="group" aria-label="Cliente">${cl.map(x=>`<button type="button" data-empcli="${esc(x.id)}" aria-pressed="${x.id===E.cli}">${esc(x.nome)}</button>`).join("")}<button type="button" data-empcli="" aria-pressed="${!E.cli}">Sem cliente</button></div>`:""}
@@ -5422,6 +5427,7 @@ function renderEmp(){const B=$("empBody"),d=st.emp.d;if(!B||!d)return;const E=st
     <div class="empGr">
       <section class="empBox"><h3>Quanto uma empresa pode destinar</h3>${empCalc(as)}</section>
       <section class="empBox"><h3>Quem mais já incentivou ${cu?"em "+esc(cu):""}</h3><p class="plNota" style="margin-top:0">Pela Lei Rouanet, valor somado desde 1992.</p>${top.length?top.map(e=>`<div class="empBar sem"><span class="t">${esc(e.nome.length>34?e.nome.slice(0,32)+"…":e.nome)}<small>${esc(tc(e.municipio||""))}</small></span><span class="b"><i style="width:${(e.rouanet/tMax*100).toFixed(1)}%;background:#1F3FA0"></i></span><b>${fmtE(e.rouanet)}</b></div>`).join(""):`<p class="empty">Nenhuma empresa desta base incentivou a Rouanet ${cu?"em "+esc(cu):""}.</p>`}</section></div>
+    ${empSecGr(base)}
 
     ${L.length?(c?lista(`Na cidade (${esc(tc(c.cidade||""))})`,naCid)+lista(`No estado (${esc(cu)})`,L.filter(e=>!mesma(e.municipio,c.cidade))):lista("Empresas",L)):`<p class="empty">Nenhuma empresa com sinal público de lucro real ${cu?"em "+esc(cu):""} nesta base. Ela cobre a área da SUDENE (Nordeste, norte de Minas e Espírito Santo) e quem já incentivou a Rouanet.</p>`}
     <p class="calNota">Incentivo da SUDENE e patrocínio anterior são <b>indícios</b> de lucro real, não confirmação: confira com a empresa ou o contador dela antes de propor. Os percentuais são os limites legais sobre o IR devido; o valor real depende da apuração de cada empresa. ${d.gerado?"Base de "+esc(d.gerado)+".":""}</p>`;
@@ -5437,6 +5443,14 @@ function empSugere(base){const c={};base.forEach(e=>{if(e.municipio)c[e.municipi
   const nom=base.slice().sort((a,b)=>b.rouanet-a.rouanet).slice(0,40).map(e=>`<option value="${esc(e.nome)}">${esc(tc(e.municipio||""))}</option>`);
   return cid.concat(nom,set).join("")}
 const EMP_GEN=new Set(["BANCO","COMPANHIA","CIA","INDUSTRIA","INDUSTRIAS","COMERCIO","EMPRESA","GRUPO","SERVICOS","BRASIL","BRASILEIRA","NACIONAL","CENTRAL","SOCIEDADE","DISTRIBUIDORA","ENERGIA","GERACAO","TRANSPORTES","ALIMENTOS","AGRO","SAO","SANTA","NORDESTE","CEARA","BAHIA","PERNAMBUCO"]);
+function empSecGr(base){const G=st.emp.gr;if(!G)return "";const S=G.grupos.map(g=>{const m=base.filter(e=>g.rx.test(nrm(e.nome)));return {g,n:m.length,ro:m.reduce((s,e)=>s+(e.rouanet||0),0)}}).filter(x=>x.n).sort((a,b)=>b.ro-a.ro);
+  if(!S.length)return "";
+  return `<section class="empBox empGrp"><h3>Grandes incentivadoras com edital próprio</h3><p class="plNota" style="margin-top:0">Empresas desta busca que selecionam projetos por canal público. Acompanhamos essas páginas toda semana com os financiadores privados; quando abre edital, ele aparece aqui e em Oportunidades.</p>
+    ${S.map(({g,ro})=>`<details class="empGd"><summary><b>${esc(g.nome)}</b>${ro?` <small>já incentivou ${fmtE(ro)} pela Rouanet</small>`:""}${g.canais.some(empCanAberto)?` <span class="empAb">edital aberto</span>`:""}</summary><p class="plNota" style="margin:6px 0 0"><a href="${esc(g.site)}" target="_blank" rel="noopener">Site oficial ↗</a></p>${empCanais(g,false)}</details>`).join("")}</section>`}
+function empGrupo(e){const G=st.emp.gr;if(!G)return null;const n=nrm(e.nome);return G.grupos.find(g=>g.rx.test(n))||null}
+function empCanAberto(cn){const L=st.fin&&st.fin.d&&st.fin.d.lista;if(!L)return null;const k=nrm(cn.nome).replace(/[^A-Z]/g,"");const f=L.find(x=>nrm(x.nome).replace(/[^A-Z]/g,"")===k);if(!f)return null;const a=finAchVivos(f);return a.length?a:null}
+function empCanais(g,curto){const can=g.canais.map(cn=>{const a=empCanAberto(cn);return `<li><a href="${esc(cn.url)}" target="_blank" rel="noopener">${esc(cn.nome)} ↗</a> <small>${esc(cn.leis)}</small>${a?` <span class="empAb">Edital aberto: ${a.slice(0,2).map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(t).slice(0,70))}</a>`).join(" · ")}</span>`:""}${curto?"":`<p>${esc(cn.nota)}</p>`}</li>`}).join("");
+  return `${can?`<ul class="empCanL">${can}</ul>`:""}${g.nota?`<p class="plNota" style="margin:4px 0 0">${esc(g.nota)}</p>`:""}`}
 function empFin(e){const L=st.fin&&st.fin.d&&st.fin.d.lista;if(!L)return null;const w=nrm(e.nome).replace(/[^A-Z ]/g," ").split(/\s+/).filter(x=>x.length>=4&&!EMP_GEN.has(x))[0];if(!w)return null;
   return L.find(f=>new RegExp("\\b"+w+"\\b").test(nrm(f.nome)))||null}
 function empCalc(as){const Ld=st.emp.leis,E=st.emp,ir=Math.max(0,+E.ir||0);if(!Ld)return `<p class="sub">Não consegui ler os limites das leis agora.</p>`;

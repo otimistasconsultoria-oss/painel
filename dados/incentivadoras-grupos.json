@@ -1,0 +1,59 @@
+{
+ "conferido": "17/12/2026",
+ "sobre": "Grandes incentivadoras com canal próprio de seleção de projetos. Cada canal foi conferido na página oficial da empresa. O motor lê esta lista e acompanha as páginas toda semana, junto com os financiadores privados.",
+ "grupos": [
+  {"id": "petrobras", "nome": "Petrobras", "casa": "PETROBRAS|PETROLEO BRASILEIRO", "site": "https://petrobras.com.br",
+   "canais": [
+    {"nome": "Petrobras Cultural", "url": "https://petrobras.com.br/pt/cultural/selecoes-publicas-culturais", "leis": "Rouanet (art. 18) e Audiovisual", "nota": "Seleção pública anual. A de 2026 teve R$ 270 milhões, com inscrições em julho. Não exige aprovação prévia na lei para se inscrever."},
+    {"nome": "Petrobras Socioambiental", "url": "https://petrobras.com.br/pt/sustentabilidade/selecoes-publicas", "leis": "Projetos incentivados e não incentivados", "nota": "Seleções públicas socioambientais por tema e território."},
+    {"nome": "Transpetro em Movimento", "url": "https://transpetro.com.br", "leis": "Rouanet e Esporte", "nota": "A Transpetro, do grupo, faz seleção própria para cultura e esporte."}
+   ]},
+  {"id": "vale", "nome": "Vale", "casa": "^VALE S", "site": "https://vale.com",
+   "canais": [
+    {"nome": "Instituto Cultural Vale", "url": "https://institutoculturalvale.org/editais/chamada-instituto-cultural-vale/", "leis": "Rouanet (art. 18)", "nota": "Chamada anual de R$ 30 milhões, com inscrições entre abril e junho. Exige projeto já aprovado para captação."},
+    {"nome": "Patrocínios Vale", "url": "https://vale.com/patrocinio", "leis": "Fora da Rouanet", "nota": "Plataforma para projetos culturais e técnico-institucionais que não usam a lei federal."}
+   ]},
+  {"id": "bb", "nome": "Banco do Brasil", "casa": "BANCO DO BRASIL|^BB ", "site": "https://www.bb.com.br",
+   "canais": [
+    {"nome": "Patrocínios Banco do Brasil", "url": "https://www.bb.com.br/patrocinios", "leis": "Cultura (programação dos CCBBs)", "nota": "Seleção pública de projetos culturais 2026-2027, cerca de R$ 60 milhões a cada 12 meses, válida para o banco e as empresas do conglomerado."}
+   ]},
+  {"id": "bndes", "nome": "BNDES", "casa": "BNDES|BANCO NACIONAL DE DESENVOLVIMENTO", "site": "https://www.bndes.gov.br",
+   "canais": [
+    {"nome": "BNDES Fundo do Idoso", "url": "https://www.bndes.gov.br/editalfundoidoso", "leis": "Fundo do Idoso", "nota": "Seleção pública de doação incentivada; exige chancela do conselho do idoso."},
+    {"nome": "BNDES Fundo da Infância", "url": "https://www.bndes.gov.br/wps/portal/site/home/onde-atuamos/social/edital-projetos-fdca", "leis": "FIA", "nota": "Seleção pública de doação incentivada para fundos da criança e do adolescente."},
+    {"nome": "BNDES Patrocínios", "url": "https://www.bndes.gov.br/patrocinios/editalcultural2025", "leis": "Cultura e audiovisual", "nota": "Seleções públicas de patrocínio cultural."}
+   ]},
+  {"id": "itau", "nome": "Itaú", "casa": "\\bITAU UNIBANCO|ITAUCARD|REDECARD", "site": "https://www.itau.com.br",
+   "canais": [
+    {"nome": "Itaú Social", "url": "https://www.itausocial.org.br", "leis": "FIA, Esporte e recursos próprios", "nota": "Plataforma de editais da Fundação Itaú: Edital FIA, Edital Itaú Esporte (Lei de Incentivo ao Esporte) e editais de educação."},
+    {"nome": "Itaú Viver Mais", "url": "https://www.itauvivermais.com.br/pilares/editais/edital-ivm-2026", "leis": "Fundo do Idoso", "nota": "Edital anual para projetos voltados à longevidade, aprovados nos fundos da pessoa idosa."}
+   ]},
+  {"id": "cielo", "nome": "Cielo", "casa": "CIELO", "site": "https://www.cielo.com.br",
+   "canais": [
+    {"nome": "Cielo Projetos Incentivados", "url": "https://blog.cielo.com.br/institucional/", "leis": "Leis de incentivo", "nota": "A Cielo publica no blog institucional os editais de projetos incentivados, o Fundo de Impacto Social e o programa Impulsiona."}
+   ]},
+  {"id": "cemig", "nome": "Cemig", "casa": "CEMIG", "site": "https://www.cemig.com.br",
+   "canais": [
+    {"nome": "Cemig Chamadas Públicas", "url": "https://novoportal.cemig.com.br/inscreva-seu-projeto/", "leis": "FIA, Idoso, Esporte e Lei Estadual de Cultura (MG)", "nota": "Chamadas com cortes trimestrais e inscrição pela plataforma Prosas; a cultura usa a lei estadual de Minas."}
+   ]},
+  {"id": "bnb", "nome": "Banco do Nordeste", "casa": "BANCO DO NORDESTE", "site": "https://www.bnb.gov.br",
+   "canais": [
+    {"nome": "Patrocínios Banco do Nordeste", "url": "https://www.bnb.gov.br", "leis": "Rouanet", "nota": "Programa de Patrocínios com seleção pública cultural e inscrição pela internet."}
+   ]},
+  {"id": "correios", "nome": "Correios", "casa": "CORREIOS", "site": "https://www.correios.com.br",
+   "canais": [
+    {"nome": "Patrocínios Correios", "url": "https://www.correios.com.br/acesso-a-informacao/receitas-e-despesas/patrocinios/perguntas-frequentes-patrocinio", "leis": "Cultura e esporte, incentivados ou não", "nota": "Aceita só pessoa jurídica titular do projeto; publica as diretivas e os patrocínios de cada ano."}
+   ]},
+  {"id": "mapfre", "nome": "Mapfre", "casa": "MAPFRE", "site": "https://www.mapfre.com.br",
+   "canais": [
+    {"nome": "Mapfre Patrocínios Incentivados", "url": "https://www.mapfre.com.br/quem-somos/patrocinios-incentivados/", "leis": "Cultura, educação, PRONON e PRONAS", "nota": "Edital anual com formulário no site; em 2025 o prazo de PRONON e PRONAS foi até 15/12."}
+   ]},
+  {"id": "neoenergia", "nome": "Neoenergia", "casa": "NEOENERGIA|ELETRICIDADE DO ESTADO DA BAHIA|ENERGETICA DO RIO GRANDE DO NORTE|ENERGETICA DE PERNAMBUCO", "site": "https://neoenergia.com",
+   "canais": [
+    {"nome": "Instituto Neoenergia", "url": "https://neoenergia.com", "leis": "Cultura, Esporte e investimento social", "nota": "Editais Ilumina Social, Transformando Energia em Cultura e Jogando Juntas, em BA, PE, RN, SP/MS e DF."}
+   ]},
+  {"id": "nubank", "nome": "Nubank", "casa": "^NU FINANCEIRA|NU PAGAMENTOS", "site": "https://nubank.com.br",
+   "canais": [],
+   "nota": "Já fez seleção pública de projetos incentivados (Rouanet, Esporte, FIA, Idoso e Audiovisual) em 2023. Não achamos a edição atual: vale perguntar direto."}
+ ]
+}
