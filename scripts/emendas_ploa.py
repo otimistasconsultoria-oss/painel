@@ -78,6 +78,22 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     autores, orgaos = lista('autores'), lista('orgaos')
     print('autores: %d · órgãos: %d' % (len(autores), len(orgaos)), file=sys.stderr)
+    if os.environ.get('DIAG') == '2':   # etapas da tramitação que já têm dados
+        ms = json.loads(pega(BASE + 'emendas-loa/momentos?' + urllib.parse.urlencode({'ano': ANO})))
+        print('DIAG momentos', json.dumps(ms, ensure_ascii=False)[:1500])
+        for m in (ms if isinstance(ms, list) else []):
+            num = str(m.get('numMomento') or m.get('codMomento') or m.get('id') or '')
+            if not num: continue
+            q = dict(codPL=COD_PL, ano=ANO, numMomento=num, agruparPor='nomeAutor', pagina=1, autor=autores[0]['codAutor'])
+            try:
+                h = pega(BASE + 'emendas-loa__resultado?' + urllib.parse.urlencode(q))
+                ths = re.findall(r"<th[^>]*>(.*?)</th>", h, re.S)
+                t = RX_TOT.search(limpa(h))
+                print('DIAG momento', num, 'linhas', len(RX_ROW.findall(h)), 'total', t.group(3) if t else '-', 'colunas', [limpa(x) for x in ths][:14],
+                      'data-th', sorted(set(re.findall(r"data-th=[\'\"]([^\'\"]+)", h))))
+            except Exception as ex:
+                print('DIAG momento', num, 'erro', ex)
+        return
     if os.environ.get('DIAG'):
         q = dict(codPL=COD_PL, ano=ANO, numMomento=MOMENTO, agruparPor='nomeAutor', pagina=1, autor=autores[0]['codAutor'])
         h = pega(BASE + 'emendas-loa__resultado?' + urllib.parse.urlencode(q))
