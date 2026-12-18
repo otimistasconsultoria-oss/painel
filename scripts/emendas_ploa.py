@@ -14,7 +14,7 @@ Tudo é automático, todo ano:
   individuais; bancada = valor mais comum por bancada; comissões = soma aprovada nas etapas de relatoria em diante).
 - Orçamento já virou lei e nada mudou há 30 dias: não lê de novo.
 Grava dados/emendas-ploa-<ano>.json e dados/emendas-ploa-anos.json (índice que o painel lê).
-Só biblioteca padrão. Conferido em 16/12/2026: PLOA 2027 = codPL 203; etapas 10 e 25; 2026 e 2025 com 10, 20, 30 e 60.
+Só biblioteca padrão. Conferido em 16/12/2026: PLOA 2027 = codPL 203; etapas 10 e 25 (LOA 2027 aprovada no Congresso em 17/12/2026; etapas finais entram quando a Câmara publicar); 2026 e 2025 com 10, 20, 30 e 60.
 """
 import collections, concurrent.futures as cf, csv, datetime, html, io, json, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 

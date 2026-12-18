@@ -1804,7 +1804,7 @@ body.vendoComo .rvFab,body.modoCli .rvFab,body.simCli .rvFab{display:none}
       <div id="rgCid"></div>
     </section>
 
-    <div class="aviso" data-vw="rg"><b>Janela LOA 2027:</b> quem indica agora é o mandato atual, inclusive quem não se reelegeu. Confirme prazos no calendário da CMO.
+    <div class="aviso" data-vw="rg"><b>Orçamento 2027 aprovado:</b> o Congresso votou a LOA 2027 em 17/12/2026 e o texto foi à sanção. As emendas 2027 são do mandato atual, inclusive de quem não se reelegeu. Emenda aprovada no Orçamento ainda não é recurso captado: falta a indicação do beneficiário e o pagamento.
       <a href="#" data-goto="dados">Ver apuração e mapas →</a></div>
 
     <details class="card fold" id="expCard"><summary><h2>Explorar parlamentar por nome</h2></summary>
@@ -2600,7 +2600,7 @@ function renderRenov(){
   const cx=(k,n,t)=>`<button class="kb" data-renk="${k}" ${n?"":"disabled"}><b>${n}</b><span>${t}</span></button>`;
   $("renBody").innerHTML=`<div class="big4 renK">${cx("re",R.re.length,"reeleitos/nas vagas")}${cx("novos",R.novos.length,"novos")}${cx("fora",R.fora.length,"não reeleitos")}${cx("sen",R.sen.length+R.gov.length,"foram p/ Senado ou governo")}${cx("nc",R.nc.length,"sem candidatura encontrada")}</div>
     ${bloco("re","Reeleitos ou nas vagas",R.re,sit)}${bloco("novos","Novos (sem mandato federal hoje)",R.novos,sit)}
-    ${bloco("fora","Não reeleitos: ainda indicam emendas da LOA 2027",R.fora,sit)}
+    ${bloco("fora","Não reeleitos: autores de emendas da LOA 2027",R.fora,sit)}
     ${bloco("sen","Disputaram o Senado",R.sen,it=>"Senado: "+sit(it))}${bloco("gov","Disputaram o governo",R.gov,it=>"Governo: "+sit(it))}
     ${bloco("nc","Sem candidatura encontrada (não concorreram ou nome diferente)",R.nc)}
     <p class="sub">Cruzamento por nome de urna × nome parlamentar: confira casos duvidosos na ficha.</p>`;
